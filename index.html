@@ -815,7 +815,7 @@ footer.brand-footer-bar::before {
           <div class="text-[11px] font-mono font-bold uppercase tracking-widest text-[var(--c-primary)]">STEP 01</div>
           <h3 class="font-title-extrabold text-base text-[var(--c-body)]">Search or browse</h3>
           <p class="text-xs sm:text-sm text-[var(--c-soft)] leading-relaxed">
-            Use Guideline AI in the bottom chatbox, or click a category to open its guides.
+            Use the ORBIT AI chat (bottom right), or click a category to open its guides.
           </p>
         </div>
 
@@ -954,17 +954,17 @@ footer.brand-footer-bar::before {
   </div>
 </footer>
 
-<!-- ==================== SMALL BOTTOM CHATBOX: GUIDELINE AI (GUEST / PRE-LOGIN ONLY) ==================== -->
+<!-- ==================== COPILOT STUDIO CHAT WIDGET (GUEST + SIGNED-IN) ==================== -->
 <div id="guidelineAiWidget" class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2.5">
-  <div id="bottomAiChatBox" class="hidden w-80 sm:w-96 rounded-2xl bg-[var(--c-card)] border border-[var(--c-primary)] shadow-2xl overflow-hidden flex flex-col max-h-[420px]">
-    <div class="px-4 py-3 brand-footer-bar text-white flex items-center justify-between">
+  <div id="bottomAiChatBox" class="hidden w-[calc(100vw-2rem)] sm:w-96 h-[560px] max-h-[calc(100vh-6rem)] rounded-2xl bg-[var(--c-card)] border border-[var(--c-primary)] shadow-2xl overflow-hidden flex flex-col">
+    <div class="px-4 py-3 brand-footer-bar text-white flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-white"></span>
-        <span class="font-title-extrabold text-sm tracking-tight">Guideline AI Chat</span>
+        <span class="font-title-extrabold text-sm tracking-tight">ORBIT Assistant</span>
       </div>
       <div class="flex items-center gap-1">
-        <button type="button" onclick="resetGuidelineChat()" title="Clear chat" class="px-2 py-0.5 rounded text-[11px] text-white/85 hover:text-white hover:bg-white/15 cursor-pointer">
-          Clear
+        <button type="button" onclick="reloadCopilotChat()" title="Start a new chat" class="px-2 py-0.5 rounded text-[11px] text-white/85 hover:text-white hover:bg-white/15 cursor-pointer">
+          New chat
         </button>
         <button type="button" onclick="toggleBottomAiChat()" title="Minimize" class="p-1 rounded text-white/85 hover:text-white hover:bg-white/15 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7"/></svg>
@@ -972,18 +972,19 @@ footer.brand-footer-bar::before {
       </div>
     </div>
 
-    <div id="aiChatMessages" class="p-3.5 space-y-2.5 overflow-y-auto flex-1 bg-[var(--c-bg)] text-xs"></div>
-
-    <form onsubmit="handleGuidelineChatSubmit(event)" class="p-2.5 border-t border-[var(--c-line)] bg-[var(--c-card)] flex items-center gap-2">
-      <input
-        id="aiChatInput"
-        type="text"
-        placeholder="Ask about VPN, password, printer..."
-        class="flex-1 px-3 py-2 rounded-xl border border-[var(--c-line)] bg-[var(--c-bg)] text-xs text-[var(--c-body)] focus:outline-none focus:ring-2 focus:ring-[var(--c-primary)]">
-      <button type="submit" class="px-3.5 py-2 rounded-xl brand-gradient-bar text-white text-xs font-sub-medium shrink-0 cursor-pointer">
-        Send
-      </button>
-    </form>
+    <div class="relative flex-1 bg-white min-h-0">
+      <div id="copilotChatLoading" class="absolute inset-0 flex items-center justify-center text-xs text-gray-500">Loading assistant…</div>
+      <!-- Copilot Studio embed (loaded on first open) -->
+      <iframe
+        id="copilotChatFrame"
+        title="ORBIT IT Knowledge Base Assistant"
+        data-src="https://copilotstudio.microsoft.com/environments/Default-cc9afa77-5900-4c38-8262-c226c4c2e27d/bots/cr9b2_orbititknowledgebase_e3TS7V/webchat?__version__=2&amp;enableFileAttachment=false&amp;cliAgent=true"
+        frameborder="0"
+        allow="clipboard-write"
+        class="absolute inset-0 w-full h-full border-0"
+        style="width:100%;height:100%;border:0;"
+        onload="if(this.src&&this.src!=='about:blank'){var l=document.getElementById('copilotChatLoading');if(l)l.classList.add('hidden');}"></iframe>
+    </div>
   </div>
 
   <button
@@ -993,7 +994,7 @@ footer.brand-footer-bar::before {
     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
     </svg>
-    <span>Guideline AI</span>
+    <span>Ask ORBIT AI</span>
   </button>
 </div>
 
@@ -1268,7 +1269,7 @@ const FAQ_ITEMS = [
   {
     id: 'faq-1',
     q: 'Do I need to sign in to read troubleshooting guides?',
-    a: 'No. Any PHB staff member can browse categories, open troubleshooting guides, use the bottom Guideline AI chatbox, and read FAQs right away. Signing in with Microsoft 365 is only required when submitting or tracking support tickets.'
+    a: 'No. Any PHB staff member can browse categories, open troubleshooting guides, use the ORBIT AI chat, and read FAQs right away. Signing in with Microsoft 365 is only required when submitting or tracking support tickets.'
   },
   {
     id: 'faq-2',
@@ -1302,7 +1303,6 @@ let openPopGuideId = null;
 let activeFaqId = null;
 let showAllFaqs = false;
 let bottomAiOpen = false;
-let aiChatHistory = [];
 let msalApp = null;
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1350,142 +1350,34 @@ function toggleMoreFAQs() {
   renderFAQAccordion();
 }
 
-/* ==================== SMALL BOTTOM CHATBOX: GUIDELINE AI ==================== */
+/* ==================== COPILOT STUDIO CHAT (GUEST + SIGNED-IN) ==================== */
+function loadCopilotChat(force) {
+  const frame = $('copilotChatFrame');
+  if (!frame) return;
+  if (force || !frame.getAttribute('src')) {
+    const loading = $('copilotChatLoading');
+    if (loading) loading.classList.remove('hidden');
+    frame.src = frame.dataset.src;
+  }
+}
+
 function toggleBottomAiChat() {
   bottomAiOpen = !bottomAiOpen;
   $('bottomAiChatBox').classList.toggle('hidden', !bottomAiOpen);
-  if (bottomAiOpen) {
-    renderGuidelineChat();
-    $('aiChatInput').focus();
-  }
+  if (bottomAiOpen) loadCopilotChat(false);
 }
 
-function scoreArticleForQuery(article, rawQuery) {
-  const q = rawQuery.toLowerCase().trim();
-  if (!q) return 0;
-  const words = q.split(/\s+/).filter(w => w.length > 1);
-  const hayTitle = article.title.toLowerCase();
-  const hayDesc = article.desc.toLowerCase();
-  const hayCat = article.cat.toLowerCase();
-  const hayDept = article.dept.toLowerCase();
-  const hayTags = article.tags.join(' ').toLowerCase();
-  const haySteps = article.steps.join(' ').toLowerCase();
-
-  let score = 0;
-  if (hayTitle.includes(q)) score += 12;
-  if (hayTags.includes(q)) score += 8;
-  if (hayDesc.includes(q)) score += 6;
-  if (haySteps.includes(q)) score += 4;
-
-  for (const w of words) {
-    if (hayTitle.includes(w)) score += 5;
-    if (hayTags.includes(w)) score += 4;
-    if (hayCat.includes(w)) score += 3;
-    if (hayDept.includes(w)) score += 3;
-    if (hayDesc.includes(w)) score += 2;
-    if (haySteps.includes(w)) score += 1;
-  }
-  return score;
+function openCopilotChat() {
+  if (!bottomAiOpen) toggleBottomAiChat();
 }
 
-function initGuidelineChat() {
-  aiChatHistory = [
-    {
-      sender: 'bot',
-      text: 'Ask about an IT issue (VPN, password, printer, Outlook) and I will find the guide.',
-      article: null
-    }
-  ];
-  renderGuidelineChat();
+function reloadCopilotChat() {
+  loadCopilotChat(true);
 }
 
-function resetGuidelineChat() {
-  initGuidelineChat();
-}
-
-function handleGuidelineChatSubmit(e) {
-  e.preventDefault();
-  const input = $('aiChatInput');
-  const text = input.value.trim();
-  if (!text) return;
-  input.value = '';
-  sendGuidelineChat(text);
-}
-
-function sendGuidelineChat(queryText) {
-  const q = String(queryText || '').trim();
-  if (!q) return;
-
-  if (!bottomAiOpen) {
-    bottomAiOpen = true;
-    $('bottomAiChatBox').classList.remove('hidden');
-  }
-
-  aiChatHistory.push({ sender: 'user', text: q, article: null });
-
-  const ranked = KB_ARTICLES
-    .map(art => ({ art, score: scoreArticleForQuery(art, q) }))
-    .filter(item => item.score > 0)
-    .sort((a, b) => b.score - a.score);
-
-  if (ranked.length) {
-    const top = ranked[0].art;
-    aiChatHistory.push({
-      sender: 'bot',
-      text: `${top.id} (${top.cat} · ${top.dept}) — ${top.title}`,
-      article: top
-    });
-  } else {
-    aiChatHistory.push({
-      sender: 'bot',
-      text: `No exact guide for "${q}". Try VPN, password, printer, or phishing.`,
-      article: null,
-      showEscalate: true
-    });
-  }
-
-  renderGuidelineChat();
-}
-
-function renderGuidelineChat() {
-  const box = $('aiChatMessages');
-  if (!box) return;
-  box.innerHTML = aiChatHistory.map(msg => {
-    if (msg.sender === 'user') {
-      return `
-        <div class="flex justify-end">
-          <div class="max-w-[85%] rounded-2xl rounded-tr-sm brand-gradient-bar text-white px-3 py-2 text-xs font-sub-medium">
-            ${esc(msg.text)}
-          </div>
-        </div>`;
-    }
-
-    return `
-      <div class="flex justify-start">
-        <div class="max-w-[92%] rounded-2xl rounded-tl-sm bg-[var(--c-card)] border border-[var(--c-line)] p-3 space-y-2 text-xs">
-          <p class="text-[var(--c-body)] font-sub-medium leading-snug">${esc(msg.text)}</p>
-          ${msg.article ? `
-            <ol class="list-decimal list-inside space-y-1 text-[11px] text-[var(--c-soft)]">
-              ${msg.article.steps.slice(0, 3).map(s => `<li>${esc(s)}</li>`).join('')}
-            </ol>
-            <div class="pt-1 flex items-center justify-between gap-2 border-t border-[var(--c-line)]">
-              <button type="button" onclick="openKBModal('${msg.article.id}')" class="text-[11px] font-sub-medium text-[var(--c-primary)] hover:underline cursor-pointer">
-                Full Steps
-              </button>
-              <button type="button" onclick="openNewTicketModal()" class="text-[11px] font-sub-medium text-[var(--c-soft)] hover:text-[var(--c-primary)] cursor-pointer">
-                Submit Ticket
-              </button>
-            </div>
-          ` : ''}
-          ${msg.showEscalate ? `
-            <button type="button" onclick="openNewTicketModal()" class="px-3 py-1 rounded-lg brand-gradient-bar text-white text-[11px] font-sub-medium cursor-pointer">
-              Submit Ticket
-            </button>
-          ` : ''}
-        </div>
-      </div>`;
-  }).join('');
-  box.scrollTop = box.scrollHeight;
+/* Kept for existing callers (e.g. search with no matching guide) */
+function sendGuidelineChat() {
+  openCopilotChat();
 }
 
 /* ==================== CORE HELPERS & AUTH ==================== */
@@ -1586,7 +1478,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   populateDepartmentDropdowns();
   renderBrowseRow();
   renderFAQAccordion();
-  initGuidelineChat();
   renderReportsData([]);
   applyRoleView();
 
@@ -1813,7 +1704,7 @@ function applyRoleView() {
   show('sectionHowItWorks', isGuest);
   show('sectionBrowseCategories', isGuest);
   show('sectionFAQ', isGuest);
-  show('guidelineAiWidget', isGuest);
+  show('guidelineAiWidget', true); // Copilot Studio chat: visible to guests and signed-in users
 
   // Guest header links vs signed-in links
   show('navHomeLink', isGuest);

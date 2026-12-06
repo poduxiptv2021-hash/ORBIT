@@ -450,14 +450,14 @@ body.is-leader .leader-only { display: inline-flex; }
 
     <div class="card p-4 sm:p-5">
       <div class="flex flex-wrap items-center gap-2 mb-4">
-        <input id="ticketSearchInput" oninput="filterAndRenderTickets()" placeholder="Search ID, subject, category, status…" class="inp !w-auto flex-1 min-w-[200px]">
-        <select id="statusFilterSelect" onchange="filterAndRenderTickets()" class="inp !w-auto">
+        <input id="ticketSearchInput" oninput="ticketFilterChanged()" placeholder="Search ID, subject, category, status…" class="inp !w-auto flex-1 min-w-[200px]">
+        <select id="statusFilterSelect" onchange="ticketFilterChanged()" class="inp !w-auto">
           <option value="ACTIVE">Active tickets</option><option value="ALL">All statuses</option>
           <option value="Open">Open</option><option value="In Progress">In Progress</option>
           <option value="Pending">Pending</option><option value="Awaiting Confirmation">Awaiting Confirmation</option>
           <option value="Resolved">Resolved</option>
         </select>
-        <div id="deptFilterArea" class="hidden"><select id="deptSelect" onchange="filterAndRenderTickets()" class="inp !w-auto"><option value="ALL">All Departments</option></select></div>
+        <div id="deptFilterArea" class="hidden"><select id="deptSelect" onchange="ticketFilterChanged()" class="inp !w-auto"><option value="ALL">All Departments</option></select></div>
         <button onclick="loadSession(true)" class="px-3 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Refresh</button>
         <button onclick="openNewTicketModal()" class="px-4 py-2 rounded-xl brand-gradient-bar text-xs font-sub-medium">+ New Ticket</button>
       </div>
@@ -470,6 +470,7 @@ body.is-leader .leader-only { display: inline-flex; }
           <tbody id="ticketTableBody" class="divide-y divide-[var(--c-line)]"></tbody>
         </table>
       </div>
+      <div id="ticketPager" class="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-[var(--c-soft)]"></div>
     </div>
     <div id="ticketGuest" class="hidden"></div><div id="ticketAuth" class="hidden"></div><div id="exportBtnArea" class="hidden"></div>
   </section>
@@ -680,7 +681,6 @@ body.is-leader .leader-only { display: inline-flex; }
 
     <div class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
       <div id="drwStepper" class="stepper pt-1"></div>
-      <div id="drwClosureBox"></div>
 
       <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Requester</span><span id="drwRequester" class="font-sub-medium">Name</span></div>
@@ -706,26 +706,31 @@ body.is-leader .leader-only { display: inline-flex; }
         <div id="drwAuditTrail" class="p-3.5 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)] space-y-3 text-[11px]"></div>
       </div>
 
+      <div id="drwClosureBox"></div>
+
       <div id="drwActionPanel" class="p-4 rounded-2xl border border-[var(--c-accent-blue)]/35 section-surface-gradient space-y-3">
         <h4 id="drwActionTitle" class="font-sub-medium text-xs uppercase tracking-wider text-[var(--c-accent-blue)]">Update ticket</h4>
-        <div id="drwControlsGrid" class="grid grid-cols-2 gap-3">
+        <div id="drwWaitNote" class="hidden p-2.5 rounded-xl bg-[var(--c-card)] border border-[var(--c-line)] text-[var(--c-soft)]"></div>
+        <div id="drwControlsGrid" class="grid grid-cols-1 gap-3">
           <div>
             <label class="block font-sub-medium text-[var(--c-soft)] mb-1">Status</label>
             <select id="drwStatusSelect" class="inp"><option value="Open">Open</option><option value="In Progress">In Progress</option><option value="Pending">Pending</option><option value="Awaiting Confirmation" id="optConfirm" hidden>Awaiting Confirmation</option></select>
           </div>
-          <div id="drwAssigneeWrapper"><label class="block font-sub-medium text-[var(--c-soft)] mb-1">To (ORBITUsers)</label><select id="drwAssigneeSelect" class="inp"></select></div>
+          <div id="drwAssigneeWrapper">
+            <label class="block font-sub-medium text-[var(--c-soft)] mb-1">Assigned to</label>
+            <div class="flex gap-2"><select id="drwAssigneeSelect" class="inp"></select>
+            <button type="button" onclick="assignToMe()" class="shrink-0 px-3 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Assign to me</button></div>
+          </div>
         </div>
         <div><label class="block font-sub-medium text-[var(--c-soft)] mb-1">Remarks</label><textarea id="drwRemarks" rows="2" placeholder="Add an update for the requester…" class="inp"></textarea></div>
-        <button id="drwSaveBtn" onclick="saveTicketChangesFromDrawer()" class="w-full py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-xs">Send update</button>
-
-        <div id="drwSuggestBox" class="pt-3 mt-1 border-t border-[var(--c-line)] space-y-2">
-          <label class="block font-sub-medium text-[var(--c-body)]">Ready to close? Suggest closure to the requester</label>
-          <textarea id="drwResolution" rows="2" placeholder="What was done to fix it? (shown to the requester)" class="inp"></textarea>
-          <button id="drwSuggestBtn" onclick="suggestClosure()" class="w-full py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-xs hover:bg-[var(--c-tint)]">Suggest closure</button>
-          <p class="text-[10px] text-[var(--c-soft)]">The requester is notified and confirms. IT cannot close the ticket on their behalf.</p>
+        <div id="drwSuggestBox">
+          <label class="block font-sub-medium text-[var(--c-soft)] mb-1">Resolution note <span class="font-normal">(required to suggest closure)</span></label>
+          <textarea id="drwResolution" rows="2" placeholder="What was done to fix it? The requester will see this." class="inp"></textarea>
         </div>
       </div>
     </div>
+
+    <div id="drwFooter" class="hidden p-4 border-t border-[var(--c-line)] bg-[var(--c-card)] flex gap-2"></div>
   </div>
 </div>
 
@@ -1386,11 +1391,6 @@ function renderAuditTrailInDrawer(t) {
     : `<div class="text-[var(--c-soft)] italic">No audit trail entries recorded yet.</div>`;
 }
 
-function fillAssigneeSelect() {
-  const sel = $('drwAssigneeSelect');
-  sel.innerHTML = assigneeDirectory.map(a => `<option value="${esc(a.label)}" data-raw-name="${esc(a.rawName || a.label)}" data-email="${esc(a.email || '')}">${esc(a.label)}</option>`).join('');
-}
-
 function showToast(msg, type) {
   const container = $('toastContainer');
   const toast = document.createElement('div');
@@ -1575,7 +1575,7 @@ function applyRoleView() {
   const u = currentUser;
   const role = u ? u.role : 'guest';
   const leader = isLeader();
-  const canAssign = role === 'hod_it';
+  const canAssign = leader;   /* HOD IT and IT Admin share the same view and can both assign */
   document.body.classList.toggle('is-auth', !!u);
   document.body.classList.toggle('is-leader', leader);
   const show = (id, on) => $(id) && $(id).classList.toggle('hidden', !on);
@@ -1632,6 +1632,16 @@ function renderHome() {
 }
 
 /* ==================== TICKET QUEUE ==================== */
+const PAGE_SIZE = 20;
+let ticketPage = 1;
+function assigneeText(a) { return a === DEFAULT_PENDING_ASSIGNEE ? 'Unassigned' : a; }
+function fillAssigneeSelect() {
+  const sel = $('drwAssigneeSelect');
+  sel.innerHTML = assigneeDirectory.map(a => `<option value="${esc(a.label)}" data-raw-name="${esc(a.rawName || a.label)}" data-email="${esc(a.email || '')}">${esc(assigneeText(a.label))}</option>`).join('');
+}
+function ticketFilterChanged() { ticketPage = 1; filterAndRenderTickets(); }
+function goTicketPage(n) { ticketPage = n; filterAndRenderTickets(); const t = $('ticketTableBody'); if (t) t.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
 function statusBadge(status) {
   const cls = status === 'Open' ? 'badge-open' : status === 'In Progress' ? 'badge-inprogress' : status === 'Pending' ? 'badge-pending' : status === ST_CONFIRM ? 'badge-confirm' : 'badge-resolved';
   return `<span class="px-2.5 py-1 rounded-full text-[10px] uppercase tracking-wider whitespace-nowrap ${cls}">${esc(status)}</span>`;
@@ -1667,24 +1677,30 @@ function reviewConfirmations() {
   showTab('tickets');
   $('statusFilterSelect').value = ST_CONFIRM;
   $('ticketSearchInput').value = '';
-  filterAndRenderTickets();
+  ticketFilterChanged();
 }
 
-function renderListView(tickets) {
-  const tbody = $('ticketTableBody');
-  if (!tickets.length) {
+function renderListView(all) {
+  const tbody = $('ticketTableBody'), pager = $('ticketPager');
+  if (!all.length) {
     const hint = $('statusFilterSelect').value === 'ACTIVE' ? 'No active tickets. Switch the status filter to "Resolved" or "All statuses" to see closed tickets.' : 'No tickets match your filters.';
     tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
+    pager.innerHTML = '';
     return;
   }
   const grouped = isLeader();
-  const ordered = grouped ? [...tickets].sort((a, b) => extractChoice(a.Department).localeCompare(extractChoice(b.Department))) : tickets;
+  const sorted = grouped ? [...all].sort((a, b) => extractChoice(a.Department).localeCompare(extractChoice(b.Department))) : all;
+  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  if (ticketPage > pages) ticketPage = pages;
+  if (ticketPage < 1) ticketPage = 1;
+  const start = (ticketPage - 1) * PAGE_SIZE;
+  const pageRows = sorted.slice(start, start + PAGE_SIZE);
   let last = null; const rows = [];
-  ordered.forEach(t => {
+  pageRows.forEach(t => {
     const dept = extractChoice(t.Department) || 'Unassigned Department';
     if (grouped && dept !== last) {
       last = dept;
-      const n = ordered.filter(x => (extractChoice(x.Department) || 'Unassigned Department') === dept).length;
+      const n = sorted.filter(x => (extractChoice(x.Department) || 'Unassigned Department') === dept).length;
       rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="8" class="py-2 px-4 font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></td></tr>`);
     }
     const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
@@ -1699,11 +1715,14 @@ function renderListView(tickets) {
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
         <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
-        <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">${esc(assignee)}</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
+        <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
         <td class="py-3.5 px-4 text-right"><button class="px-2.5 py-1 rounded-lg border border-[var(--c-line)] text-[var(--c-accent-blue)] font-sub-medium text-[11px]">View</button></td>
       </tr>`);
   });
   tbody.innerHTML = rows.join('');
+  const btn = (label, n, on) => `<button ${on ? '' : 'disabled'} onclick="goTicketPage(${n})" class="px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium ${on ? 'hover:border-[var(--c-primary)] text-[var(--c-body)]' : 'opacity-40 cursor-not-allowed'}">${label}</button>`;
+  pager.innerHTML = `<span class="font-mono">Showing ${start + 1}–${start + pageRows.length} of ${sorted.length} tickets (${PAGE_SIZE} per page)</span>` +
+    (pages > 1 ? `<span class="inline-flex items-center gap-2">${btn('← Previous', ticketPage - 1, ticketPage > 1)}<span class="font-mono px-1">Page ${ticketPage} / ${pages}</span>${btn('Next →', ticketPage + 1, ticketPage < pages)}</span>` : '');
 }
 
 /* ==================== ATTACHMENT LINKS (SharePoint) ==================== */
@@ -1770,7 +1789,7 @@ function wasConfirmed(t) {
 function renderDrawer() {
   const t = ticketsStore.find(x => x.TicketID === activeDrawerTicketId);
   if (!t) return;
-  const leader = isLeader(), mine = isMine(t), canAssign = currentUser && currentUser.role === 'hod_it';
+  const leader = isLeader(), mine = isMine(t), canAssign = leader;   /* HOD IT and IT Admin: same view, both can assign */
   const status = t.Status || 'Open', resolved = status === 'Resolved', confirming = status === ST_CONFIRM;
   const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
 
@@ -1781,7 +1800,7 @@ function renderDrawer() {
   $('drwDepartment').textContent = extractChoice(t.Department);
   $('drwCategory').textContent = t.Category;
   $('drwPriority').textContent = t.Priority;
-  $('drwAssignedTo').textContent = assignee;
+  $('drwAssignedTo').textContent = assigneeText(assignee);
   $('drwDetails').textContent = plainDetail(t) || 'No details provided.';
 
   /* progress stepper */
@@ -1791,19 +1810,14 @@ function renderDrawer() {
   const now = done.lastIndexOf(true);
   $('drwStepper').innerHTML = names.map((n, i) => `<div class="stp ${done[i] ? 'done' : ''} ${i === now ? 'now' : ''}"><i></i>${n.replace(' ', '<br>')}</div>`).join('');
 
-  /* closure box */
+  /* closure box: sits BELOW the progress trail; only the requester sees the confirm request */
   const note = t.ClosureNote || t.Remarks || '';
   let box = '';
   if (confirming && mine) {
     box = `<div class="cbox ask"><div class="font-title-extrabold text-sm">IT suggests this ticket is resolved</div>
       ${note ? `<div class="mt-1.5 p-2.5 rounded-xl bg-[var(--c-card)] border border-[var(--c-line)] text-[var(--c-body)]"><span class="block text-[9px] uppercase font-bold text-[var(--c-soft)]">Resolution note from IT</span>${esc(note)}</div>` : ''}
-      <textarea id="drwReject" rows="2" class="inp mt-3" placeholder="Not fixed? Tell IT what is still wrong…"></textarea>
-      <div class="flex gap-2 mt-3"><button id="btnConfirm" onclick="confirmClosure()" class="flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium">Confirm &amp; close ticket</button>
-      <button id="btnReject" onclick="rejectClosure()" class="flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Not resolved yet</button></div></div>`;
-  } else if (confirming) {
-    box = `<div class="cbox wait"><div class="font-title-extrabold text-sm">Waiting for the requester to confirm</div>
-      <div class="text-[var(--c-soft)] mt-1">${esc(extractChoice(t.RequesterName))} needs to confirm that the issue is fixed. IT cannot close this ticket on their behalf.</div>
-      ${leader ? `<button onclick="withdrawSuggestion()" class="mt-3 px-4 py-2 rounded-xl border border-[var(--c-line)] font-sub-medium hover:border-[var(--c-primary)]">Withdraw suggestion</button>` : ''}</div>`;
+      <textarea id="drwReject" rows="2" class="inp mt-3" placeholder="Not fixed? Tell IT what is still wrong, then choose “Not resolved yet”…"></textarea>
+      <p class="mt-2 text-[11px] text-[var(--c-soft)]">Use the buttons below to confirm or send it back.</p></div>`;
   } else if (resolved) {
     const rt = lastTrailTime(t, /^Status:\s*Resolved/i);
     box = `<div class="cbox done"><div class="font-title-extrabold text-sm">Ticket resolved${wasConfirmed(t) ? ' · confirmed by requester' : ''}</div>${rt ? `<div class="text-[11px] font-mono text-[var(--c-soft)] mt-0.5">${esc(rt)}</div>` : ''}</div>`;
@@ -1818,21 +1832,30 @@ function renderDrawer() {
 
   renderAuditTrailInDrawer(t);
 
-  /* IT panel */
-  $('drwActionPanel').classList.toggle('hidden', !(leader && !resolved));
+  /* IT panel (HOD IT and IT Admin see the same thing) + sticky action bar */
+  const itPanel = leader && !resolved && !(mine && confirming);
+  $('drwActionPanel').classList.toggle('hidden', !itPanel);
   $('drwAssigneeWrapper').classList.toggle('hidden', !canAssign);
-  $('drwControlsGrid').className = canAssign ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 gap-3';
-  $('drwActionTitle').textContent = canAssign ? 'Assign & update' : 'Update ticket';
+  $('drwActionTitle').textContent = 'Update ticket';
   $('optConfirm').hidden = !confirming;
   $('drwStatusSelect').value = status === 'Resolved' ? 'In Progress' : status;
-  const norm = assignee;
-  if (!Array.from($('drwAssigneeSelect').options).some(o => o.value === norm)) {
-    const opt = document.createElement('option'); opt.value = norm; opt.dataset.rawName = norm; opt.dataset.email = t.AssigneeEmail || ''; opt.textContent = norm; $('drwAssigneeSelect').appendChild(opt);
+  if (!Array.from($('drwAssigneeSelect').options).some(o => o.value === assignee)) {
+    const opt = document.createElement('option'); opt.value = assignee; opt.dataset.rawName = assignee; opt.dataset.email = t.AssigneeEmail || ''; opt.textContent = assigneeText(assignee); $('drwAssigneeSelect').appendChild(opt);
   }
-  $('drwAssigneeSelect').value = norm;
+  $('drwAssigneeSelect').value = assignee;
   $('drwRemarks').value = t.Remarks || '';
   $('drwResolution').value = '';
   $('drwSuggestBox').classList.toggle('hidden', !(leader && !confirming && !resolved));
+  const wn = $('drwWaitNote');
+  wn.classList.toggle('hidden', !(itPanel && confirming));
+  wn.textContent = 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
+
+  const bGrad = 'flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm', bGhost = 'flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm hover:bg-[var(--c-tint)]';
+  let foot = '';
+  if (confirming && mine) foot = `<button id="btnConfirm" onclick="confirmClosure()" class="${bGrad}">Confirm &amp; close ticket</button><button id="btnReject" onclick="rejectClosure()" class="${bGhost}">Not resolved yet</button>`;
+  else if (itPanel) foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>` + (confirming ? `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>` : `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`);
+  $('drwFooter').innerHTML = foot;
+  $('drwFooter').classList.toggle('hidden', !foot);
 }
 
 function setDrawerBusy(on) { document.querySelectorAll('#drawerTicket button').forEach(b => { b.disabled = on; b.style.opacity = on ? '.6' : ''; }); }
@@ -1883,21 +1906,34 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
 
 function currentTicket() { return ticketsStore.find(x => x.TicketID === activeDrawerTicketId); }
 
+function selfFields() {
+  const me = assigneeDirectory.find(a => (a.email || '').toLowerCase() === (currentUser.email || '').toLowerCase());
+  return { assignee: me ? me.label : currentUser.name, assigneeName: me ? me.rawName : currentUser.name, assigneeEmail: currentUser.email || '', assignedBy: currentUser.name, assignedByEmail: currentUser.email || '' };
+}
+function assignToMe() {
+  const me = selfFields(), sel = $('drwAssigneeSelect');
+  if (!Array.from(sel.options).some(o => o.value === me.assignee)) { const o = document.createElement('option'); o.value = me.assignee; o.dataset.rawName = me.assigneeName; o.dataset.email = me.assigneeEmail; o.textContent = me.assignee; sel.appendChild(o); }
+  sel.value = me.assignee;
+  if ($('drwStatusSelect').value === 'Open') $('drwStatusSelect').value = 'In Progress';
+  showToast('Assigned to you. Choose “Send update” to save.');
+}
+
 async function saveTicketChangesFromDrawer() {
   const t = currentTicket(); if (!t || !isLeader()) return;
-  const role = currentUser.role;
   const prev = normalizeAssignee(t.AssignedTo || t.Assignee);
   const f = { status: $('drwStatusSelect').value, remarks: $('drwRemarks').value.trim(), notifyType: 'update' };
-  const lines = [`Updated by ${currentUser.name} (${role.toUpperCase().replace('_', ' ')})`, `Status: ${f.status}`];
-  if (role === 'hod_it') {
-    const sel = $('drwAssigneeSelect'); const opt = sel.options[sel.selectedIndex];
-    const dir = assigneeDirectory.find(a => a.label === sel.value);
-    f.assignee = sel.value; f.assigneeName = opt?.dataset.rawName || dir?.rawName || sel.value; f.assigneeEmail = opt?.dataset.email || dir?.email || '';
-    const changed = f.assignee !== prev;
-    if (changed) { f.assignedBy = f.assignee === DEFAULT_PENDING_ASSIGNEE ? '' : currentUser.name; f.assignedByEmail = f.assignee === DEFAULT_PENDING_ASSIGNEE ? '' : currentUser.email; }
-    f.notifyAssignee = true;
-    lines.push(`Assigned To: ${f.assignee}`);
+  const lines = [`Updated by ${currentUser.name} (${currentUser.role.toUpperCase().replace('_', ' ')})`, `Status: ${f.status}`];
+  const sel = $('drwAssigneeSelect'); const opt = sel.options[sel.selectedIndex];
+  const dir = assigneeDirectory.find(a => a.label === sel.value);
+  f.assignee = sel.value; f.assigneeName = opt?.dataset.rawName || dir?.rawName || sel.value; f.assigneeEmail = opt?.dataset.email || dir?.email || '';
+  if (f.assignee === DEFAULT_PENDING_ASSIGNEE && f.status !== 'Open') { Object.assign(f, selfFields()); lines.push('Taken by the updating IT officer'); }
+  const changed = f.assignee !== prev;
+  if (changed) {
+    if (f.assignee === DEFAULT_PENDING_ASSIGNEE) { f.assignedBy = ''; f.assignedByEmail = ''; }
+    else if (f.assignedBy === undefined) { f.assignedBy = currentUser.name; f.assignedByEmail = currentUser.email; }
+    f.notifyAssignee = f.assignee !== DEFAULT_PENDING_ASSIGNEE && (f.assigneeEmail || '').toLowerCase() !== (currentUser.email || '').toLowerCase();
   }
+  lines.push(`Assigned To: ${assigneeText(f.assignee)}`);
   if (f.remarks) lines.push(`Remarks: "${f.remarks}"`);
   await commitUpdate(t, f, lines, `Ticket ${t.TicketID} updated.`);
 }
@@ -1906,7 +1942,9 @@ async function suggestClosure() {
   const t = currentTicket(); if (!t || !isLeader()) return;
   const note = $('drwResolution').value.trim();
   if (note.length < 5) { showToast('Please describe what was done to fix it.', 'error'); $('drwResolution').focus(); return; }
-  await commitUpdate(t, { status: ST_CONFIRM, remarks: note, closureNote: note, notifyRequester: true, notifyType: 'closure_suggested' },
+  const f = { status: ST_CONFIRM, remarks: note, closureNote: note, notifyRequester: true, notifyType: 'closure_suggested' };
+  if (normalizeAssignee(t.AssignedTo || t.Assignee) === DEFAULT_PENDING_ASSIGNEE) Object.assign(f, selfFields());
+  await commitUpdate(t, f,
     [`Closure suggested by ${currentUser.name} (${currentUser.role.toUpperCase().replace('_', ' ')})`, `Status: ${ST_CONFIRM}`, `Resolution note: "${note}"`],
     `Closure suggested for ${t.TicketID}. The requester has been asked to confirm.`);
 }
@@ -1962,7 +2000,7 @@ async function createTicket(payload) {
 
 function initialTrail(text) {
   const at = nowTimestamp();
-  const trail = [{ time: at, lines: [text] }, { time: at, lines: ['Status: Open', DEFAULT_PENDING_ASSIGNEE] }];
+  const trail = [{ time: at, lines: [text] }, { time: at, lines: ['Status: Open', 'Unassigned'] }];
   return { at, trail, serialized: trail.map(x => `[${x.time}] ${x.lines.join(' | ')}`).join('\n') };
 }
 
@@ -1996,7 +2034,7 @@ async function handleNewTicketSubmit(e) {
   try {
     const id = await createTicket(payload);
     closeModal('modalNewTicket');
-    showToast(`Ticket ${id} created (${DEFAULT_PENDING_ASSIGNEE}).`);
+    showToast(`Ticket ${id} created.`);
     showTab('tickets');
   } catch (err) { showToast('Could not submit ticket: ' + err.message, 'error'); }
   btn.disabled = false; btn.textContent = 'Submit Ticket';
@@ -2395,7 +2433,7 @@ function chatTickets(text) {
   if (m) {
     const t = scoped.find(x => x.TicketID.toLowerCase() === m[0].toLowerCase());
     if (!t) { botSay([`I could not find ${esc(m[0].toUpperCase())} in the tickets you can see.`, chatBtn('Open Ticket Queue', () => showTab('tickets'), true)], []); return; }
-    botSay([`${esc(t.TicketID)} is <b>${esc(t.Status)}</b>, assigned to ${esc(normalizeAssignee(t.AssignedTo || t.Assignee))}.`, chatBtn('Open this ticket', () => openTicketDrawer(t.TicketID))], []); return;
+    botSay([`${esc(t.TicketID)} is <b>${esc(t.Status)}</b>, assigned to ${esc(assigneeText(normalizeAssignee(t.AssignedTo || t.Assignee)))}.`, chatBtn('Open this ticket', () => openTicketDrawer(t.TicketID))], []); return;
   }
   const active = scoped.filter(t => t.Status !== 'Resolved').length, waiting = ticketsStore.filter(t => isMine(t) && t.Status === ST_CONFIRM).length;
   const parts = [`You have <b>${active}</b> active ticket${active === 1 ? '' : 's'}${waiting ? `, and <b>${waiting}</b> waiting for your confirmation` : ''}.`,

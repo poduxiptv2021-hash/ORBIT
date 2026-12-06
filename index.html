@@ -162,6 +162,15 @@ body.is-auth .auth-only { display: inline-flex; }
 .step-no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c-primary); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
 
 /* Forms */
+  #formDynamic { padding: 28px; }
+  #fmFields { gap: 20px; }
+  #fmFields > div { padding: 14px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-card); }
+  #fmFields > div.sm\:col-span-2 { padding: 16px; }
+  #fmFields .lbl { margin-bottom: 8px; font-size: 12px; color: var(--c-body); }
+  #fmFields .inp { min-height: 42px; }
+  #fmFields textarea.inp { min-height: 96px; }
+  @media (max-width:640px){ #formDynamic{padding:18px} #fmFields{gap:12px} }
+
 .form-card { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 22px; border-radius: 18px; color: #fff; background: var(--grad-main); min-height: 168px; transition: transform .16s, box-shadow .16s, filter .16s; }
 .form-card:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -16px rgba(10,148,152,.9); filter: brightness(1.04); }
 .form-card .ico { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
@@ -471,7 +480,7 @@ body.is-leader .leader-only { display: inline-flex; }
         <table class="w-full text-xs text-left">
           <thead><tr class="text-[10px] uppercase tracking-wider text-[var(--c-soft)] border-b border-[var(--c-line)]">
             <th class="py-2 px-4">ID</th><th class="py-2 px-4">Subject</th><th class="py-2 px-4">Department</th><th class="py-2 px-4">Category</th>
-            <th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
+            <th class="py-2 px-4">Created</th><th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
           </tr></thead>
           <tbody id="ticketTableBody" class="divide-y divide-[var(--c-line)]"></tbody>
         </table>
@@ -486,7 +495,7 @@ body.is-leader .leader-only { display: inline-flex; }
     <div class="banner">
       <p class="eyebrow">ITD Support Service Request · Responses Overview</p>
       <h1>Support Service Request Analytics</h1>
-      <p>Live service breakdown by ITD category, sub-service SLA distribution, priority split, and request trends.</p>
+      <p>A concise operational view of tickets created, tickets closed, open backlog, resolution time and service demand.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <select id="dashPeriod" onchange="renderDashboard()" class="inp !w-auto">
@@ -773,7 +782,7 @@ const CONFIG = {
   /* Power Automate (HTTP request trigger) flows */
   flows: {
     load: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/eaf49b60f83e47d48d86407219ecb944/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9k6JGlDLpEgdR2BwpTi5PqgKyM-NL7E_S80pIrO4Cmk',
-    create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c',
+    create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/9bb69e06bbda4b6c80a2d1670a89de05/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KDbFdzw_1aY-1p5uPJ-UhtD7JCAfn9d_F_wmzKJule0',
     save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/01/workflows/eb61e2c74bb64ddc829c58e048b1e054/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R39p07RJLqVOr7jUAdd1fpNImxnOqiykaYPmb4TMHl0',
     notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/2ece387695584e40b7ab291f83fd67b8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U-lpNp1C-dR54r9R_USBFFapChNomovLGOQNU16xrPg',
     form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c'          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
@@ -1003,7 +1012,7 @@ const FORMS = [
       { k: 'needBy', label: 'Needed by', type: 'date' },
       { k: 'justification', label: 'Business justification', type: 'textarea', required: true, full: true }
     ] },
-  { id: 'it-clearance', title: 'IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: true, subjectKey: 'staffNo',
+  { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'staffNo',
     desc: 'Official IT asset return and digital clearance checklist prior to leaving PHB.',
     keywords: ['clearance', 'exit', 'resign', 'return laptop', 'offboarding', 'assets'],
     fields: [
@@ -1022,7 +1031,7 @@ const FORMS = [
       { k: 'witnessName', label: 'Witness / Supervisor Name', type: 'text', required: true },
       { k: 'witnessDesignation', label: 'Witness Designation', type: 'text', required: true }
     ] },
-  { id: 'it-incident-report', title: 'IT Incident Report Form', icon: 'other', category: 'System Administration', priority: 'High', approval: true, subjectKey: 'systemDeviceName',
+  { id: 'it-incident-report', title: 'PHB – IT Incident Report Form', icon: 'other', category: 'System Administration', priority: 'High', approval: false, subjectKey: 'systemDeviceName',
     desc: 'Report theft, loss, hardware damage, virus/hacker activity, or IT control incidents.',
     keywords: ['incident', 'theft', 'lost', 'stolen', 'damage', 'virus', 'hacker', 'security'],
     fields: [
@@ -1038,7 +1047,7 @@ const FORMS = [
       { k: 'policeReportNo', label: 'Police Report Number (if Yes)', type: 'text' },
       { k: 'reportingOfficer', label: 'Police Reporting Officer & Station (if Yes)', type: 'text', full: true }
     ] },
-  { id: 'notebook-custodian', title: 'Notebook Custodian Form', icon: 'hw', category: 'Device Management', priority: 'Normal', approval: true, subjectKey: 'serialNumber',
+  { id: 'notebook-custodian', title: 'PHB – Notebook Custodian Form', icon: 'hw', category: 'Device Management', priority: 'Normal', approval: false, subjectKey: 'serialNumber',
     desc: 'Acknowledge issuance, custody, and responsibility for a PHB company notebook and accessories.',
     keywords: ['notebook', 'laptop', 'custodian', 'handover', 'issuance', 'loaner'],
     fields: [
@@ -1056,7 +1065,7 @@ const FORMS = [
           'I agree to comply with PHB IT Security Policy and return all equipment upon transfer, resignation, or ITD request.'
         ] }
     ] },
-  { id: 'bmo-userid-termination', title: 'BMO UserID Termination Form', icon: 'userx', category: 'User Management', priority: 'High', approval: true, subjectKey: 'bmoUserId',
+  { id: 'bmo-userid-termination', title: 'PHB – BMO UserID Termination Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'bmoUserId',
     desc: 'Building Management Office (BMO) site user ID deactivation, revocation, and handover request.',
     keywords: ['bmo', 'building management', 'userid', 'termination', 'site office', 'revoke'],
     fields: [
@@ -1307,6 +1316,8 @@ function setSession(u, rows, usersListFromSP, rawData = {}) {
       AssigneeEmail: extractChoice(t.AssigneeEmail || t.AssignedToEmail || t.Assignee_x0020_Email || '').toLowerCase(),
       Remarks: extractChoice(t.Remarks || t.Comments || t.ResolutionRemarks || ''),
       Submitted: extractChoice(t.Submitted || t.SubmittedAt || t.SubmittedDate || t.Created || ''),
+        CreatedIso: extractChoice(t.CreatedIso || t.Created || t.SubmittedAt || ''),
+        ResolvedAt: extractChoice(t.ResolvedAt || t.ClosedAt || t.ClosedDate || ''),
       UpdatedAt: extractChoice(t.UpdatedAt || t.Modified || ''),
       Detail: t.Detail || t.Details || t.Description || '',
       AuditTrail: rawAudit
@@ -1586,7 +1597,8 @@ function openKb(id) {
 
 /* ==================== FORMS ==================== */
 function renderForms() {
-  $('formsGrid').innerHTML = FORMS.map(f => `
+  const visibleForms = FORMS.filter(f => ['it-clearance','it-incident-report','notebook-custodian','bmo-userid-termination'].includes(f.id));
+    $('formsGrid').innerHTML = visibleForms.map(f => `
     <button class="form-card" onclick="openForm('${f.id}')">
       <span class="ico"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">${ICON[f.icon] || ICON.other}</svg></span>
       <h3>${esc(f.title)}</h3>
@@ -1766,7 +1778,7 @@ function renderListView(all) {
   const tbody = $('ticketTableBody'), pager = $('ticketPager');
   if (!all.length) {
     const hint = $('statusFilterSelect').value === 'ACTIVE' ? 'No active tickets. Switch the status filter to "Resolved" or "All statuses" to see closed tickets.' : 'No tickets match your filters.';
-    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="9" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
     pager.innerHTML = '';
     return;
   }
@@ -1783,7 +1795,7 @@ function renderListView(all) {
     if (grouped && dept !== last) {
       last = dept;
       const n = sorted.filter(x => (extractChoice(x.Department) || 'Unassigned Department') === dept).length;
-      rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="8" class="py-2 px-4 font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></td></tr>`);
+      rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="9" class="py-2 px-4 font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></td></tr>`);
     }
     const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
     const pending = assignee === DEFAULT_PENDING_ASSIGNEE;
@@ -1795,7 +1807,8 @@ function renderListView(all) {
         <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
         <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
-        <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap text-[var(--c-soft)]">${esc(t.Submitted || t.CreatedIso || '')}</td>  
+          <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
         <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
         <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
         <td class="py-3.5 px-4 text-right"><button class="px-2.5 py-1 rounded-lg border border-[var(--c-line)] text-[var(--c-accent-blue)] font-sub-medium text-[11px]">View</button></td>
@@ -1895,14 +1908,14 @@ function renderDrawer() {
   /* closure box + requester in-progress update & Teams chat */
   const note = t.ClosureNote || t.Remarks || '';
   let box = '';
-  if (mine && !resolved) {
+  if (mine && !resolved && !isLeader()) {
     const assigneeEmail = extractChoice(t.AssigneeEmail || '');
     const teamsLink = assigneeEmail
       ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(assigneeEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`
       : '';
     box += `<div class="p-4 rounded-2xl border border-[var(--c-primary)]/40 bg-[var(--c-tint)]/55 space-y-2.5 mb-3">
       <div class="flex items-center justify-between gap-2">
-        <h4 class="font-title-extrabold text-xs uppercase tracking-wider text-[var(--c-primary)]">Requester Progress Update</h4>
+        <h4 class="font-title-extrabold text-xs uppercase tracking-wider text-[var(--c-primary)]">Update to IT</h4>
         ${teamsLink ? `<a href="${teamsLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with IT on Teams</a>` : ''}
       </div>
       <textarea id="drwRequesterNote" rows="2" class="inp" placeholder="Send updates, extra details, or reply to IT while ticket is in progress…"></textarea>
@@ -2576,7 +2589,7 @@ function openForm(id) {
   $('fmReqDept').value = extractChoice(currentUser.department) || '';
   $('fmFields').innerHTML = form.fields.map(fieldHTML).join('');
   mountAttach('form', 'fmAttach');
-  $('fmApproval').textContent = form.approval ? 'This request requires manager/HOD approval before IT can action it. You will be notified of progress, and you can track it in the Ticket Queue.' : 'You can track this request in the Ticket Queue after submitting.';
+  $('fmApproval').textContent = 'This form will be submitted directly to ITD. You can track it in the Ticket Queue after submission.';
   $('modalForm').classList.remove('hidden');
 }
 
@@ -2604,7 +2617,7 @@ async function submitDynamicForm(e) {
     action: 'create', formType: form.id, formName: form.title, approvalRequired: !!form.approval, formData: vals,
     requesterName: currentUser.name, requesterEmail: currentUser.email, department: extractChoice(currentUser.department),
     subject, category: form.category || vals.category || 'User Management', priority: vals.priority || form.priority,
-    detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open',
+    detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open', approvalRequired: false,
     attachmentLinks: links, attachments: links.join('\n'),
     assignee: DEFAULT_PENDING_ASSIGNEE, assignedTo: DEFAULT_PENDING_ASSIGNEE, assigneeEmail: '', assignedBy: '', assignBy: '',
     submittedAt: tr.at, createdIso: new Date().toISOString(), auditTrail: tr.serialized, trail: tr.trail

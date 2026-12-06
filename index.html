@@ -162,15 +162,6 @@ body.is-auth .auth-only { display: inline-flex; }
 .step-no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c-primary); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
 
 /* Forms */
-  #formDynamic { padding: 28px; }
-  #fmFields { gap: 20px; }
-  #fmFields > div { padding: 14px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-card); }
-  #fmFields > div.sm\:col-span-2 { padding: 16px; }
-  #fmFields .lbl { margin-bottom: 8px; font-size: 12px; color: var(--c-body); }
-  #fmFields .inp { min-height: 42px; }
-  #fmFields textarea.inp { min-height: 96px; }
-  @media (max-width:640px){ #formDynamic{padding:18px} #fmFields{gap:12px} }
-
 .form-card { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 22px; border-radius: 18px; color: #fff; background: var(--grad-main); min-height: 168px; transition: transform .16s, box-shadow .16s, filter .16s; }
 .form-card:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -16px rgba(10,148,152,.9); filter: brightness(1.04); }
 .form-card .ico { width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; }
@@ -477,10 +468,10 @@ body.is-leader .leader-only { display: inline-flex; }
         <button onclick="openNewTicketModal()" class="px-4 py-2 rounded-xl brand-gradient-bar text-xs font-sub-medium">+ New Ticket</button>
       </div>
       <div class="overflow-x-auto">
-        <table class="ticket-table w-full text-xs text-left">
+        <table class="w-full text-xs text-left">
           <thead><tr class="text-[10px] uppercase tracking-wider text-[var(--c-soft)] border-b border-[var(--c-line)]">
             <th class="py-2 px-4">ID</th><th class="py-2 px-4">Subject</th><th class="py-2 px-4">Department</th><th class="py-2 px-4">Category</th>
-            <th class="py-2 px-4">Created At</th><th class="py-2 px-4">Resolved At</th><th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
+            <th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
           </tr></thead>
           <tbody id="ticketTableBody" class="divide-y divide-[var(--c-line)]"></tbody>
         </table>
@@ -495,7 +486,7 @@ body.is-leader .leader-only { display: inline-flex; }
     <div class="banner">
       <p class="eyebrow">ITD Support Service Request · Responses Overview</p>
       <h1>Support Service Request Analytics</h1>
-      <p>A concise audit view of tickets created, resolved, overdue, confirmed by requesters and completed within SLA.</p>
+      <p>Live service breakdown by ITD category, sub-service SLA distribution, priority split, and request trends.</p>
     </div>
     <div class="flex flex-wrap items-center gap-2">
       <select id="dashPeriod" onchange="renderDashboard()" class="inp !w-auto">
@@ -628,7 +619,7 @@ body.is-leader .leader-only { display: inline-flex; }
       <button onclick="closeModal('modalForm')" class="text-white/80 hover:text-white" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
     <form id="formDynamic" onsubmit="submitDynamicForm(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
-      <div class="requester-grid p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
+      <div class="grid sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
         <div><span class="lbl">Requester</span><input id="fmReqName" class="inp" readonly></div>
         <div><span class="lbl">Email</span><input id="fmReqEmail" class="inp font-mono" readonly></div>
         <div><span class="lbl">Department</span><input id="fmReqDept" class="inp" readonly></div>
@@ -655,7 +646,7 @@ body.is-leader .leader-only { display: inline-flex; }
       <button onclick="closeModal('modalNewTicket')" class="text-[var(--c-soft)] hover:text-[var(--c-primary)]" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
     <form onsubmit="handleNewTicketSubmit(event)" class="p-6 space-y-4 text-xs overflow-y-auto">
-      <div class="requester-grid p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
+      <div class="grid sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
         <div><label class="lbl">Requester Name</label><input id="formReqName" type="text" readonly required class="inp"></div>
         <div><label class="lbl">Requester Email</label><input id="formReqEmail" type="email" readonly required class="inp font-mono"></div>
         <div><label class="lbl">Department</label><input id="formDept" type="text" readonly class="inp"></div>
@@ -783,9 +774,9 @@ const CONFIG = {
   flows: {
     load: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/eaf49b60f83e47d48d86407219ecb944/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9k6JGlDLpEgdR2BwpTi5PqgKyM-NL7E_S80pIrO4Cmk',
     create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c',
-    save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/25/workflows/48840d9846b348589a91e6569bdd7e7f/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=-_ngPzJ7VsawytOYzJSA_OPQwTbf0NLvCGKPrjq0Iaw',
+    save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/01/workflows/eb61e2c74bb64ddc829c58e048b1e054/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R39p07RJLqVOr7jUAdd1fpNImxnOqiykaYPmb4TMHl0',
     notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/2ece387695584e40b7ab291f83fd67b8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U-lpNp1C-dR54r9R_USBFFapChNomovLGOQNU16xrPg',
-    form: ''          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
+    form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c'          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
   },
   /* ORBIT AI = Copilot Studio agent shown in an iframe, visible even when signed out.
      Paste EITHER the whole embed code from Copilot Studio (<iframe src="…"></iframe>) OR just its src URL.
@@ -1012,7 +1003,7 @@ const FORMS = [
       { k: 'needBy', label: 'Needed by', type: 'date' },
       { k: 'justification', label: 'Business justification', type: 'textarea', required: true, full: true }
     ] },
-  { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'staffNo',
+  { id: 'it-clearance', title: 'IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: true, subjectKey: 'staffNo',
     desc: 'Official IT asset return and digital clearance checklist prior to leaving PHB.',
     keywords: ['clearance', 'exit', 'resign', 'return laptop', 'offboarding', 'assets'],
     fields: [
@@ -1031,7 +1022,7 @@ const FORMS = [
       { k: 'witnessName', label: 'Witness / Supervisor Name', type: 'text', required: true },
       { k: 'witnessDesignation', label: 'Witness Designation', type: 'text', required: true }
     ] },
-  { id: 'it-incident-report', title: 'PHB – IT Incident Report Form', icon: 'other', category: 'System Administration', priority: 'High', approval: false, subjectKey: 'systemDeviceName',
+  { id: 'it-incident-report', title: 'IT Incident Report Form', icon: 'other', category: 'System Administration', priority: 'High', approval: true, subjectKey: 'systemDeviceName',
     desc: 'Report theft, loss, hardware damage, virus/hacker activity, or IT control incidents.',
     keywords: ['incident', 'theft', 'lost', 'stolen', 'damage', 'virus', 'hacker', 'security'],
     fields: [
@@ -1047,7 +1038,7 @@ const FORMS = [
       { k: 'policeReportNo', label: 'Police Report Number (if Yes)', type: 'text' },
       { k: 'reportingOfficer', label: 'Police Reporting Officer & Station (if Yes)', type: 'text', full: true }
     ] },
-  { id: 'notebook-custodian', title: 'PHB – Notebook Custodian Form', icon: 'hw', category: 'Device Management', priority: 'Normal', approval: false, subjectKey: 'serialNumber',
+  { id: 'notebook-custodian', title: 'Notebook Custodian Form', icon: 'hw', category: 'Device Management', priority: 'Normal', approval: true, subjectKey: 'serialNumber',
     desc: 'Acknowledge issuance, custody, and responsibility for a PHB company notebook and accessories.',
     keywords: ['notebook', 'laptop', 'custodian', 'handover', 'issuance', 'loaner'],
     fields: [
@@ -1065,7 +1056,7 @@ const FORMS = [
           'I agree to comply with PHB IT Security Policy and return all equipment upon transfer, resignation, or ITD request.'
         ] }
     ] },
-  { id: 'bmo-userid-termination', title: 'PHB – BMO UserID Termination Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'bmoUserId',
+  { id: 'bmo-userid-termination', title: 'BMO UserID Termination Form', icon: 'userx', category: 'User Management', priority: 'High', approval: true, subjectKey: 'bmoUserId',
     desc: 'Building Management Office (BMO) site user ID deactivation, revocation, and handover request.',
     keywords: ['bmo', 'building management', 'userid', 'termination', 'site office', 'revoke'],
     fields: [
@@ -1316,8 +1307,6 @@ function setSession(u, rows, usersListFromSP, rawData = {}) {
       AssigneeEmail: extractChoice(t.AssigneeEmail || t.AssignedToEmail || t.Assignee_x0020_Email || '').toLowerCase(),
       Remarks: extractChoice(t.Remarks || t.Comments || t.ResolutionRemarks || ''),
       Submitted: extractChoice(t.Submitted || t.SubmittedAt || t.SubmittedDate || t.Created || ''),
-        CreatedIso: extractChoice(t.CreatedIso || t.Created || t.SubmittedAt || ''),
-        ResolvedAt: extractChoice(t.ResolvedAt || t.ClosedAt || t.ClosedDate || ''),
       UpdatedAt: extractChoice(t.UpdatedAt || t.Modified || ''),
       Detail: t.Detail || t.Details || t.Description || '',
       AuditTrail: rawAudit
@@ -1597,8 +1586,7 @@ function openKb(id) {
 
 /* ==================== FORMS ==================== */
 function renderForms() {
-  const visibleForms = FORMS.filter(f => ['it-clearance','it-incident-report','notebook-custodian','bmo-userid-termination'].includes(f.id));
-    $('formsGrid').innerHTML = visibleForms.map(f => `
+  $('formsGrid').innerHTML = FORMS.map(f => `
     <button class="form-card" onclick="openForm('${f.id}')">
       <span class="ico"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">${ICON[f.icon] || ICON.other}</svg></span>
       <h3>${esc(f.title)}</h3>
@@ -1778,7 +1766,7 @@ function renderListView(all) {
   const tbody = $('ticketTableBody'), pager = $('ticketPager');
   if (!all.length) {
     const hint = $('statusFilterSelect').value === 'ACTIVE' ? 'No active tickets. Switch the status filter to "Resolved" or "All statuses" to see closed tickets.' : 'No tickets match your filters.';
-    tbody.innerHTML = `<tr><td colspan="10" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
     pager.innerHTML = '';
     return;
   }
@@ -1795,7 +1783,7 @@ function renderListView(all) {
     if (grouped && dept !== last) {
       last = dept;
       const n = sorted.filter(x => (extractChoice(x.Department) || 'Unassigned Department') === dept).length;
-      rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="10" class="py-2 px-4 font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></td></tr>`);
+      rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="8" class="py-2 px-4 font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></td></tr>`);
     }
     const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
     const pending = assignee === DEFAULT_PENDING_ASSIGNEE;
@@ -1805,10 +1793,9 @@ function renderListView(all) {
       <tr onclick="openTicketDrawer('${esc(t.TicketID)}')" class="hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
         <td class="py-3.5 px-4 font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(t.TicketID)}</td>
         <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
-        <td class="ticket-dept py-3.5 px-4 text-[var(--c-soft)]">${esc(dept)}</td>
+        <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
-        <td class="py-3.5 px-4 whitespace-nowrap text-[var(--c-soft)]">${esc(t.Submitted || t.CreatedIso || '')}</td>  
-          <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
         <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
         <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
         <td class="py-3.5 px-4 text-right"><button class="px-2.5 py-1 rounded-lg border border-[var(--c-line)] text-[var(--c-accent-blue)] font-sub-medium text-[11px]">View</button></td>
@@ -1908,14 +1895,14 @@ function renderDrawer() {
   /* closure box + requester in-progress update & Teams chat */
   const note = t.ClosureNote || t.Remarks || '';
   let box = '';
-  if (mine && !resolved && !isLeader()) {
+  if (mine && !resolved) {
     const assigneeEmail = extractChoice(t.AssigneeEmail || '');
     const teamsLink = assigneeEmail
       ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(assigneeEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`
       : '';
     box += `<div class="p-4 rounded-2xl border border-[var(--c-primary)]/40 bg-[var(--c-tint)]/55 space-y-2.5 mb-3">
       <div class="flex items-center justify-between gap-2">
-        <h4 class="font-title-extrabold text-xs uppercase tracking-wider text-[var(--c-primary)]">Update to IT</h4>
+        <h4 class="font-title-extrabold text-xs uppercase tracking-wider text-[var(--c-primary)]">Requester Progress Update</h4>
         ${teamsLink ? `<a href="${teamsLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with IT on Teams</a>` : ''}
       </div>
       <textarea id="drwRequesterNote" rows="2" class="inp" placeholder="Send updates, extra details, or reply to IT while ticket is in progress…"></textarea>
@@ -2196,7 +2183,7 @@ function initItdTicketForm() {
 function onItdCategoryChange() {
   const cat = $('formCategory').value;
   const detSel = $('formServiceDetail');
-  detSel.innerHTML = (ITD_CATALOG[cat] || []).map(d => { const clean = d.replace(/\s*\[[^\]]+\]\s*$/, '').trim(); return `<option value="${esc(d)}">${esc(clean)}</option>`; }).join('');
+  detSel.innerHTML = (ITD_CATALOG[cat] || []).map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
   onItdDetailChange();
 }
 
@@ -2212,7 +2199,7 @@ function onItdDetailChange() {
     wrap.innerHTML = `
       <div class="grid sm:grid-cols-2 gap-3">
         <div>
-          <label class="lbl">Device Type <span class="text-[var(--c-orange)]">*</span></label>
+          <label class="lbl">Device Breakdown (Pecahan Device) <span class="text-[var(--c-orange)]">*</span></label>
           <select id="formDeviceItem" class="inp" onchange="$('formDeviceOtherWrap').classList.toggle('hidden', this.value !== 'Other')">
             ${DEVICE_PECAHAN_ITEMS.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}
           </select>
@@ -2251,7 +2238,7 @@ function onItdDetailChange() {
     wrap.classList.remove('hidden');
     wrap.innerHTML = `
       <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 font-sub-medium">
-        Mandatory Policy: Every Access Management request requires Reporting Manager / HOD approval via Teams.
+        Mandatory Policy: Every Access Management request requires Reporting Manager / HOD approval via Power Automate before ITD provisioning.
       </div>
       <div class="grid sm:grid-cols-2 gap-3">
         <div>
@@ -2325,7 +2312,7 @@ async function handleNewTicketSubmit(e) {
 
   if (cat === 'Device Management' && $('formDeviceItem')) {
     const dev = $('formDeviceItem').value === 'Other' ? ($('formDeviceOther').value.trim() || 'Other') : $('formDeviceItem').value;
-    extraLines.push(`Device Type: ${dev}`);
+    extraLines.push(`Device Item (Pecahan): ${dev}`);
     if ($('formDeviceAsset').value.trim()) extraLines.push(`Asset Tag / Serial No.: ${$('formDeviceAsset').value.trim()}`);
   } else if ((cat === 'Software Support' || serviceDetail.includes('Install/Uninstall software')) && $('formSoftwareItem')) {
     const sw = $('formSoftwareItem').value === 'Other' ? ($('formSoftwareOther').value.trim() || 'Other') : $('formSoftwareItem').value;
@@ -2459,22 +2446,29 @@ function renderDashboard() {
     .map((c, idx) => renderFormQuestionCard(idx + 2, `ITD Service Details - ${c}`, detailByCat[c]))
     .join('');
 
-  const auditProgress = [
-    ['Resolved within SLA', withinTarget, resolved.length],
-    ['Requester-confirmed closure', confirmedClosed, resolved.length],
-    ['Open tickets within SLA', Math.max(0, openRows.length - overdueOpen), openRows.length],
-    ['Overdue open tickets', overdueOpen, openRows.length]
-  ];
-  const auditBarsHtml = `
-    <div class="audit-progress-card space-y-3">
-      <div class="flex items-baseline justify-between gap-3 border-b border-[var(--c-line)] pb-2">
-        <h3 class="font-title-extrabold text-sm">Audit &amp; Resolution Progress</h3>
-        <span class="font-mono text-[11px] text-[var(--c-soft)]">SLA compliance ${slaPct}%</span>
+  const wordFreq = {};
+  inPeriod.forEach(x => {
+    botTokens(`${x.t.Subject} ${plainDetail(x.t)}`).forEach(w => {
+      if (w.length >= 3) wordFreq[w] = (wordFreq[w] || 0) + 1;
+    });
+  });
+  const topWords = Object.entries(wordFreq).sort((a, b) => b[1] - a[1]).slice(0, 18);
+  const maxW = topWords.length ? topWords[0][1] : 1;
+  const wordCloudHtml = `
+    <div class="card p-5 space-y-3">
+      <div class="flex items-baseline justify-between border-b border-[var(--c-line)] pb-2">
+        <h3 class="font-title-extrabold text-sm">Top Issue &amp; Request Keywords</h3>
+        <span class="font-mono text-[11px] text-[var(--c-soft)]">${inPeriod.length} Responses</span>
       </div>
-      <p class="text-xs text-[var(--c-soft)]">Evidence for ITD, Internal Audit and HR: closure confirmation, SLA achievement and overdue backlog.</p>
-      ${auditProgress.map(([label,value,total]) => { const pct = total ? Math.round(value / total * 100) : 0; return `<div class="audit-bar"><span class="font-sub-medium">${esc(label)}</span><div class="track"><div class="fill" style="width:${pct}%"></div></div><span class="value">${value} (${pct}%)</span></div>`; }).join('')}
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        ${topWords.map(([w, n]) => {
+          const size = Math.round(12 + (n / maxW) * 12);
+          return `<span style="font-size:${size}px" class="px-2.5 py-1 rounded-full bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] font-title-extrabold">${esc(w)} <small class="font-mono opacity-70">(${n})</small></span>`;
+        }).join('') || '<span class="text-xs text-[var(--c-soft)]">No keyword data yet.</span>'}
+      </div>
     </div>`;
-  $('dashFormsOverview').innerHTML = `${auditBarsHtml}${q1Html}<div class="grid md:grid-cols-2 gap-4">${subCardsHtml}</div>`;
+
+  $('dashFormsOverview').innerHTML = `${q1Html}<div class="grid md:grid-cols-2 gap-4">${subCardsHtml}${wordCloudHtml}</div>`;
   $('dashNote').textContent = `Showing ${inPeriod.length} total ITD responses in the selected period (${resolved.length} resolved).`;
 }
 
@@ -2488,8 +2482,6 @@ function printOfficialPhbForm() {
     return `<tr><th style="width:34%;text-align:left;padding:8px;border:1px solid #111;background:#f3f4f6">${esc(f.label)}</th><td style="padding:8px;border:1px solid #111">${esc(val || '—')}</td></tr>`;
   }).join('');
 
-  const phbLogoSrc = document.querySelector('img[alt="PHB Logo"]')?.src || '';
-  const officialLogoLibraryUrl = 'https://phbcommy.sharepoint.com/sites/SSD/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FSSD%2FShared%20Documents%2FResources%2FDigital%20Image%20Bank%2F2%2ELogo%20and%20Subsidiaries%2FPHB%20Main%20Group%20Logo%2FPHB%20logo%5Fdesign%5FFINAL%5FOL%2D01%20copy%2Epng&viewid=b5264cd8%2D5b0c%2D49dc%2Da085%2D6a5390c9f044&parent=%2Fsites%2FSSD%2FShared%20Documents%2FResources%2FDigital%20Image%20Bank%2F2%2ELogo%20and%20Subsidiaries%2FPHB%20Main%20Group%20Logo';
   const w = window.open('', '_blank', 'width=850,height=950');
   w.document.write(`<!DOCTYPE html><html><head><title>${esc(form.title)} - PHB</title></head>
   <body style="font-family:Arial,sans-serif;padding:28px;color:#111">
@@ -2498,8 +2490,16 @@ function printOfficialPhbForm() {
         <div style="font-weight:800;font-size:13px;letter-spacing:.04em">BUSINESS IT DEPARTMENT</div>
         <div style="font-size:11px;color:#444">Pelaburan Hartanah Berhad (PHB)</div>
       </div>
-      <div style="display:flex;align-items:center;justify-content:flex-end;min-width:260px">
-        ${phbLogoSrc ? `<img src="${phbLogoSrc}" alt="PHB logo" style="display:block;max-width:260px;max-height:58px;object-fit:contain">` : `<a href="${officialLogoLibraryUrl}" style="font-weight:800;color:#111;text-decoration:none">PHB · PELABURAN HARTANAH BERHAD</a>`}
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="44" height="36" viewBox="0 0 60 48">
+          <polygon points="15,4 28,24 15,44 2,24" fill="#CAD400"/>
+          <polygon points="45,4 58,24 45,44 32,24" fill="#CAD400"/>
+          <polygon points="30,12 42,24 30,36 18,24" fill="#8DB600"/>
+        </svg>
+        <div>
+          <div style="font-size:28px;font-weight:900;line-height:1;letter-spacing:-1px">PHB</div>
+          <div style="font-size:7.5px;font-weight:700;letter-spacing:.05em">PELABURAN HARTANAH BERHAD</div>
+        </div>
       </div>
     </div>
     <div style="background:#111;color:#fff;text-align:center;font-weight:800;padding:8px;font-size:15px;letter-spacing:.06em;margin-bottom:16px">
@@ -2576,7 +2576,7 @@ function openForm(id) {
   $('fmReqDept').value = extractChoice(currentUser.department) || '';
   $('fmFields').innerHTML = form.fields.map(fieldHTML).join('');
   mountAttach('form', 'fmAttach');
-  $('fmApproval').textContent = 'This form will be submitted directly to ITD. You can track it in the Ticket Queue after submission.';
+  $('fmApproval').textContent = form.approval ? 'This request requires manager/HOD approval before IT can action it. You will be notified of progress, and you can track it in the Ticket Queue.' : 'You can track this request in the Ticket Queue after submitting.';
   $('modalForm').classList.remove('hidden');
 }
 
@@ -2604,7 +2604,7 @@ async function submitDynamicForm(e) {
     action: 'create', formType: form.id, formName: form.title, approvalRequired: !!form.approval, formData: vals,
     requesterName: currentUser.name, requesterEmail: currentUser.email, department: extractChoice(currentUser.department),
     subject, category: form.category || vals.category || 'User Management', priority: vals.priority || form.priority,
-    detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open', approvalRequired: false,
+    detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open',
     attachmentLinks: links, attachments: links.join('\n'),
     assignee: DEFAULT_PENDING_ASSIGNEE, assignedTo: DEFAULT_PENDING_ASSIGNEE, assigneeEmail: '', assignedBy: '', assignBy: '',
     submittedAt: tr.at, createdIso: new Date().toISOString(), auditTrail: tr.serialized, trail: tr.trail

@@ -1193,7 +1193,7 @@ function renderSimulateRoleButtons() {
 }
 
 async function fetchOutlookProfile() {
-  if (DEMO || !msalApp) return { department: '', jobTitle: '' };
+  if (!msalApp) return { department: '', jobTitle: '' };
   try {
     const account = msalApp.getActiveAccount() || msalApp.getAllAccounts()[0];
     if (!account) return { department: '', jobTitle: '' };
@@ -1208,7 +1208,7 @@ async function fetchOutlookProfile() {
 }
 
 async function startSSO() {
-  if (DEMO) { showToast('Configure Power Automate flow URLs to sign in.', 'error'); return; }
+  // Microsoft 365 sign-in works independently from Power Automate.
   if (!msalApp) { showToast('MSAL library is not initialized or invalid Client ID.', 'error'); return; }
   showToast('Connecting to Microsoft 365...', 'info');
   try {
@@ -1333,7 +1333,6 @@ function setSession(u, rows, usersListFromSP, rawData = {}) {
 }
 
 async function getToken() {
-  if (DEMO) return '';
   const account = msalApp.getActiveAccount() || msalApp.getAllAccounts()[0];
   if (!account) throw new Error("No active Microsoft 365 account found. Please sign in.");
   const req = { scopes: ['User.Read'], account };
@@ -2328,7 +2327,6 @@ async function handleNewTicketSubmit(e) {
     extraLines.push(`Approving Manager: ${managerName} (${managerEmail})`);
   }
 
-')}
   const fullDetailText = `${extraLines.join('\n')}\n\nDescription:\n${$('formDetail').value.trim()}`;
   const tr = initialTrail(`ITD Support Request Created by ${$('formReqName').value.trim()}${approvalRequired ? ' (Pending Manager Approval)' : ''}`);
   const payload = {
@@ -2337,7 +2335,6 @@ async function handleNewTicketSubmit(e) {
     department: $('formDept').value, detail: detailWithLinks(fullDetailText, links),
     status: approvalRequired ? 'Pending' : 'Open',
     approvalRequired, managerName, managerEmail,
-'),
     attachmentLinks: links, attachments: links.join('\n'),
     assignee: DEFAULT_PENDING_ASSIGNEE, assignedTo: DEFAULT_PENDING_ASSIGNEE, assigneeEmail: '', assignedBy: '', assignBy: '',
     submittedAt: tr.at, createdIso: new Date().toISOString(), auditTrail: tr.serialized, trail: tr.trail
@@ -2437,8 +2434,7 @@ function renderDashboard() {
   inPeriod.forEach(x => {
     const c = x.t.Category || 'Others';
     catCounts[c] = (catCounts[c] || 0) + 1;
-    const detMatch = String(x.t.Detail || '').match(/ITD Service Detail:\s*([^
-]+)/i);
+    const detMatch = String(x.t.Detail || '').match(/ITD Service Detail:\s*([^\r\n]+)/i);
     const det = detMatch ? detMatch[1].trim() : (x.t.Subject || 'General Request');
     detailByCat[c] = detailByCat[c] || {};
     detailByCat[c][det] = (detailByCat[c][det] || 0) + 1;

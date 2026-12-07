@@ -2212,7 +2212,7 @@ function onItdDetailChange() {
     wrap.innerHTML = `
       <div class="grid sm:grid-cols-2 gap-3">
         <div>
-          <label class="lbl">Device Breakdown (Pecahan Device) <span class="text-[var(--c-orange)]">*</span></label>
+          <label class="lbl">Device Breakdown <span class="text-[var(--c-orange)]">*</span></label>
           <select id="formDeviceItem" class="inp" onchange="$('formDeviceOtherWrap').classList.toggle('hidden', this.value !== 'Other')">
             ${DEVICE_PECAHAN_ITEMS.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join('')}
           </select>

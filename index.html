@@ -162,14 +162,6 @@ body.is-auth .auth-only { display: inline-flex; }
 .step-no { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c-primary); color: #fff; font-weight: 800; font-size: 12px; display: flex; align-items: center; justify-content: center; }
 
 /* Forms */
-  #formDynamic { padding: 28px; }
-  #fmFields { gap: 20px; }
-  #fmFields > div { padding: 14px; border: 1px solid var(--c-line); border-radius: 14px; background: var(--c-card); }
-  #fmFields > div.sm\:col-span-2 { padding: 16px; }
-  #fmFields .lbl { margin-bottom: 8px; font-size: 12px; color: var(--c-body); }
-  #fmFields .inp { min-height: 42px; }
-  #fmFields textarea.inp { min-height: 96px; }
-  @media (max-width:640px){ #formDynamic{padding:18px} #fmFields{gap:12px} }
 
 .form-card { display: flex; flex-direction: column; gap: 10px; text-align: left; padding: 22px; border-radius: 18px; color: #fff; background: var(--grad-main); min-height: 168px; transition: transform .16s, box-shadow .16s, filter .16s; }
 .form-card:hover { transform: translateY(-3px); box-shadow: 0 16px 28px -16px rgba(10,148,152,.9); filter: brightness(1.04); }
@@ -302,6 +294,85 @@ body.is-leader .leader-only { display: inline-flex; }
 #toastContainer { z-index: 90; }
 @media (max-width: 640px) { .banner { padding: 24px 20px; } .oai { right: 10px; bottom: 10px; } }
 @media print { .oai, .topbar { display: none !important; } }
+
+/* ===== v9: clean forms, collapsible departments, Teams card, dashboard ===== */
+.form-shell { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.form-body { padding: 24px 28px 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 28px; font-size: 13.5px; }
+.fsec { display: flex; flex-direction: column; gap: 14px; }
+.fsec-title { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c-primary); }
+.fsec-title::after { content: ''; flex: 1; height: 1px; background: var(--c-line); }
+.fsec-opt { font-size: 10px; font-weight: 600; letter-spacing: .03em; text-transform: none; color: var(--c-soft); }
+.fgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+.fgrid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fgrid > .col-full { grid-column: 1 / -1; }
+.fsec-box { padding: 16px; border-radius: 16px; background: var(--c-bg); border: 1px solid var(--c-line); }
+.form-body .lbl { margin-bottom: 7px; font-size: 12.5px; font-weight: 700; color: var(--c-body); }
+.form-body .inp { min-height: 44px; padding: 11px 14px; font-size: 14px; border-radius: 12px; }
+.form-body textarea.inp { min-height: 104px; line-height: 1.5; resize: vertical; }
+.form-body .inp[readonly] { background: transparent; border-style: dashed; color: var(--c-soft); }
+.subfield-box { margin-top: 4px; padding: 18px; border-radius: 16px; border: 1px solid var(--c-line); background: var(--c-bg); display: flex; flex-direction: column; gap: 18px; }
+.subfield-box.hidden { display: none; }
+.subfield-box .grid { gap: 18px 16px !important; }
+.chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.chk-grid.one { grid-template-columns: 1fr; }
+.chk-item { display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--c-line); background: var(--c-card); font-size: 13px; line-height: 1.4; cursor: pointer; transition: border-color .15s, background .15s; }
+.chk-item:hover { border-color: var(--c-primary); }
+.chk-item input { margin-top: 2px; flex: none; width: 16px; height: 16px; }
+.chk-item:has(input:checked) { background: var(--c-tint); border-color: var(--c-primary); }
+.note-box { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--c-blue-tint); font-size: 12.5px; line-height: 1.5; color: var(--c-soft); }
+.form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 16px 28px; border-top: 1px solid var(--c-line); background: var(--c-card); }
+@media (max-width: 640px) { .fgrid, .fgrid-3 { grid-template-columns: 1fr; } .chk-grid { grid-template-columns: 1fr; } .form-body { padding: 20px 18px 8px; } .form-foot { padding: 14px 18px; } }
+
+.dept-row { cursor: pointer; user-select: none; background: var(--c-tint); }
+.dept-row:hover { background: var(--c-blue-tint); }
+.chev { display: inline-block; margin-right: 8px; font-size: 9px; color: var(--c-primary); transition: transform .15s; }
+.chev.open { transform: rotate(90deg); }
+.dept-hint { float: right; font-size: 11px; font-weight: 700; color: var(--c-soft); }
+
+.tm-card { height: 100%; overflow-y: auto; padding: 22px 20px; display: flex; flex-direction: column; gap: 18px; background: var(--c-card); }
+.tm-head { display: flex; align-items: center; gap: 14px; }
+.tm-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: #464EB8; color: #fff; display: flex; align-items: center; justify-content: center; }
+.tm-title { font-weight: 800; font-size: 17px; line-height: 1.2; color: var(--c-body); }
+.tm-sub { margin-top: 3px; font-size: 12.5px; color: var(--c-soft); line-height: 1.4; }
+.tm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.tm-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; border-radius: 12px; background: var(--c-bg); border: 1px solid var(--c-line); font-size: 13px; line-height: 1.4; }
+.tm-steps li span { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #464EB8; color: #fff; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; }
+.tm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.tm-btn { flex: 1; text-align: center; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--c-line); font-weight: 700; font-size: 13px; color: var(--c-body); background: var(--c-card); }
+.tm-btn:hover { border-color: #464EB8; color: #464EB8; }
+.tm-btn.primary { background: #464EB8; border-color: #464EB8; color: #fff; }
+.tm-btn.primary:hover { filter: brightness(1.1); color: #fff; }
+.tm-link { font-size: 12.5px; font-weight: 700; color: var(--c-primary); }
+.tm-note { font-size: 11.5px; line-height: 1.5; color: var(--c-soft); }
+
+.dash-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.dcard { padding: 24px 26px; }
+.dcard-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.dcard-h h3 { font-size: 16px; font-weight: 800; }
+.dcard-h > span { font-size: 12px; color: var(--c-soft); }
+.dash-empty { padding: 36px 0; text-align: center; font-size: 13px; color: var(--c-soft); }
+.legend-line { display: flex; gap: 18px; margin: -6px 0 12px; font-size: 12px; color: var(--c-soft); }
+.legend-line i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.vchart { display: flex; align-items: flex-end; gap: 14px; height: 230px; }
+.vgroup { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; }
+.vbars { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; gap: 6px; }
+.vcol2 { width: min(30px, 44%); height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.vcol2 .n { margin-bottom: 4px; font-size: 11px; font-weight: 700; color: var(--c-body); white-space: nowrap; }
+.vb { width: 100%; min-height: 3px; border-radius: 8px 8px 3px 3px; transition: height .8s cubic-bezier(.2, .8, .2, 1); }
+.vlab { padding-top: 10px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--c-soft); }
+.hb2 { display: grid; grid-template-columns: minmax(110px, 170px) 1fr 40px; gap: 12px; align-items: center; margin: 14px 0; font-size: 13px; }
+.hb2 .nm { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hb2 .trk { height: 14px; border-radius: 999px; background: var(--c-bg); border: 1px solid var(--c-line); overflow: hidden; }
+.hb2 .fill { height: 100%; width: 0; border-radius: 999px; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+.hb2 .vv { text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
+.cat-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+.dtable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.dtable th { padding: 10px 14px; text-align: left; font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--c-soft); border-bottom: 1px solid var(--c-line); white-space: nowrap; }
+.dtable td { padding: 13px 14px; border-bottom: 1px solid var(--c-line); vertical-align: middle; }
+.chip-ok, .chip-bad { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.chip-ok { background: var(--c-tint); color: var(--c-primary); }
+.chip-bad { background: #FDE8E4; color: #B42318; }
+@media (max-width: 900px) { .cat-cols { grid-template-columns: 1fr; } .hb2 { grid-template-columns: 96px 1fr 34px; gap: 8px; } .vchart { gap: 8px; } }
 </style>
 </head>
 <body class="min-h-screen">
@@ -476,6 +547,7 @@ body.is-leader .leader-only { display: inline-flex; }
         <button onclick="loadSession(true)" class="px-3 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Refresh</button>
         <button onclick="openNewTicketModal()" class="px-4 py-2 rounded-xl brand-gradient-bar text-xs font-sub-medium">+ New Ticket</button>
       </div>
+      <div id="groupTools" class="hidden justify-end gap-4 text-xs mb-2"><button type="button" onclick="collapseAllDepts(true)" class="font-sub-medium text-[var(--c-soft)] hover:text-[var(--c-primary)]">Collapse all departments</button><button type="button" onclick="collapseAllDepts(false)" class="font-sub-medium text-[var(--c-soft)] hover:text-[var(--c-primary)]">Expand all</button></div>
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead><tr class="text-[10px] uppercase tracking-wider text-[var(--c-soft)] border-b border-[var(--c-line)]">
@@ -491,24 +563,37 @@ body.is-leader .leader-only { display: inline-flex; }
   </section>
 
   <!-- ==================== DASHBOARD (Forms Responses Overview Style) ==================== -->
-  <section id="viewDashboard" class="tab-view hidden space-y-5">
+  <section id="viewDashboard" class="tab-view hidden space-y-6">
     <div class="banner">
-      <p class="eyebrow">ITD Support Service Request · Responses Overview</p>
-      <h1>Support Service Request Analytics</h1>
+      <p class="eyebrow">Dashboard</p>
+      <h1>Ticket Dashboard</h1>
       <p>A concise operational view of tickets created, tickets closed, open backlog, resolution time and service demand.</p>
     </div>
-    <div class="flex flex-wrap items-center gap-2">
-      <select id="dashPeriod" onchange="renderDashboard()" class="inp !w-auto">
+    <div class="dash-toolbar">
+      <select id="dashPeriod" onchange="dashFilterChanged()" class="inp !w-auto">
         <option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 6 months</option><option value="365">Last 12 months</option><option value="all">All time</option>
       </select>
-      <select id="dashDept" onchange="renderDashboard()" class="inp !w-auto"><option value="ALL">All departments</option></select>
+      <select id="dashDept" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All departments</option></select>
+      <select id="dashCat" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All categories</option></select>
       <span class="ml-auto inline-flex gap-2">
-        <button onclick="exportAuditExcel()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit log (Excel)</button>
-        <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit log (PDF)</button>
+        <button onclick="exportAuditExcel()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (Excel)</button>
+        <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (PDF)</button>
       </span>
     </div>
     <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
-    <div id="dashFormsOverview" class="space-y-4"></div>
+    <div class="grid lg:grid-cols-3 gap-5">
+      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Last 6 months</span></div><div id="dashVolume"></div></div>
+      <div class="card dcard"><div class="dcard-h"><h3>Ticket status</h3><span id="dashStatusTotal"></span></div><div id="dashStatus"></div></div>
+      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Average time to close</h3><span>By month closed</span></div><div id="dashAvg"></div></div>
+      <div class="card dcard"><div class="dcard-h"><h3>Priority</h3><span>Tickets created</span></div><div id="dashPrio"></div></div>
+      <div class="card dcard lg:col-span-3"><div class="dcard-h"><h3>Service category</h3><span>Tickets created in the period</span></div><div id="dashCategory"></div></div>
+    </div>
+    <div class="card dcard">
+      <div class="dcard-h"><h3>Audit log: created and closed dates</h3><span class="inline-flex items-center gap-3"><span id="dashAuditCount" class="font-mono"></span>
+        <select onchange="dashAuditSet(this.value)" class="inp !w-auto !py-1.5 !text-xs"><option value="ALL">All tickets</option><option value="CLOSED">Closed only</option><option value="OPEN">Still open</option></select></span></div>
+      <div class="overflow-x-auto"><table class="dtable"><thead><tr><th>Ticket</th><th>Service category</th><th>Priority</th><th>Status</th><th>Created</th><th>Closed</th><th>Time to close</th><th>SLA</th></tr></thead><tbody id="dashAuditBody"></tbody></table></div>
+      <div id="dashAuditPager" class="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-[var(--c-soft)]"></div>
+    </div>
     <p id="dashNote" class="text-[11px] text-[var(--c-soft)]"></p>
   </section>
 
@@ -536,9 +621,9 @@ body.is-leader .leader-only { display: inline-flex; }
     <div class="banner">
       <p class="eyebrow">Forms</p>
       <h1>Request something from IT</h1>
-      <p>Choose a form, fill in the details and it goes straight into the IT ticket queue.</p>
+      <p>Official PHB forms. Fill in the details and the form is submitted directly to ITD, where you can track it in the Ticket Queue.</p>
     </div>
-    <div id="formsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    <div id="formsGrid" class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5"></div>
   </section>
 </main>
 
@@ -560,7 +645,7 @@ body.is-leader .leader-only { display: inline-flex; }
     </div>
     <div class="oai-modes" role="tablist">
       <button class="oai-mode" data-mode="chat" onclick="setAiMode('chat')">Support chat</button>
-      <button class="oai-mode" data-mode="ai" onclick="setAiMode('ai')">ORBIT Agent in Teams</button>
+      <button class="oai-mode" data-mode="ai" onclick="setAiMode('ai')">ORBIT AI (Teams)</button>
     </div>
     <div class="oai-body">
       <div id="oaiChat" class="flex flex-col flex-1 min-h-0">
@@ -627,20 +712,31 @@ body.is-leader .leader-only { display: inline-flex; }
       <div><p class="text-[10px] font-mono uppercase tracking-widest text-[#3FE0A0]">ORBIT Form</p><h3 id="fmTitle" class="text-xl font-title-extrabold"></h3><p id="fmDesc" class="text-xs text-white/85 mt-0.5"></p></div>
       <button onclick="closeModal('modalForm')" class="text-white/80 hover:text-white" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
-    <form id="formDynamic" onsubmit="submitDynamicForm(event)" class="p-6 overflow-y-auto space-y-4 text-xs">
-      <div class="grid sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
-        <div><span class="lbl">Requester</span><input id="fmReqName" class="inp" readonly></div>
-        <div><span class="lbl">Email</span><input id="fmReqEmail" class="inp font-mono" readonly></div>
-        <div><span class="lbl">Department</span><input id="fmReqDept" class="inp" readonly></div>
+    <form id="formDynamic" onsubmit="submitDynamicForm(event)" class="form-shell">
+      <div class="form-body">
+        <section class="fsec">
+          <h4 class="fsec-title">Requester</h4>
+          <div class="fgrid fgrid-3 fsec-box">
+            <div><label class="lbl">Name</label><input id="fmReqName" class="inp" readonly></div>
+            <div><label class="lbl">Email</label><input id="fmReqEmail" class="inp font-mono" readonly></div>
+            <div><label class="lbl">Department</label><input id="fmReqDept" class="inp" readonly></div>
+          </div>
+        </section>
+        <section class="fsec">
+          <h4 class="fsec-title">Form details</h4>
+          <div id="fmFields" class="fgrid"></div>
+        </section>
+        <section class="fsec">
+          <h4 class="fsec-title">Attachments <span class="fsec-opt">optional</span></h4>
+          <div id="fmAttach"></div>
+        </section>
+        <div class="note-box"><span>ℹ️</span><p id="fmApproval"></p></div>
       </div>
-      <div id="fmFields" class="grid sm:grid-cols-2 gap-4"></div>
-      <div id="fmAttach"></div>
-      <p id="fmApproval" class="text-[11px] text-[var(--c-soft)]"></p>
-      <div class="flex flex-wrap justify-between items-center gap-2 pt-3 border-t border-[var(--c-line)]">
-        <button type="button" onclick="printOfficialPhbForm()" class="px-4 py-2 rounded-xl border border-[var(--c-navy)] text-[var(--c-navy)] font-sub-medium hover:bg-[var(--c-blue-tint)]">Print / Save Official PHB Form</button>
+      <div class="form-foot">
+        <button type="button" onclick="printOfficialPhbForm()" class="px-4 py-2.5 rounded-xl border border-[var(--c-navy)] text-[var(--c-navy)] font-sub-medium text-sm hover:bg-[var(--c-blue-tint)]">Print / Save Official PHB Form</button>
         <div class="flex gap-2 ml-auto">
-          <button type="button" onclick="closeModal('modalForm')" class="px-4 py-2 rounded-xl border border-[var(--c-line)] font-sub-medium text-[var(--c-soft)]">Cancel</button>
-          <button type="submit" id="fmSubmit" class="px-5 py-2 rounded-xl brand-gradient-bar font-sub-medium">Submit request</button>
+          <button type="button" onclick="closeModal('modalForm')" class="px-4 py-2.5 rounded-xl border border-[var(--c-line)] font-sub-medium text-sm text-[var(--c-soft)]">Cancel</button>
+          <button type="submit" id="fmSubmit" class="px-6 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm">Submit request</button>
         </div>
       </div>
     </form>
@@ -649,42 +745,52 @@ body.is-leader .leader-only { display: inline-flex; }
 
 <!-- ==================== SUBMIT TICKET MODAL ==================== -->
 <div id="modalNewTicket" class="layer fixed inset-0 hidden flex items-center justify-center p-4 bg-black/45" onclick="if(event.target===this)closeModal('modalNewTicket')">
-  <div class="max-w-xl w-full card shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+  <div class="max-w-2xl w-full card shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
     <div class="px-6 py-4 border-b border-[var(--c-line)] bg-[var(--c-tint)] flex items-center justify-between">
       <h3 class="font-title-extrabold text-lg text-[var(--c-primary)]">Submit IT Support Request</h3>
       <button onclick="closeModal('modalNewTicket')" class="text-[var(--c-soft)] hover:text-[var(--c-primary)]" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
     </div>
-    <form onsubmit="handleNewTicketSubmit(event)" class="p-6 space-y-4 text-xs overflow-y-auto">
-      <div class="grid sm:grid-cols-3 gap-3 p-3 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
-        <div><label class="lbl">Requester Name</label><input id="formReqName" type="text" readonly required class="inp"></div>
-        <div><label class="lbl">Requester Email</label><input id="formReqEmail" type="email" readonly required class="inp font-mono"></div>
-        <div><label class="lbl">Department</label><input id="formDept" type="text" readonly class="inp"></div>
+    <form onsubmit="handleNewTicketSubmit(event)" class="form-shell">
+      <div class="form-body">
+        <section class="fsec">
+          <h4 class="fsec-title">Requester</h4>
+          <div class="fgrid fgrid-3 fsec-box">
+            <div><label class="lbl">Name</label><input id="formReqName" type="text" readonly required class="inp"></div>
+            <div><label class="lbl">Email</label><input id="formReqEmail" type="email" readonly required class="inp font-mono"></div>
+            <div><label class="lbl">Department</label><input id="formDept" type="text" readonly class="inp"></div>
+          </div>
+        </section>
+        <section class="fsec">
+          <h4 class="fsec-title">Service</h4>
+          <div class="fgrid">
+            <div><label class="lbl">ITD Service Category <span class="text-[var(--c-orange)]">*</span></label><select id="formCategory" required class="inp" onchange="onItdCategoryChange()"></select></div>
+            <div><label class="lbl">Priority <span class="text-[var(--c-orange)]">*</span></label>
+              <select id="formPriority" required class="inp">
+                <option value="High">High: requires prompt action</option>
+                <option value="Normal" selected>Normal: no immediate risk</option>
+                <option value="Low">Low: minimal impact</option>
+              </select></div>
+            <div class="col-full"><label class="lbl">ITD Service Details &amp; SLA <span class="text-[var(--c-orange)]">*</span></label><select id="formServiceDetail" required class="inp" onchange="onItdDetailChange()"></select></div>
+          </div>
+          <div id="itdSubFieldWrap" class="hidden subfield-box"></div>
+        </section>
+        <section class="fsec">
+          <h4 class="fsec-title">Your request</h4>
+          <div class="fgrid">
+            <div class="col-full"><label class="lbl">Issue / Subject <span class="text-[var(--c-orange)]">*</span></label><input id="formSubject" type="text" required placeholder="Short summary of your request or issue" class="inp"></div>
+            <div class="col-full"><label class="lbl">Description <span class="text-[var(--c-orange)]">*</span></label><textarea id="formDetail" rows="4" required placeholder="Provide details, error messages, system/device name, or justification…" class="inp"></textarea></div>
+          </div>
+        </section>
+        <section class="fsec">
+          <h4 class="fsec-title">Attachments <span class="fsec-opt">optional</span></h4>
+          <div id="ntAttach"></div>
+        </section>
       </div>
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div>
-          <label class="lbl">ITD Service Category <span class="text-[var(--c-orange)]">*</span></label>
-          <select id="formCategory" required class="inp" onchange="onItdCategoryChange()"></select>
+      <div class="form-foot">
+        <div class="flex gap-2 ml-auto">
+          <button type="button" onclick="closeModal('modalNewTicket')" class="px-4 py-2.5 rounded-xl border border-[var(--c-line)] font-sub-medium text-sm text-[var(--c-soft)]">Cancel</button>
+          <button type="submit" id="formSubmitBtn" class="px-6 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm">Submit Request</button>
         </div>
-        <div>
-          <label class="lbl">Priority <span class="text-[var(--c-orange)]">*</span></label>
-          <select id="formPriority" required class="inp">
-            <option value="High">High — Requires prompt action</option>
-            <option value="Normal" selected>Normal — No immediate risk</option>
-            <option value="Low">Low — Minimal impact</option>
-          </select>
-        </div>
-      </div>
-      <div>
-        <label class="lbl">ITD Service Details &amp; SLA <span class="text-[var(--c-orange)]">*</span></label>
-        <select id="formServiceDetail" required class="inp" onchange="onItdDetailChange()"></select>
-      </div>
-      <div id="itdSubFieldWrap" class="hidden p-3.5 rounded-2xl bg-[var(--c-tint)]/60 border border-[var(--c-primary)]/30 space-y-3"></div>
-      <div><label class="lbl">Issue / Subject <span class="text-[var(--c-orange)]">*</span></label><input id="formSubject" type="text" required placeholder="Short summary of your request or issue" class="inp"></div>
-      <div><label class="lbl">Description <span class="text-[var(--c-orange)]">*</span></label><textarea id="formDetail" rows="4" required placeholder="Provide details, error messages, system/device name, or justification…" class="inp"></textarea></div>
-      <div id="ntAttach"></div>
-      <div class="flex justify-end gap-2 pt-3 border-t border-[var(--c-line)]">
-        <button type="button" onclick="closeModal('modalNewTicket')" class="px-4 py-2 rounded-xl border border-[var(--c-line)] font-sub-medium text-[var(--c-soft)]">Cancel</button>
-        <button type="submit" id="formSubmitBtn" class="px-5 py-2 rounded-xl brand-gradient-bar font-sub-medium">Submit Request</button>
       </div>
     </form>
   </div>
@@ -732,7 +838,7 @@ body.is-leader .leader-only { display: inline-flex; }
       <div id="drwClosureBox"></div>
 
       <div id="drwActionPanel" class="p-4 rounded-2xl border border-[var(--c-accent-blue)]/35 section-surface-gradient space-y-3">
-        <h4 id="drwActionTitle" class="font-sub-medium text-xs uppercase tracking-wider text-[var(--c-accent-blue)]">Update ticket</h4>
+        <div class="flex items-center justify-between gap-2"><h4 id="drwActionTitle" class="font-sub-medium text-xs uppercase tracking-wider text-[var(--c-accent-blue)]">Update ticket</h4><a id="drwTeamsLink" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with requester on Teams</a></div>
         <div id="drwWaitNote" class="hidden p-2.5 rounded-xl bg-[var(--c-card)] border border-[var(--c-line)] text-[var(--c-soft)]"></div>
         <div id="drwControlsGrid" class="grid grid-cols-1 gap-3">
           <div>
@@ -785,15 +891,20 @@ const CONFIG = {
     create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/9bb69e06bbda4b6c80a2d1670a89de05/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KDbFdzw_1aY-1p5uPJ-UhtD7JCAfn9d_F_wmzKJule0',
     save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/01/workflows/eb61e2c74bb64ddc829c58e048b1e054/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R39p07RJLqVOr7jUAdd1fpNImxnOqiykaYPmb4TMHl0',
     notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/2ece387695584e40b7ab291f83fd67b8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U-lpNp1C-dR54r9R_USBFFapChNomovLGOQNU16xrPg',
-    form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/2977c47ec29c4d259b4d89bed12fa117/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=t0Al_oXpDbYvudKm0oBXY9mL5-YHrqEQYkbK9YBV-Eo' // Deprecated. All submissions use flows.create.
+    form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c'          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
   },
   /* ORBIT AI = Copilot Studio agent shown in an iframe, visible even when signed out.
      Paste EITHER the whole embed code from Copilot Studio (<iframe src="…"></iframe>) OR just its src URL.
      For signed-out users to chat, set the agent's Authentication to "No authentication" in Copilot Studio. */
   copilot: {
-    embed: 'https://copilotstudio.microsoft.com/environments/Default-cc9afa77-5900-4c38-8262-c226c4c2e27d/bots/cr9b2_orbititknowledgebase_e3TS7V/webchat?__version__=2&enableFileAttachment=false&cliAgent=true',
-      teamsAppUrl: 'https://teams.microsoft.com/l/app/?titleId=T_899e56f1-6889-e02c-2f58-c5100e8af802' // Replace with the Teams app installation/open link from Copilot Studio Channels > Microsoft Teams
+    /* ORBIT AI is the Copilot Studio agent published to Microsoft Teams. Paste its Teams link here to get an "Open in Teams" button:
+       Copilot Studio → Channels → Microsoft Teams → Availability options → Copy link (https://teams.microsoft.com/l/app/<id>). */
+    teamsUrl: '',
+    teamsAppName: 'ORBIT - IT Knowledge base',
+    embed: '\1'   /* optional: only used for a "open web chat in a new tab" link */
   },
+  /* Logo on the printed PHB forms: an https image URL or a data URI (dark logo on transparent/white, PNG or SVG). Empty = placeholder box. */
+  printLogo: '',
   departments: [],    // optional extra department names for dropdowns
   /* Resolution targets (days) used by the Dashboard's "resolved within target" figure. EDIT to match your IT service targets. */
   targetDays: { Critical: 1, High: 3, Medium: 5, Low: 10 }
@@ -852,8 +963,8 @@ const KB_ITEMS = [
     body: 'Status changes, the assigned IT officer and resolution remarks appear when you open the ticket in the Ticket Queue, and notifications are sent when the Notify flow is configured.' },
   { id: 'FAQ-005', type: 'faq', cat: 'Account & Access', title: 'What should I do if my login fails?', tags: ['login', 'password', 'mfa', 'locked'],
     body: 'Check your PHB credentials and the MFA prompt first, or follow the Account & Access articles. If your account is locked or access still fails, submit a ticket.' },
-  { id: 'FAQ-006', type: 'faq', cat: 'Forms & Requests', title: 'Should I use a form or a ticket?', tags: ['form', 'ticket', 'request'],
-    body: 'Use a Form for standard requests such as a new account, user termination, software, hardware, shared mailbox, distribution list, VPN access or a Microsoft 365 licence. Use New Ticket for faults and incidents. Both arrive in the same IT ticket queue.' },
+  { id: 'FAQ-006', type: 'faq', cat: 'Forms & Requests', title: 'Which form should I use?', tags: ['form', 'clearance', 'incident', 'notebook', 'bmo'],
+    body: 'Use PHB – IT Clearance Form when you leave PHB and return IT assets, PHB – IT Incident Report Form for theft, loss, damage, virus or hacker incidents, PHB – Notebook Custodian Form when you receive a PHB notebook, and PHB – BMO UserID Termination Form to remove a BMO site user ID. These forms are submitted directly to ITD. For faults and any other support request use New Ticket; Access Management requests need your manager approval first.' },
   { id: 'FAQ-007', type: 'faq', cat: 'ORBIT Chat', title: 'What can the ORBIT chat do?', tags: ['ai', 'chat', 'copilot', 'assistant'],
     body: 'ORBIT is a virtual IT support assistant. It asks a few questions, finds the answer in the IT repository, points you to the right form and helps you raise a ticket if the answer does not solve your problem. It works before and after sign-in.' },
   { id: 'FAQ-008', type: 'faq', cat: 'Tickets', title: 'Why is my ticket "Awaiting Confirmation"?', tags: ['closure', 'confirm', 'status'],
@@ -877,24 +988,24 @@ const KB_ITEMS = [
   { id: 'SOP-0801', type: 'sop', cat: 'Ticket Management', title: 'IT ticket handling & status definitions', ver: 'Draft v0.1', owner: 'IT Division', tags: ['ticket', 'status', 'assign', 'sla'],
     purpose: 'Define how IT tickets are received, assigned, worked and closed.',
     steps: ['A requester submits a ticket or form. The ticket is created as Open and assigned to "Pending HOD IT To Assign".', 'HOD IT reviews the ticket and assigns it to an IT officer, who is notified.', 'The assignee sets the status to In Progress while working on it.', 'Use Pending when waiting for information, approval or a third party. Record the reason in the remarks.', 'When the fix is done, the assignee uses Suggest closure and writes a resolution note. The ticket becomes Awaiting Confirmation and the requester is notified.', 'The requester confirms (the ticket becomes Resolved) or sends it back to In Progress with a reason.', 'Every update is recorded in the ticket progress history.'] },
-  { id: 'SOP-0802', type: 'sop', cat: 'User Lifecycle', title: 'New user account creation', ver: 'Draft v0.1', owner: 'IT Division', tags: ['account', 'onboarding', 'new staff', 'm365'], form: 'account-request',
+  { id: 'SOP-0802', type: 'sop', cat: 'User Lifecycle', title: 'New user account creation', ver: 'Draft v0.1', owner: 'IT Division', tags: ['account', 'onboarding', 'new staff', 'm365'],
     purpose: 'Create accounts and access for a new staff member before their start date.',
-    steps: ['The manager submits the Account Request form with the start date, job title, department and accounts needed.', 'IT confirms approval where required.', 'IT creates the Microsoft 365 account and mailbox and assigns the required licences and groups.', 'Credentials are issued securely to the user or manager.', 'The user signs in and sets up MFA (see "Setting up multi-factor authentication").', 'IT resolves the ticket once first sign-in is confirmed.'] },
-  { id: 'SOP-0803', type: 'sop', cat: 'User Lifecycle', title: 'User termination (offboarding)', ver: 'Draft v0.1', owner: 'IT Division', tags: ['termination', 'offboarding', 'resign', 'leaver'], form: 'user-termination',
+    steps: ['The manager submits a ticket (User Management, Add/Remove/Edit user accounts) with the start date, job title, department and accounts needed.', 'IT confirms approval where required.', 'IT creates the Microsoft 365 account and mailbox and assigns the required licences and groups.', 'Credentials are issued securely to the user or manager.', 'The user signs in and sets up MFA (see "Setting up multi-factor authentication").', 'IT resolves the ticket once first sign-in is confirmed.'] },
+  { id: 'SOP-0803', type: 'sop', cat: 'User Lifecycle', title: 'User termination (offboarding)', ver: 'Draft v0.1', owner: 'IT Division', tags: ['termination', 'offboarding', 'resign', 'leaver'], form: 'it-clearance',
     purpose: 'Remove access and recover assets when a staff member leaves.',
-    steps: ['HR or the manager submits the User Termination form before the last working day.', 'IT disables sign-in on the last working day and revokes active sessions.', 'The mailbox is handled as chosen on the form (forward, convert to shared mailbox, or archive).', 'Files are transferred to the nominated manager.', 'IT removes licences and group memberships and recovers company devices.', 'IT resolves the ticket and records what was done.'] },
-  { id: 'SOP-0804', type: 'sop', cat: 'Requests & Approvals', title: 'Software request & approval', ver: 'Draft v0.1', owner: 'IT Division', tags: ['software', 'install', 'licence'], form: 'software-request',
+    steps: ['The staff member submits the PHB – IT Clearance Form before the last working day.', 'IT disables sign-in on the last working day and revokes active sessions.', 'The mailbox is handled as chosen on the form (forward, convert to shared mailbox, or archive).', 'Files are transferred to the nominated manager.', 'IT removes licences and group memberships and recovers company devices.', 'IT resolves the ticket and records what was done.'] },
+  { id: 'SOP-0804', type: 'sop', cat: 'Requests & Approvals', title: 'Software request & approval', ver: 'Draft v0.1', owner: 'IT Division', tags: ['software', 'install', 'licence'],
     purpose: 'Approve, license and deploy new software safely.',
-    steps: ['Check Software Center first. Approved software can be installed without a request.', 'Otherwise submit the Software Request form with a business justification.', 'IT reviews licensing and security and obtains approval where required.', 'IT deploys the software (preferably through Software Center) and records the licence.', 'IT resolves the ticket.'] },
-  { id: 'SOP-0805', type: 'sop', cat: 'Requests & Approvals', title: 'Hardware request & loaner devices', ver: 'Draft v0.1', owner: 'IT Division', tags: ['hardware', 'laptop', 'monitor', 'loaner'], form: 'hardware-request',
+    steps: ['Check Software Center first. Approved software can be installed without a request.', 'Otherwise submit a ticket (Software Support) with a business justification.', 'IT reviews licensing and security and obtains approval where required.', 'IT deploys the software (preferably through Software Center) and records the licence.', 'IT resolves the ticket.'] },
+  { id: 'SOP-0805', type: 'sop', cat: 'Requests & Approvals', title: 'Hardware request & loaner devices', ver: 'Draft v0.1', owner: 'IT Division', tags: ['hardware', 'laptop', 'monitor', 'loaner'], form: 'notebook-custodian',
     purpose: 'Provide new, replacement or loaner equipment.',
-    steps: ['Submit the Hardware Request form with the item, quantity and reason.', 'IT checks stock and obtains approval where required.', 'IT prepares the device and records the asset tag.', 'The requester collects or receives the device and acknowledges it.', 'Replaced or loaner devices are returned to IT.'] },
-  { id: 'SOP-0806', type: 'sop', cat: 'Requests & Approvals', title: 'Shared mailbox & distribution list requests', ver: 'Draft v0.1', owner: 'IT Division', tags: ['shared mailbox', 'distribution list', 'mailing list'], form: 'shared-mailbox',
+    steps: ['Submit a ticket (Device Management) with the item, quantity and reason. The PHB – Notebook Custodian Form records who holds an issued notebook.', 'IT checks stock and obtains approval where required.', 'IT prepares the device and records the asset tag.', 'The requester collects or receives the device and acknowledges it.', 'Replaced or loaner devices are returned to IT.'] },
+  { id: 'SOP-0806', type: 'sop', cat: 'Requests & Approvals', title: 'Shared mailbox & distribution list requests', ver: 'Draft v0.1', owner: 'IT Division', tags: ['shared mailbox', 'distribution list', 'mailing list'],
     purpose: 'Create or change shared mailboxes and distribution lists with a named owner.',
-    steps: ['Submit the Shared Mailbox or Distribution List form with the purpose, owner and members.', 'IT confirms the owner and creates or updates the mailbox or list.', 'IT confirms the members and permissions with the requester.', 'IT resolves the ticket.'] },
-  { id: 'SOP-0807', type: 'sop', cat: 'Requests & Approvals', title: 'VPN access', ver: 'Draft v0.1', owner: 'IT Division', tags: ['vpn', 'remote', 'access'], form: 'vpn-access',
+    steps: ['Submit a ticket (Access Management) with the purpose, owner and members.', 'IT confirms the owner and creates or updates the mailbox or list.', 'IT confirms the members and permissions with the requester.', 'IT resolves the ticket.'] },
+  { id: 'SOP-0807', type: 'sop', cat: 'Requests & Approvals', title: 'VPN access', ver: 'Draft v0.1', owner: 'IT Division', tags: ['vpn', 'remote', 'access'],
     purpose: 'Grant secure remote access for a defined period and device.',
-    steps: ['Submit the VPN Access Request form stating the reason, duration and device.', 'The manager approves the request.', 'IT adds the user to the VPN access group, with an end date for temporary access.', 'The user installs the VPN client (see "How to set up VPN on a new device").', 'IT resolves the ticket.'] }
+    steps: ['Submit a ticket (Network/ Connectivity) stating the reason, duration and device.', 'The manager approves the request.', 'IT adds the user to the VPN access group, with an end date for temporary access.', 'The user installs the VPN client (see "How to set up VPN on a new device").', 'IT resolves the ticket.'] }
 ];
 
 /* Existing troubleshooting + how-to articles */
@@ -925,94 +1036,6 @@ const TICKET_CATEGORIES = ['User Management', 'Device Management', 'Software Sup
 
 /* Field types: text | email | date | number | select | dept | textarea | checks */
 const FORMS = [
-  { id: 'account-request', title: 'Account Request', icon: 'user', category: 'User Management', priority: 'Medium', approval: true, subjectKey: 'fullName',
-    desc: 'New staff, contractor or intern accounts and access.', keywords: ['new staff', 'new joiner', 'joining', 'onboarding', 'new account', 'create account', 'new user', 'intern', 'contractor', 'start date'],
-    fields: [
-      { k: 'fullName', label: 'New user full name', type: 'text', required: true },
-      { k: 'jobTitle', label: 'Job title', type: 'text', required: true },
-      { k: 'dept', label: 'Department', type: 'dept', required: true },
-      { k: 'empType', label: 'Employment type', type: 'select', options: ['Permanent', 'Contract', 'Intern', 'Temporary'], required: true },
-      { k: 'startDate', label: 'Start date', type: 'date', required: true },
-      { k: 'manager', label: 'Reporting manager (name)', type: 'text', required: true },
-      { k: 'managerEmail', label: 'Reporting manager (email)', type: 'email', required: true },
-      { k: 'access', label: 'Accounts and access needed', type: 'checks', options: ['Microsoft 365 account & mailbox', 'Microsoft Teams', 'SharePoint / shared drive access', 'VPN', 'Other systems (describe below)'], required: true, full: true },
-      { k: 'notes', label: 'Other details', type: 'textarea', full: true }
-    ] },
-  { id: 'user-termination', title: 'User Termination', icon: 'userx', category: 'User Management', priority: 'High', approval: true, subjectKey: 'staffName',
-    desc: 'Remove access and recover assets when a staff member leaves.', keywords: ['terminate', 'termination', 'resign', 'resignation', 'leaving', 'leaver', 'last day', 'offboarding', 'end of contract', 'retire'],
-    fields: [
-      { k: 'staffName', label: 'Staff name', type: 'text', required: true },
-      { k: 'staffEmail', label: 'Staff email', type: 'email', required: true },
-      { k: 'dept', label: 'Department', type: 'dept', required: true },
-      { k: 'lastDay', label: 'Last working day', type: 'date', required: true },
-      { k: 'reason', label: 'Reason', type: 'select', options: ['Resignation', 'End of contract', 'Retirement', 'Transfer', 'Other'], required: true },
-      { k: 'mailbox', label: 'Mailbox action', type: 'select', options: ['Forward to manager', 'Convert to shared mailbox', 'Archive then delete'], required: true },
-      { k: 'handover', label: 'Hand over files and mailbox to (name / email)', type: 'text', required: true, full: true },
-      { k: 'assets', label: 'Company devices to recover', type: 'text', placeholder: 'e.g. laptop, phone, access card' },
-      { k: 'notes', label: 'Other details', type: 'textarea', full: true }
-    ] },
-  { id: 'software-request', title: 'Software Request', icon: 'soft', category: 'Software Support', priority: 'Medium', approval: true, subjectKey: 'software',
-    desc: 'Install new or additional software.', keywords: ['software', 'install', 'application', 'app', 'program', 'licence', 'license', 'adobe', 'tool'],
-    fields: [
-      { k: 'software', label: 'Software name', type: 'text', required: true },
-      { k: 'version', label: 'Version (if known)', type: 'text' },
-      { k: 'licType', label: 'Licence type', type: 'select', options: ['Free', 'Paid', 'Subscription', 'Not sure'], required: true },
-      { k: 'users', label: 'Number of users', type: 'number', required: true },
-      { k: 'needBy', label: 'Needed by', type: 'date' },
-      { k: 'justification', label: 'Business justification', type: 'textarea', required: true, full: true }
-    ] },
-  { id: 'hardware-request', title: 'Hardware Request', icon: 'hw', category: 'Device Management', priority: 'Medium', approval: true, subjectKey: 'item',
-    desc: 'New, replacement or loaner laptops, monitors and peripherals.', keywords: ['laptop', 'desktop', 'monitor', 'keyboard', 'mouse', 'headset', 'dock', 'docking', 'printer', 'phone', 'hardware', 'equipment', 'device', 'loaner'],
-    fields: [
-      { k: 'item', label: 'Item', type: 'select', options: ['Laptop', 'Desktop', 'Monitor', 'Docking station', 'Keyboard / mouse', 'Headset', 'Printer', 'Mobile phone', 'Other'], required: true },
-      { k: 'qty', label: 'Quantity', type: 'number', required: true },
-      { k: 'reqType', label: 'Request type', type: 'select', options: ['New', 'Replacement', 'Loaner', 'Upgrade'], required: true },
-      { k: 'needBy', label: 'Needed by', type: 'date' },
-      { k: 'location', label: 'Deliver to (location)', type: 'text', required: true },
-      { k: 'assetTag', label: 'Asset tag (for replacements)', type: 'text' },
-      { k: 'justification', label: 'Justification', type: 'textarea', required: true, full: true }
-    ] },
-  { id: 'shared-mailbox', title: 'Shared Mailbox Request', icon: 'mail', category: 'Access Management', priority: 'Medium', approval: true, subjectKey: 'mailbox',
-    desc: 'Create or change a shared mailbox.', keywords: ['shared mailbox', 'team mailbox', 'generic mailbox', 'common mailbox', 'mailbox'],
-    fields: [
-      { k: 'reqType', label: 'Request type', type: 'select', options: ['Create new', 'Add members', 'Remove members', 'Delete'], required: true },
-      { k: 'mailbox', label: 'Mailbox name / address', type: 'text', required: true },
-      { k: 'owner', label: 'Mailbox owner', type: 'text', required: true },
-      { k: 'sendAs', label: 'Send As / Send on Behalf needed?', type: 'select', options: ['No', 'Send As', 'Send on Behalf', 'Both'], required: true },
-      { k: 'purpose', label: 'Purpose', type: 'textarea', required: true, full: true },
-      { k: 'members', label: 'Members who need access (names / emails)', type: 'textarea', required: true, full: true }
-    ] },
-  { id: 'distribution-list', title: 'Distribution List Request', icon: 'list', category: 'Access Management', priority: 'Medium', approval: true, subjectKey: 'listName',
-    desc: 'Create or change an email distribution list.', keywords: ['distribution list', 'mailing list', 'email group', 'dl', 'group email', 'mail group'],
-    fields: [
-      { k: 'reqType', label: 'Request type', type: 'select', options: ['Create new', 'Add members', 'Remove members', 'Delete'], required: true },
-      { k: 'listName', label: 'List name / address', type: 'text', required: true },
-      { k: 'owner', label: 'List owner', type: 'text', required: true },
-      { k: 'external', label: 'Allow external senders?', type: 'select', options: ['No', 'Yes'], required: true },
-      { k: 'purpose', label: 'Purpose', type: 'textarea', required: true, full: true },
-      { k: 'members', label: 'Members (names / emails)', type: 'textarea', required: true, full: true }
-    ] },
-  { id: 'vpn-access', title: 'VPN Access Request', icon: 'vpn', category: 'Network/ Connectivity', priority: 'Medium', approval: true, subjectKey: 'reason',
-    desc: 'Remote access to the PHB network.', keywords: ['vpn', 'remote access', 'work from home', 'wfh', 'remote', 'connect from home', 'outside office'],
-    fields: [
-      { k: 'reason', label: 'Reason for access', type: 'text', required: true, full: true },
-      { k: 'duration', label: 'Access duration', type: 'select', options: ['Permanent', 'Temporary'], required: true },
-      { k: 'device', label: 'Device', type: 'select', options: ['PHB laptop', 'Personal device'], required: true },
-      { k: 'fromDate', label: 'From', type: 'date' },
-      { k: 'toDate', label: 'Until (temporary access)', type: 'date' },
-      { k: 'systems', label: 'Systems to access', type: 'textarea', required: true, full: true },
-      { k: 'managerEmail', label: 'Approving manager (email)', type: 'email', required: true, full: true }
-    ] },
-  { id: 'm365-license', title: 'Microsoft 365 License Request', icon: 'lic', category: 'Software Support', priority: 'Medium', approval: true, subjectKey: 'license',
-    desc: 'Microsoft 365 apps and licences such as Teams, Power BI or Visio.', keywords: ['microsoft 365', 'm365', 'office 365', 'licence', 'license', 'power bi', 'visio', 'project', 'teams', 'copilot', 'word', 'excel'],
-    fields: [
-      { k: 'license', label: 'Licence / app requested', type: 'select', options: ['Microsoft 365 Apps', 'Exchange Online mailbox', 'Microsoft Teams', 'Power BI Pro', 'Microsoft Project', 'Microsoft Visio', 'Microsoft Copilot', 'Other (describe below)'], required: true },
-      { k: 'reqType', label: 'Request type', type: 'select', options: ['New licence', 'Additional licence', 'Upgrade', 'Remove licence'], required: true },
-      { k: 'forName', label: 'Licence for (name)', type: 'text', required: true },
-      { k: 'forEmail', label: 'Licence for (email)', type: 'email', required: true },
-      { k: 'needBy', label: 'Needed by', type: 'date' },
-      { k: 'justification', label: 'Business justification', type: 'textarea', required: true, full: true }
-    ] },
   { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'staffNo',
     desc: 'Official IT asset return and digital clearance checklist prior to leaving PHB.',
     keywords: ['clearance', 'exit', 'resign', 'return laptop', 'offboarding', 'assets'],
@@ -1082,14 +1105,6 @@ const FORMS = [
       { k: 'approvingHodName', label: 'Approving BMO Manager / HOD Name', type: 'text', required: true },
       { k: 'approvingHodEmail', label: 'Approving BMO Manager / HOD Email', type: 'email', required: true }
     ] },
-  { id: 'other-forms', title: 'Other Forms', icon: 'other', category: '', priority: 'Normal', approval: false, subjectKey: 'subject',
-    desc: 'Anything that does not fit the other forms.', keywords: ['other', 'something else', 'general request', 'not listed'],
-    fields: [
-      { k: 'category', label: 'Category', type: 'select', options: TICKET_CATEGORIES, required: true },
-      { k: 'priority', label: 'Priority', type: 'select', options: ['Low', 'Normal', 'High'], required: true, def: 'Normal' },
-      { k: 'subject', label: 'Subject', type: 'text', required: true, full: true },
-      { k: 'details', label: 'Details', type: 'textarea', required: true, full: true }
-    ] }
 ];
 
 let ticketsStore = [];
@@ -1342,6 +1357,7 @@ function setSession(u, rows, usersListFromSP, rawData = {}) {
   if (wantedTab) { const w = wantedTab; wantedTab = ''; showTab(w); }
   chatAuthChanged();
   runPending();
+  openTicketFromUrl();
 }
 
 async function getToken() {
@@ -1616,9 +1632,9 @@ function fieldHTML(f) {
   if (f.type === 'select') ctl = `<select id="${id}" data-k="${f.k}" ${req} class="inp">${f.required ? '<option value="">Select…</option>' : '<option value=""></option>'}${f.options.map(o => `<option ${f.def === o ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
   else if (f.type === 'dept') ctl = `<select id="${id}" data-k="${f.k}" ${req} class="inp"><option value="">Select…</option>${departmentOptions().map(o => `<option>${esc(o)}</option>`).join('')}</select>`;
   else if (f.type === 'textarea') ctl = `<textarea id="${id}" data-k="${f.k}" rows="3" ${req} class="inp" placeholder="${esc(f.placeholder || '')}"></textarea>`;
-  else if (f.type === 'checks') ctl = `<div class="grid sm:grid-cols-2 gap-2">${f.options.map(o => `<label class="flex items-center gap-2 p-2 rounded-lg border border-[var(--c-line)] bg-[var(--c-bg)]"><input type="checkbox" data-k="${f.k}" value="${esc(o)}" class="accent-[#1B8754]"> <span>${esc(o)}</span></label>`).join('')}</div>`;
+  else if (f.type === 'checks') ctl = `<div class="chk-grid ${f.options.some(o => o.length > 48) ? 'one' : ''}">${f.options.map(o => `<label class="chk-item"><input type="checkbox" data-k="${f.k}" value="${esc(o)}" class="accent-[#1B8754]"><span>${esc(o)}</span></label>`).join('')}</div>`;
   else ctl = `<input id="${id}" data-k="${f.k}" type="${f.type}" ${f.type === 'number' ? 'min="1"' : ''} ${req} class="inp" placeholder="${esc(f.placeholder || '')}">`;
-  return `<div class="${f.full ? 'sm:col-span-2' : ''}"><label class="lbl" for="${id}">${esc(f.label)}${star}</label>${ctl}</div>`;
+  return `<div class="${f.full || f.type === 'checks' ? 'col-full' : ''}"><label class="lbl" for="${id}">${esc(f.label)}${star}</label>${ctl}</div>`;
 }
 
 
@@ -1677,6 +1693,7 @@ function applyRoleView() {
   show('signInBtn', !u);
   show('userChipArea', !!u);
   show('deptFilterArea', leader);
+  if ($('groupTools')) { $('groupTools').classList.toggle('hidden', !leader); $('groupTools').classList.toggle('flex', leader); }
   show('drwAssigneeWrapper', canAssign);
 
   if (u) {
@@ -1729,15 +1746,6 @@ function renderHome() {
 /* ==================== TICKET QUEUE ==================== */
 const PAGE_SIZE = 20;
 let ticketPage = 1;
-  const collapsedDepartments = new Set();
-  function deptKey(name) { return String(name || 'Unassigned Department').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
-  function toggleDepartmentGroup(key) {
-    if (!isLeader()) return;
-    if (collapsedDepartments.has(key)) collapsedDepartments.delete(key); else collapsedDepartments.add(key);
-    document.querySelectorAll(`[data-dept-row="${key}"]`).forEach(row => row.classList.toggle('hidden', collapsedDepartments.has(key)));
-    const icon = document.querySelector(`[data-dept-icon="${key}"]`);
-    if (icon) icon.textContent = collapsedDepartments.has(key) ? '+' : '−';
-  }
 function assigneeText(a) { return a === DEFAULT_PENDING_ASSIGNEE ? 'Unassigned' : a; }
 function fillAssigneeSelect() {
   const sel = $('drwAssigneeSelect');
@@ -1784,53 +1792,75 @@ function reviewConfirmations() {
   ticketFilterChanged();
 }
 
+let collapsedDepts = new Set(), queueDeptNames = [];
+function toggleDept(i) { const d = queueDeptNames[i]; if (d === undefined) return; if (collapsedDepts.has(d)) collapsedDepts.delete(d); else collapsedDepts.add(d); renderListView(getFilteredTickets()); }
+function collapseAllDepts(on) { collapsedDepts = on ? new Set(queueDeptNames) : new Set(); renderListView(getFilteredTickets()); }
+
+function ticketRowHTML(t, dept) {
+  const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
+  const pending = assignee === DEFAULT_PENDING_ASSIGNEE;
+  const nudge = isMine(t) && t.Status === ST_CONFIRM ? '<span class="ml-2 text-[10px] font-extrabold text-[#0A7C80]">ACTION NEEDED</span>' : '';
+  const links = getTicketLinks(t).length;
+  return `
+      <tr onclick="openTicketDrawer('${esc(t.TicketID)}')" class="hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
+        <td class="py-3.5 px-4 font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(t.TicketID)}</td>
+        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
+        <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap text-[var(--c-soft)]">${esc(t.Submitted || t.CreatedIso || '')}</td>
+        <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
+        <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
+        <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
+        <td class="py-3.5 px-4 text-right"><button class="px-2.5 py-1 rounded-lg border border-[var(--c-line)] text-[var(--c-accent-blue)] font-sub-medium text-[11px]">View</button></td>
+      </tr>`;
+}
+
 function renderListView(all) {
   const tbody = $('ticketTableBody'), pager = $('ticketPager');
   if (!all.length) {
     const hint = $('statusFilterSelect').value === 'ACTIVE' ? 'No active tickets. Switch the status filter to "Resolved" or "All statuses" to see closed tickets.' : 'No tickets match your filters.';
     tbody.innerHTML = `<tr><td colspan="9" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
     pager.innerHTML = '';
+    queueDeptNames = [];
     return;
   }
+  const deptOf = t => extractChoice(t.Department) || 'Unassigned Department';
   const grouped = isLeader();
-  const sorted = grouped ? [...all].sort((a, b) => extractChoice(a.Department).localeCompare(extractChoice(b.Department))) : all;
-  const pages = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
-  if (ticketPage > pages) ticketPage = pages;
+  const pages = []; let shownTotal = 0;
+  if (grouped) {
+    /* HOD IT / IT Admin: tickets grouped by department; every department can be collapsed or expanded */
+    const map = new Map();
+    [...all].sort((a, b) => deptOf(a).localeCompare(deptOf(b))).forEach(t => { const d = deptOf(t); if (!map.has(d)) map.set(d, []); map.get(d).push(t); });
+    queueDeptNames = [...map.keys()];
+    let cur = [], n = 0, lastDept = null; const emitted = new Set();
+    queueDeptNames.forEach((d, di) => {
+      const list = map.get(d);
+      if (collapsedDepts.has(d)) { cur.push({ h: true, d, di, count: list.length, collapsed: true }); emitted.add(d); lastDept = null; return; }
+      list.forEach(t => {
+        if (n === PAGE_SIZE) { pages.push(cur); cur = []; n = 0; lastDept = null; }
+        if (lastDept !== d) { cur.push({ h: true, d, di, count: list.length, collapsed: false, cont: emitted.has(d) }); emitted.add(d); lastDept = d; }
+        cur.push({ t, d }); n++; shownTotal++;
+      });
+    });
+    pages.push(cur);
+  } else {
+    queueDeptNames = [];
+    for (let i = 0; i < all.length; i += PAGE_SIZE) pages.push(all.slice(i, i + PAGE_SIZE).map(t => ({ t, d: deptOf(t) })));
+    shownTotal = all.length;
+  }
+  if (ticketPage > pages.length) ticketPage = pages.length;
   if (ticketPage < 1) ticketPage = 1;
-  const start = (ticketPage - 1) * PAGE_SIZE;
-  const pageRows = sorted.slice(start, start + PAGE_SIZE);
-  let last = null; const rows = [];
-  pageRows.forEach(t => {
-    const dept = extractChoice(t.Department) || 'Unassigned Department';
-    if (grouped && dept !== last) {
-      last = dept;
-      const n = sorted.filter(x => (extractChoice(x.Department) || 'Unassigned Department') === dept).length;
-      const dKey = deptKey(dept);
-      const collapsed = collapsedDepartments.has(dKey);
-      rows.push(`<tr class="bg-[var(--c-tint)]/75"><td colspan="9" class="p-0"><button type="button" onclick="event.stopPropagation();toggleDepartmentGroup('${dKey}')" class="w-full py-2 px-4 flex items-center justify-between text-left font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]"><span>Department: ${esc(dept)} <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${n})</span></span><span data-dept-icon="${dKey}" class="text-lg leading-none">${collapsed ? '+' : '−'}</span></button></td></tr>`);
-    }
-    const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
-    const pending = assignee === DEFAULT_PENDING_ASSIGNEE;
-    const nudge = isMine(t) && t.Status === ST_CONFIRM ? '<span class="ml-2 text-[10px] font-extrabold text-[#0A7C80]">ACTION NEEDED</span>' : '';
-    const links = getTicketLinks(t).length;
-    const currentDeptKey = deptKey(dept);
-    rows.push(`
-      <tr data-dept-row="${currentDeptKey}" onclick="openTicketDrawer('${esc(t.TicketID)}')" class="${grouped && collapsedDepartments.has(currentDeptKey) ? 'hidden ' : ''}hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
-        <td class="py-3.5 px-4 font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(t.TicketID)}</td>
-        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
-        <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
-        <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
-        <td class="py-3.5 px-4 whitespace-nowrap text-[var(--c-soft)]">${esc(t.Submitted || t.CreatedIso || '')}</td>  
-          <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
-        <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
-        <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
-        <td class="py-3.5 px-4 text-right"><button class="px-2.5 py-1 rounded-lg border border-[var(--c-line)] text-[var(--c-accent-blue)] font-sub-medium text-[11px]">View</button></td>
-      </tr>`);
-  });
-  tbody.innerHTML = rows.join('');
+  const pg = pages[ticketPage - 1];
+  tbody.innerHTML = pg.map(e => e.h
+    ? `<tr class="dept-row" onclick="toggleDept(${e.di})" title="${e.collapsed ? 'Click to expand' : 'Click to collapse'}"><td colspan="9" class="py-2.5 px-4"><span class="chev ${e.collapsed ? '' : 'open'}">▶</span><span class="font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(e.d)}</span> <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${e.count})</span>${e.cont ? ' <span class="text-[10px] text-[var(--c-soft)]">continued</span>' : ''}<span class="dept-hint">${e.collapsed ? 'Show' : 'Hide'}</span></td></tr>`
+    : ticketRowHTML(e.t, e.d)).join('');
+  const before = pages.slice(0, ticketPage - 1).reduce((s, p) => s + p.filter(e => !e.h).length, 0);
+  const onPage = pg.filter(e => !e.h).length;
   const btn = (label, n, on) => `<button ${on ? '' : 'disabled'} onclick="goTicketPage(${n})" class="px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium ${on ? 'hover:border-[var(--c-primary)] text-[var(--c-body)]' : 'opacity-40 cursor-not-allowed'}">${label}</button>`;
-  pager.innerHTML = `<span class="font-mono">Showing ${start + 1}–${start + pageRows.length} of ${sorted.length} tickets (${PAGE_SIZE} per page)</span>` +
-    (pages > 1 ? `<span class="inline-flex items-center gap-2">${btn('← Previous', ticketPage - 1, ticketPage > 1)}<span class="font-mono px-1">Page ${ticketPage} / ${pages}</span>${btn('Next →', ticketPage + 1, ticketPage < pages)}</span>` : '');
+  pager.innerHTML = (shownTotal
+    ? `<span class="font-mono">Showing ${before + 1}–${before + onPage} of ${shownTotal} tickets (${PAGE_SIZE} per page)</span>`
+    : '<span class="font-mono">All departments are collapsed. Select a department to expand it.</span>') +
+    (pages.length > 1 ? `<span class="inline-flex items-center gap-2">${btn('← Previous', ticketPage - 1, ticketPage > 1)}<span class="font-mono px-1">Page ${ticketPage} / ${pages.length}</span>${btn('Next →', ticketPage + 1, ticketPage < pages.length)}</span>` : '');
 }
 
 /* ==================== ATTACHMENT LINKS (SharePoint) ==================== */
@@ -1843,11 +1873,11 @@ function linkChip(u, ctx, i) {
   return `<div class="att-chip"><span>📎</span><a href="${esc(u)}" target="_blank" rel="noopener noreferrer" title="${esc(u)}">${esc(shortLink(u))}</a>${isSharePointUrl(u) ? '' : '<span class="tag">EXTERNAL</span>'}${ctx ? `<button type="button" onclick="removeAttach('${ctx}', ${i})" aria-label="Remove link">&times;</button>` : ''}</div>`;
 }
 function attachWidgetHTML(ctx) {
-  return `<div><label class="lbl">Attachments (SharePoint links) <span class="font-normal">· optional, add as many as you need</span></label>
+  return `<div><label class="lbl">Paste a OneDrive / SharePoint link, then select Add link. You can add more than one.</label>
     <div class="flex gap-2"><input id="att_${ctx}_in" type="url" class="inp" placeholder="Paste a SharePoint / OneDrive link" onkeydown="if(event.key==='Enter'){event.preventDefault();addAttach('${ctx}')}">
     <button type="button" onclick="addAttach('${ctx}')" class="shrink-0 px-4 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Add link</button></div>
     <div id="att_${ctx}_list" class="space-y-1.5 mt-2"></div>
-    <p class="text-[10px] text-[var(--c-soft)] mt-1">Share each file with “People in PHB can view” so IT can open it.</p></div>`;
+    <p class="text-[10px] text-[var(--c-soft)] mt-1">To copy the right link: open the file, select Share, then Copy link. Do not copy the address bar. Set it to “People in PHB can view”.</p></div>`;
 }
 function mountAttach(ctx, boxId) { attachState[ctx] = []; $(boxId).innerHTML = attachWidgetHTML(ctx); }
 function renderAttach(ctx) { const l = $('att_' + ctx + '_list'); if (l) l.innerHTML = attachState[ctx].map((u, i) => linkChip(u, ctx, i)).join(''); }
@@ -1961,6 +1991,9 @@ function renderDrawer() {
   $('drwActionPanel').classList.toggle('hidden', !itPanel);
   $('drwAssigneeWrapper').classList.toggle('hidden', !canAssign);
   $('drwActionTitle').textContent = 'Update ticket';
+  const tl = $('drwTeamsLink'), reqMail = extractChoice(t.RequesterEmail || '');
+  if (itPanel && reqMail && !mine) { tl.href = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(reqMail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`; tl.classList.remove('hidden'); }
+  else tl.classList.add('hidden');
   $('optConfirm').hidden = !confirming;
   $('drwStatusSelect').value = status === 'Resolved' ? 'In Progress' : status;
   if (!Array.from($('drwAssigneeSelect').options).some(o => o.value === assignee)) {
@@ -1986,6 +2019,7 @@ function setDrawerBusy(on) { document.querySelectorAll('#drawerTicket button').f
 
 async function commitUpdate(t, f, lines, okMsg, keepOpen) {
   const actor = currentUser ? currentUser.name : 'IT Officer';
+  const prevAssignee = normalizeAssignee(t.AssignedTo || t.Assignee);
   const stamp = nowTimestamp(), iso = new Date().toISOString();
   const trailLog = buildAuditEntries(t); trailLog.push({ time: stamp, lines });
   const serialized = trailLog.map(x => `${x.time ? `[${x.time}] ` : ''}${x.lines.join(' | ')}`).join('\n');
@@ -2007,7 +2041,13 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
     resolvedAt: f.resolvedAt || t.ResolvedAt || '',
     closureConfirmed: f.closureConfirmed !== undefined ? f.closureConfirmed : (t.ClosureConfirmed || false),
     confirmedBy: f.confirmedBy || t.ConfirmedBy || '',
-    notifyType: f.notifyType || 'update'
+    notifyType: f.notifyType || 'update',
+    /* hints for the ORBIT – Notify flow: email = opened / closed, Teams chat = progress updates */
+    notifyChannel: ['update', 'requester_update', 'link_added', 'closure_rejected', 'closure_withdrawn'].includes(f.notifyType || 'update') ? 'teams' : 'email',
+    message: f.message !== undefined ? f.message : (f.remarks || f.closureNote || ''),
+    updatedByRole: currentUser ? currentUser.role : '',
+    teamsChatId: t.TeamsChatId || '', assigneeChanged: assignee !== prevAssignee,
+    ticketUrl: ticketLink(t.TicketID)
   };
   setDrawerBusy(true);
   try {
@@ -2028,6 +2068,14 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
   finally { setDrawerBusy(false); }
 }
 
+function ticketLink(id) { return `${location.origin}${location.pathname}?ticket=${encodeURIComponent(id)}`; }
+function openTicketFromUrl() {
+  let id = ''; try { id = sessionStorage.getItem('orbitOpenTicket') || ''; } catch (e) {}
+  if (!id) return;
+  try { sessionStorage.removeItem('orbitOpenTicket'); } catch (e) {}
+  const t = ticketsStore.find(x => String(x.TicketID).toLowerCase() === id.toLowerCase());
+  if (t) { showTab('tickets'); openTicketDrawer(t.TicketID); }
+}
 function currentTicket() { return ticketsStore.find(x => x.TicketID === activeDrawerTicketId); }
 
 function selfFields() {
@@ -2113,19 +2161,18 @@ async function createTicket(payload) {
       Submitted: payload.submittedAt, CreatedIso: payload.createdIso, Detail: payload.detail, AttachmentLinks: payload.attachmentLinks, AuditTrail: payload.auditTrail, Trail: payload.trail });
     filterAndRenderTickets();
   } else {
-    // Single intake workflow for every ticket and form.
-    const url = CONFIG.flows.create || CONFIG.flows.save;
+    const url = (payload.formType && CONFIG.flows.form) ? CONFIG.flows.form : (CONFIG.flows.create || CONFIG.flows.save);
     const r = await callFlow(url, payload);
     id = r.ticketId || '';
-    try { await sendTicketNotification({ ...payload, ticketId: id, action: 'create' }); } catch (n) { console.warn('Initial notify failed:', n); }
+    try { await sendTicketNotification({ ...payload, ticketId: id, action: 'create', notifyType: 'ticket_created', notifyChannel: 'email', ticketUrl: ticketLink(id) }); } catch (n) { console.warn('Initial notify failed:', n); }
     await loadSession();
   }
   return id;
 }
 
-function initialTrail(text) {
+function initialTrail(text, status) {
   const at = nowTimestamp();
-  const trail = [{ time: at, lines: [text] }, { time: at, lines: ['Status: Open', 'Unassigned'] }];
+  const trail = [{ time: at, lines: [text] }, { time: at, lines: ['Status: ' + (status || 'Open'), 'Unassigned'] }];
   return { at, trail, serialized: trail.map(x => `[${x.time}] ${x.lines.join(' | ')}`).join('\n') };
 }
 
@@ -2295,16 +2342,11 @@ function onItdDetailChange() {
 
 async function submitRequesterUpdate() {
   const t = currentTicket();
-  if (!t || !isMine(t)) return;
+  if (!t || !isMine(t) || isLeader()) return;   /* requester-only: IT uses the Update ticket panel */
   const note = ($('drwRequesterNote').value || '').trim();
   if (note.length < 2) { showToast('Please enter an update message first.', 'error'); return; }
-  await commitUpdate(
-    t,
-    { remarks: note, notifyAssignee: true, notifyType: 'requester_update' },
-    [`Update from Requester (${currentUser.name})`, `Message: "${note}"`],
-    `Update sent to IT for ${t.TicketID}.`,
-    true
-  );
+  await commitUpdate(t, { message: note, notifyAssignee: true, notifyType: 'requester_update' },
+    [`Update from requester ${currentUser.name}: "${note}"`], `Update sent to IT for ${t.TicketID}.`, true);
 }
 
 function openNewTicketModal(prefill) {
@@ -2355,9 +2397,9 @@ async function handleNewTicketSubmit(e) {
   }
 
   const fullDetailText = `${extraLines.join('\n')}\n\nDescription:\n${$('formDetail').value.trim()}`;
-  const tr = initialTrail(`ITD Support Request Created by ${$('formReqName').value.trim()}${approvalRequired ? ' (Pending Manager Approval)' : ''}`);
+  const tr = initialTrail(`ITD Support Request Created by ${$('formReqName').value.trim()}${approvalRequired ? ' (Pending Manager Approval)' : ''}`, approvalRequired ? 'Pending' : 'Open');
   const payload = {
-    action: 'create', requestType: 'supportTicket', requesterName: $('formReqName').value.trim(), requesterEmail: $('formReqEmail').value.trim(),
+    action: 'create', requesterName: $('formReqName').value.trim(), requesterEmail: $('formReqEmail').value.trim(),
     subject: $('formSubject').value.trim(), category: cat, serviceDetail, priority: $('formPriority').value,
     department: $('formDept').value, detail: detailWithLinks(fullDetailText, links),
     status: approvalRequired ? 'Pending' : 'Open',
@@ -2401,106 +2443,173 @@ function dashRows() {
 function dashSpan() { const p = $('dashPeriod').value; return p === 'all' ? Infinity : Number(p) * 864e5; }
 function targetFor(t) { return ((CONFIG.targetDays || {})[t.Priority] || 5); }
 
+/* ==================== DASHBOARD (HOD IT / IT Admin): aggregates + audit dates, no ticket details ==================== */
+const DASH_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let dashAuditPage = 1, dashAuditFilter = 'ALL';
+const DASH_PAGE = 10;
+const STATUS_COLORS = { 'Open': '#1B8754', 'In Progress': '#0A9498', 'Pending': '#E2BF10', 'Awaiting Confirmation': '#113756', 'Resolved': '#6DB33F' };
+const PRIO_COLORS = { High: '#CE7024', Normal: '#1B8754', Low: '#0A9498' };
+
+function normPriority(p) { return p === 'Medium' ? 'Normal' : (p === 'Critical' ? 'High' : (p || 'Normal')); }
+function fmtDT(ms) { return isNaN(ms) ? '' : new Date(ms).toLocaleString('en-MY', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
+function businessDaysBetween(a, b) {
+  let n = 0; const d = new Date(a); d.setHours(0, 0, 0, 0); const end = new Date(b); end.setHours(0, 0, 0, 0);
+  while (d < end) { d.setDate(d.getDate() + 1); const g = d.getDay(); if (g !== 0 && g !== 6) n++; }
+  return n;
+}
+function ticketService(t) {
+  const m = String(t.ServiceDetail || '').trim() || ((String(t.Detail || '').match(/ITD Service Detail:\s*([^\r\n]+)/i) || [])[1] || '').trim();
+  const sla = (m.match(/\[(\d+)\s*business days?\]/i) || [])[1];
+  return { cat: extractChoice(t.Category) || 'Others', detail: m.replace(/\s*\[\d+\s*business days?\]\s*$/i, '').trim(), sla: sla ? Number(sla) : null };
+}
+function slaResult(t, c, r) {
+  if (isNaN(c) || isNaN(r) || r < c) return '';
+  const sv = ticketService(t);
+  if (sv.sla != null) return businessDaysBetween(c, r) <= sv.sla ? 'Met' : 'Missed';
+  return (r - c) <= targetFor(t) * 864e5 ? 'Met' : 'Missed';
+}
+
+/* rows after the department + category filters; each row has created (c) and closed (r) timestamps */
+function dashBaseRows() {
+  const dept = $('dashDept').value, cat = $('dashCat').value;
+  return ticketsStore
+    .filter(t => (dept === 'ALL' || extractChoice(t.Department) === dept) && (cat === 'ALL' || (extractChoice(t.Category) || 'Others') === cat))
+    .map(t => ({ t, c: ticketCreatedMs(t), r: t.Status === 'Resolved' ? ticketResolvedMs(t) : NaN }));
+}
+function inSpan(ms, now, span) { return !isNaN(ms) && (now - ms) <= span; }
+
 function renderDashboard() {
   if (!currentUser || !isLeader() || !$('dashKpis')) return;
-  const rows = dashRows(), now = Date.now(), span = dashSpan();
-  const inPeriod = rows.filter(x => isNaN(x.c) || (now - x.c) <= span);
-  const valid = x => !isNaN(x.c) && !isNaN(x.r) && x.r >= x.c;
-  const resolved = inPeriod.filter(x => x.t.Status === 'Resolved' && valid(x));
+  const catSel = $('dashCat');
+  if (catSel.options.length <= 1) {
+    const cats = Array.from(new Set([...Object.keys(ITD_CATALOG), ...ticketsStore.map(t => extractChoice(t.Category)).filter(Boolean)]));
+    catSel.innerHTML = '<option value="ALL">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  }
+  const rows = dashBaseRows(), now = Date.now(), span = dashSpan();
+  const createdIn = rows.filter(x => isNaN(x.c) || (now - x.c) <= span);
+  const closedIn = rows.filter(x => x.t.Status === 'Resolved' && !isNaN(x.r) && (now - x.r) <= span);
+  const timed = closedIn.filter(x => !isNaN(x.c) && x.r >= x.c);
+  const open = rows.filter(x => x.t.Status !== 'Resolved');
+  const ages = open.filter(x => !isNaN(x.c)).map(x => (now - x.c) / 864e5);
+  const oldest = ages.length ? Math.floor(Math.max(...ages)) : 0;
+  const avg = timed.length ? timed.reduce((s, x) => s + (x.r - x.c), 0) / timed.length : NaN;
+  const confirmed = closedIn.filter(x => wasConfirmed(x.t)).length;
 
-  const avgMs = resolved.length ? resolved.reduce((s, x) => s + (x.r - x.c), 0) / resolved.length : 0;
-  const avgHrs = Math.floor(avgMs / 36e5);
-  const avgMins = Math.floor((avgMs % 36e5) / 6e4);
-  const avgFormatted = resolved.length ? `${String(avgHrs).padStart(2, '0')}:${String(avgMins).padStart(2, '0')} hrs` : '00:00';
+  $('dashKpis').innerHTML = [
+    ['Tickets created', createdIn.length, 'In the selected period'],
+    ['Tickets closed', closedIn.length, `${confirmed} confirmed by requester`],
+    ['Open now', open.length, open.length ? `Oldest is ${oldest} day${oldest === 1 ? '' : 's'} old` : 'Nothing open'],
+    ['Average time to close', timed.length ? fmtDuration(avg) : '—', 'From created to closed']
+  ].map(k => `<div class="dash-kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${esc(k[2])}</span></div>`).join('');
 
-  const validDates = inPeriod.map(x => x.c).filter(c => !isNaN(c));
-  const spanDays = validDates.length > 1 ? Math.max(1, Math.round((Math.max(...validDates) - Math.min(...validDates)) / 864e5)) : 1;
-
-  const prioCounts = { High: 0, Normal: 0, Low: 0 };
-  inPeriod.forEach(x => {
-    const p = x.t.Priority === 'Medium' ? 'Normal' : (x.t.Priority === 'Critical' ? 'High' : (x.t.Priority || 'Normal'));
-    prioCounts[p] = (prioCounts[p] || 0) + 1;
+  /* last 6 months: created vs closed (bar chart) and average time to close (bar chart) */
+  const months = [];
+  const d0 = new Date(); d0.setDate(1); d0.setHours(0, 0, 0, 0);
+  for (let i = 5; i >= 0; i--) { const d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push({ key: d.getFullYear() * 12 + d.getMonth(), label: `${DASH_MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, cr: 0, cl: 0, sum: 0, n: 0 }); }
+  const mk = ms => { const d = new Date(ms); return d.getFullYear() * 12 + d.getMonth(); };
+  rows.forEach(x => {
+    if (!isNaN(x.c)) { const m = months.find(z => z.key === mk(x.c)); if (m) m.cr++; }
+    if (!isNaN(x.r)) { const m = months.find(z => z.key === mk(x.r)); if (m) { m.cl++; if (!isNaN(x.c) && x.r >= x.c) { m.sum += x.r - x.c; m.n++; } } }
   });
+  const vmax = Math.max(1, ...months.map(m => Math.max(m.cr, m.cl)));
+  $('dashVolume').innerHTML = `<div class="legend-line"><span><i style="background:#1B8754"></i>Created</span><span><i style="background:#113756"></i>Closed</span></div>
+    <div class="vchart">${months.map(m => `<div class="vgroup"><div class="vbars">
+      <div class="vcol2"><span class="n">${m.cr}</span><div class="vb" data-h="${m.cr / vmax * 100}" style="background:#1B8754;height:0"></div></div>
+      <div class="vcol2"><span class="n">${m.cl}</span><div class="vb" data-h="${m.cl / vmax * 100}" style="background:#113756;height:0"></div></div>
+    </div><div class="vlab">${m.label}</div></div>`).join('')}</div>`;
+  const amax = Math.max(1, ...months.map(m => m.n ? m.sum / m.n : 0));
+  $('dashAvg').innerHTML = months.some(m => m.n) ? `<div class="vchart">${months.map(m => { const v = m.n ? m.sum / m.n : 0; return `<div class="vgroup"><div class="vbars"><div class="vcol2"><span class="n">${m.n ? fmtDuration(v) : '–'}</span><div class="vb" data-h="${m.n ? Math.max(4, v / amax * 100) : 0}" style="background:#0A9498;height:0"></div></div></div><div class="vlab">${m.label}</div></div>`; }).join('')}</div>` : '<div class="dash-empty">No closed tickets with dates yet.</div>';
 
-  $('dashKpis').innerHTML = `
-    <div class="dash-kpi"><small>Responses</small><b>${inPeriod.length}</b><span>Total ITD tickets in period</span></div>
-    <div class="dash-kpi"><small>Average Time</small><b>${avgFormatted}</b><span>Mean resolution duration</span></div>
-    <div class="dash-kpi"><small>Active Span</small><b>${spanDays} Days</b><span>Submission date window</span></div>
-    <div class="dash-kpi"><small>Priority Split</small><b>${prioCounts.High}H · ${prioCounts.Normal}N · ${prioCounts.Low}L</b><span>High / Normal / Low</span></div>
-  `;
+  /* horizontal bars: status, priority, service category */
+  const hbars = (entries, colorFn, max) => entries.length
+    ? entries.map(([k, v]) => `<div class="hb2"><span class="nm" title="${esc(k)}">${esc(k)}</span><div class="trk"><div class="fill" data-w="${max ? v / max * 100 : 0}" style="background:${colorFn(k)}"></div></div><span class="vv">${v}</span></div>`).join('')
+    : '<div class="dash-empty">No data.</div>';
+  const stCount = {}; Object.keys(STATUS_COLORS).forEach(k => stCount[k] = 0);
+  rows.forEach(x => { const k = stCount[x.t.Status] !== undefined ? x.t.Status : 'Open'; stCount[k]++; });
+  const stMax = Math.max(1, ...Object.values(stCount));
+  $('dashStatusTotal').textContent = `${rows.length} tickets`;
+  $('dashStatus').innerHTML = hbars(Object.entries(stCount), k => STATUS_COLORS[k], stMax);
+  const pr = { High: 0, Normal: 0, Low: 0 }; createdIn.forEach(x => { pr[normPriority(x.t.Priority)] = (pr[normPriority(x.t.Priority)] || 0) + 1; });
+  $('dashPrio').innerHTML = hbars(Object.entries(pr), k => PRIO_COLORS[k] || '#1B8754', Math.max(1, ...Object.values(pr)));
+  const cc = {}; createdIn.forEach(x => { const k = extractChoice(x.t.Category) || 'Others'; cc[k] = (cc[k] || 0) + 1; });
+  const cl = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  $('dashCategory').innerHTML = `<div class="cat-cols">${hbars(cl, () => '#1B8754', Math.max(1, ...cl.map(e => e[1])))}</div>`;
 
-  const renderFormQuestionCard = (num, title, countsMap) => {
-    const entries = Object.entries(countsMap).sort((a, b) => b[1] - a[1]);
-    const total = entries.reduce((s, [, v]) => s + v, 0) || 1;
-    return `
-      <div class="card p-5 space-y-3">
-        <div class="flex items-baseline justify-between border-b border-[var(--c-line)] pb-2">
-          <h3 class="font-title-extrabold text-sm text-[var(--c-body)]">${num}. ${esc(title)}</h3>
-          <span class="font-mono text-[11px] text-[var(--c-soft)]">${entries.reduce((s, [, v]) => s + v, 0)} Responses</span>
-        </div>
-        <div class="space-y-2.5">
-          ${entries.length ? entries.map(([label, cnt]) => {
-            const pct = Math.round((cnt / total) * 100);
-            return `
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="font-sub-medium text-[var(--c-body)] truncate pr-2" title="${esc(label)}">${esc(label)}</span>
-                  <span class="font-mono text-[var(--c-soft)] shrink-0">${cnt} (${pct}%)</span>
-                </div>
-                <div class="h-2.5 rounded-full bg-[var(--c-bg)] border border-[var(--c-line)] overflow-hidden">
-                  <div class="h-full rounded-full brand-accent-bar" style="width:${pct}%"></div>
-                </div>
-              </div>`;
-          }).join('') : '<div class="text-xs text-[var(--c-soft)] italic">No responses recorded yet.</div>'}
-        </div>
-      </div>`;
-  };
-
-  const catCounts = {};
-  const detailByCat = {};
-  inPeriod.forEach(x => {
-    const c = x.t.Category || 'Others';
-    catCounts[c] = (catCounts[c] || 0) + 1;
-    const detMatch = String(x.t.Detail || '').match(/ITD Service Detail:\s*([^\r\n]+)/i);
-    const det = detMatch ? detMatch[1].trim() : (x.t.Subject || 'General Request');
-    detailByCat[c] = detailByCat[c] || {};
-    detailByCat[c][det] = (detailByCat[c][det] || 0) + 1;
-  });
-
-  const statusCounts = {};
-  inPeriod.forEach(x => { const s = x.t.Status || 'Open'; statusCounts[s] = (statusCounts[s] || 0) + 1; });
-  const statusBarHtml = renderFormQuestionCard(1, 'Ticket Status', statusCounts);
-  const q1Html = renderFormQuestionCard(2, 'ITD Service Category', catCounts);
-  const subCardsHtml = Object.keys(ITD_CATALOG)
-    .filter(c => detailByCat[c])
-    .map((c, idx) => renderFormQuestionCard(idx + 3, `ITD Service Details - ${c}`, detailByCat[c]))
-    .join('');
-
-  const wordFreq = {};
-  inPeriod.forEach(x => {
-    botTokens(`${x.t.Subject} ${plainDetail(x.t)}`).forEach(w => {
-      if (w.length >= 3) wordFreq[w] = (wordFreq[w] || 0) + 1;
-    });
-  });
-  const topWords = Object.entries(wordFreq).sort((a, b) => b[1] - a[1]).slice(0, 18);
-  const maxW = topWords.length ? topWords[0][1] : 1;
-  const wordCloudHtml = `
-    <div class="card p-5 space-y-3">
-      <div class="flex items-baseline justify-between border-b border-[var(--c-line)] pb-2">
-        <h3 class="font-title-extrabold text-sm">Top Issue &amp; Request Keywords</h3>
-        <span class="font-mono text-[11px] text-[var(--c-soft)]">${inPeriod.length} Responses</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-2.5 pt-1">
-        ${topWords.map(([w, n]) => {
-          const size = Math.round(12 + (n / maxW) * 12);
-          return `<span style="font-size:${size}px" class="px-2.5 py-1 rounded-full bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] font-title-extrabold">${esc(w)} <small class="font-mono opacity-70">(${n})</small></span>`;
-        }).join('') || '<span class="text-xs text-[var(--c-soft)]">No keyword data yet.</span>'}
-      </div>
-    </div>`;
-
-  $('dashFormsOverview').innerHTML = `<div class="grid md:grid-cols-2 gap-4">${statusBarHtml}${q1Html}</div><div class="grid md:grid-cols-2 gap-4">${subCardsHtml}${wordCloudHtml}</div>`;
-  $('dashNote').textContent = `Showing ${inPeriod.length} total ITD responses in the selected period (${resolved.length} resolved).`;
+  renderAuditTable();
+  $('dashNote').textContent = 'Figures are aggregated. Subjects, descriptions, remarks, requester names and attachment links are never shown or exported here.';
+  setTimeout(() => {
+    document.querySelectorAll('#viewDashboard [data-w]').forEach(e => { e.style.width = e.dataset.w + '%'; });
+    document.querySelectorAll('#viewDashboard [data-h]').forEach(e => { e.style.height = e.dataset.h * 0.82 + '%'; });
+  }, 40);
 }
+
+/* audit log: ticket created date and closed date, no details */
+function auditRows() {
+  const now = Date.now(), span = dashSpan();
+  return dashBaseRows().filter(x => isNaN(x.c) || (now - x.c) <= span || (!isNaN(x.r) && (now - x.r) <= span))
+    .sort((a, b) => (isNaN(b.c) ? 0 : b.c) - (isNaN(a.c) ? 0 : a.c))
+    .map(x => {
+      const t = x.t, sv = ticketService(t), ok = !isNaN(x.c) && !isNaN(x.r) && x.r >= x.c;
+      return {
+        _c: x.c, _r: x.r, _ok: ok,
+        'Ticket ID': t.TicketID, 'Department': extractChoice(t.Department), 'Service category': sv.cat, 'Service detail': sv.detail, 'Priority': normPriority(t.Priority), 'Status': t.Status,
+        'Created': fmtDT(x.c), 'Closed': t.Status === 'Resolved' ? (isNaN(x.r) ? 'Date not recorded' : fmtDT(x.r)) : '',
+        'Time to close (hours)': ok ? Math.round((x.r - x.c) / 36e5 * 10) / 10 : '',
+        'SLA (business days)': sv.sla != null ? sv.sla : '', 'SLA result': slaResult(t, x.c, x.r),
+        'Assigned to': assigneeText(normalizeAssignee(t.AssignedTo || t.Assignee)), 'Confirmed by requester': t.Status === 'Resolved' ? (wasConfirmed(t) ? 'Yes' : 'No') : ''
+      };
+    });
+}
+function renderAuditTable() {
+  let rows = auditRows();
+  if (dashAuditFilter === 'OPEN') rows = rows.filter(r => r.Status !== 'Resolved');
+  if (dashAuditFilter === 'CLOSED') rows = rows.filter(r => r.Status === 'Resolved');
+  const pages = Math.max(1, Math.ceil(rows.length / DASH_PAGE));
+  if (dashAuditPage > pages) dashAuditPage = pages;
+  const start = (dashAuditPage - 1) * DASH_PAGE, slice = rows.slice(start, start + DASH_PAGE);
+  $('dashAuditCount').textContent = `${rows.length} ticket${rows.length === 1 ? '' : 's'}`;
+  const slaChip = s => s === 'Met' ? '<span class="chip-ok">Met</span>' : s === 'Missed' ? '<span class="chip-bad">Missed</span>' : '<span class="text-[var(--c-soft)]">–</span>';
+  $('dashAuditBody').innerHTML = slice.length ? slice.map(r => `<tr>
+      <td class="font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(r['Ticket ID'])}</td>
+      <td>${esc(r['Service category'])}</td><td>${esc(r.Priority)}</td><td>${statusBadge(r.Status)}</td>
+      <td class="whitespace-nowrap">${esc(r.Created) || '–'}</td>
+      <td class="whitespace-nowrap">${r.Closed ? esc(r.Closed) : '<span class="text-[var(--c-soft)]">Still open</span>'}</td>
+      <td class="whitespace-nowrap">${r._ok ? fmtDuration(r._r - r._c) : '–'}</td><td>${slaChip(r['SLA result'])}</td></tr>`).join('')
+    : '<tr><td colspan="8" class="text-center py-8 text-[var(--c-soft)]">No tickets in this view.</td></tr>';
+  const btn = (label, n, on) => `<button ${on ? '' : 'disabled'} onclick="dashAuditGo(${n})" class="px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium ${on ? 'hover:border-[var(--c-primary)] text-[var(--c-body)]' : 'opacity-40 cursor-not-allowed'}">${label}</button>`;
+  $('dashAuditPager').innerHTML = `<span class="font-mono">${rows.length ? `Showing ${start + 1}–${start + slice.length} of ${rows.length}` : ''}</span>` +
+    (pages > 1 ? `<span class="inline-flex items-center gap-2">${btn('← Previous', dashAuditPage - 1, dashAuditPage > 1)}<span class="font-mono px-1">Page ${dashAuditPage} / ${pages}</span>${btn('Next →', dashAuditPage + 1, dashAuditPage < pages)}</span>` : '');
+}
+function dashAuditGo(n) { dashAuditPage = n; renderAuditTable(); }
+function dashAuditSet(f) { dashAuditFilter = f; dashAuditPage = 1; renderAuditTable(); }
+function dashFilterChanged() { dashAuditPage = 1; renderDashboard(); }
+
+function auditHeader() { return `${$('dashPeriod').selectedOptions[0].text} · ${$('dashDept').selectedOptions[0].text} · ${$('dashCat').selectedOptions[0].text}`; }
+const AUDIT_COLS = ['Ticket ID', 'Department', 'Service category', 'Service detail', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'SLA (business days)', 'SLA result', 'Assigned to', 'Confirmed by requester'];
+function exportAuditExcel() {
+  if (!window.XLSX) { showToast('Excel library not loaded.', 'error'); return; }
+  const rows = auditRows().map(r => { const o = {}; AUDIT_COLS.forEach(c => o[c] = r[c]); return o; });
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Audit log');
+  const kp = [...document.querySelectorAll('#dashKpis .dash-kpi')].map(k => ({ Measure: k.querySelector('small').textContent, Value: k.querySelector('b').textContent, Note: k.querySelector('span').textContent }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ Measure: 'Scope', Value: auditHeader(), Note: 'No ticket details included' }, ...kp]), 'Summary');
+  XLSX.writeFile(wb, `PHB_ORBIT_Audit_${new Date().toISOString().slice(0, 10)}.xlsx`);
+  showToast('Audit log exported (created and closed dates, no ticket details).');
+}
+function exportAuditPDF() {
+  if (!window.jspdf) { showToast('PDF library not loaded.', 'error'); return; }
+  const doc = new window.jspdf.jsPDF({ orientation: 'landscape' });
+  doc.setFillColor(17, 55, 86); doc.rect(0, 0, 297, 18, 'F');
+  doc.setTextColor(255, 255, 255); doc.setFontSize(13); doc.text('PHB ORBIT: Ticket audit log (created and closed)', 12, 11.5);
+  doc.setTextColor(40, 40, 40); doc.setFontSize(9);
+  doc.text(`Scope: ${auditHeader()}  ·  Generated ${new Date().toLocaleString('en-MY')}  ·  Aggregated data only: no ticket details`, 12, 25);
+  doc.text([...document.querySelectorAll('#dashKpis .dash-kpi')].map(k => `${k.querySelector('small').textContent}: ${k.querySelector('b').textContent}`).join('   |   '), 12, 31);
+  const cols = ['Ticket ID', 'Service category', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'SLA result', 'Assigned to', 'Confirmed by requester'];
+  doc.autoTable({ startY: 36, head: [cols], body: auditRows().map(r => cols.map(c => r[c])), styles: { fontSize: 7 }, headStyles: { fillColor: [27, 135, 84] } });
+  doc.save(`PHB_ORBIT_Audit_${new Date().toISOString().slice(0, 10)}.pdf`);
+  showToast('Audit PDF exported (no ticket details).');
+}
+
 
 function printOfficialPhbForm() {
   const form = FORMS.find(f => f.id === activeFormId);
@@ -2512,6 +2621,10 @@ function printOfficialPhbForm() {
     return `<tr><th style="width:34%;text-align:left;padding:8px;border:1px solid #111;background:#f3f4f6">${esc(f.label)}</th><td style="padding:8px;border:1px solid #111">${esc(val || '—')}</td></tr>`;
   }).join('');
 
+  const logoSrc = (CONFIG.printLogo || '').trim();
+  const logoHtml = logoSrc
+    ? `<img src="${esc(logoSrc)}" alt="PHB logo" style="height:52px;max-width:220px;object-fit:contain">`
+    : '<div style="width:190px;height:52px;border:2px dashed #9ca3af;color:#6b7280;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.3">PHB LOGO<br>image placeholder</div>';
   const w = window.open('', '_blank', 'width=850,height=950');
   w.document.write(`<!DOCTYPE html><html><head><title>${esc(form.title)} - PHB</title></head>
   <body style="font-family:Arial,sans-serif;padding:28px;color:#111">
@@ -2520,10 +2633,7 @@ function printOfficialPhbForm() {
         <div style="font-weight:800;font-size:13px;letter-spacing:.04em">BUSINESS IT DEPARTMENT</div>
         <div style="font-size:11px;color:#444">Pelaburan Hartanah Berhad (PHB)</div>
       </div>
-      <div style="display:flex;align-items:center;gap:10px">
-        <img src="PHB_LOGO_PLACEHOLDER.png" alt="PHB logo placeholder" style="width:180px;height:52px;object-fit:contain;border:1px dashed #9ca3af;padding:4px" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
-          <div style="display:none;width:180px;height:52px;border:1px dashed #9ca3af;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b7280">INSERT PHB LOGO IMAGE</div>
-      </div>
+      ${logoHtml}
     </div>
     <div style="background:#111;color:#fff;text-align:center;font-weight:800;padding:8px;font-size:15px;letter-spacing:.06em;margin-bottom:16px">
       ${esc(form.title.toUpperCase())}
@@ -2546,46 +2656,6 @@ function printOfficialPhbForm() {
 }
 
 /* Audit export: IDs, dates and metrics only. No subject, details, remarks, requester names or links. */
-function auditRows() {
-  const now = Date.now(), span = dashSpan();
-  return dashRows().filter(x => x.t.Status !== 'Resolved' || isNaN(x.r) || (now - x.r) <= span).map(x => {
-    const t = x.t, ok = !isNaN(x.c) && !isNaN(x.r) && x.r >= x.c;
-    const hrs = ok ? Math.round((x.r - x.c) / 36e5 * 10) / 10 : '';
-    const sug = lastTrailTime(t, /^Closure suggested/i);
-    return {
-      'Ticket ID': t.TicketID, 'Department': extractChoice(t.Department), 'Category': extractChoice(t.Category), 'Priority': t.Priority, 'Status': t.Status,
-      'Submitted': isNaN(x.c) ? '' : new Date(x.c).toLocaleString('en-MY'), 'Closure suggested': sug ? (isNaN(parseWhen(sug)) ? sug : new Date(parseWhen(sug)).toLocaleString('en-MY')) : '',
-      'Resolved': ok ? new Date(x.r).toLocaleString('en-MY') : '', 'Resolution time (hours)': hrs, 'Target (days)': targetFor(t),
-      'Within target': ok ? (hrs <= targetFor(t) * 24 ? 'Yes' : 'No') : '', 'Assigned to': normalizeAssignee(t.AssignedTo || t.Assignee), 'Confirmed by requester': t.Status === 'Resolved' ? (wasConfirmed(t) ? 'Yes' : 'No') : ''
-    };
-  });
-}
-function auditHeader() { return `${$('dashPeriod').selectedOptions[0].text} · ${$('dashDept').selectedOptions[0].text}`; }
-function exportAuditExcel() {
-  if (!window.XLSX) { showToast('Excel library not loaded.', 'error'); return; }
-  const rows = auditRows();
-  const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), 'Audit log');
-  const kp = [...document.querySelectorAll('#dashKpis .dash-kpi')].map(k => ({ Measure: k.querySelector('small').textContent, Value: k.querySelector('b').textContent, Note: k.querySelector('span').textContent }));
-  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet([{ Measure: 'Scope', Value: auditHeader(), Note: 'No ticket details included' }, ...kp]), 'Summary');
-  XLSX.writeFile(wb, `PHB_ORBIT_Audit_${new Date().toISOString().slice(0, 10)}.xlsx`);
-  showToast('Audit log exported (no ticket details).');
-}
-function exportAuditPDF() {
-  if (!window.jspdf) { showToast('PDF library not loaded.', 'error'); return; }
-  const doc = new window.jspdf.jsPDF({ orientation: 'landscape' });
-  doc.setFillColor(17, 55, 86); doc.rect(0, 0, 297, 18, 'F');
-  doc.setTextColor(255, 255, 255); doc.setFontSize(13); doc.text('PHB ORBIT: Ticket resolution audit log', 12, 11.5);
-  doc.setTextColor(40, 40, 40); doc.setFontSize(9);
-  doc.text(`Scope: ${auditHeader()}  ·  Generated ${new Date().toLocaleString('en-MY')}  ·  Aggregated data only: no ticket details`, 12, 25);
-  const kp = [...document.querySelectorAll('#dashKpis .dash-kpi')].map(k => `${k.querySelector('small').textContent}: ${k.querySelector('b').textContent}`).join('   |   ');
-  doc.text(kp, 12, 31);
-  const rows = auditRows();
-  const cols = ['Ticket ID', 'Department', 'Category', 'Priority', 'Status', 'Submitted', 'Resolved', 'Resolution time (hours)', 'Within target', 'Assigned to', 'Confirmed by requester'];
-  doc.autoTable({ startY: 36, head: [cols], body: rows.map(r => cols.map(c => r[c])), styles: { fontSize: 7 }, headStyles: { fillColor: [27, 135, 84] } });
-  doc.save(`PHB_ORBIT_Audit_${new Date().toISOString().slice(0, 10)}.pdf`);
-  showToast('Audit PDF exported (no ticket details).');
-}
 
 function openForm(id) {
   const form = FORMS.find(f => f.id === id);
@@ -2624,7 +2694,8 @@ async function submitDynamicForm(e) {
   const tr = initialTrail(`${form.title} submitted by ${currentUser.name}`);
   const subject = `[${form.title}] ${vals[form.subjectKey] || ''}`.trim();
   const payload = {
-    action: 'create', requestType: 'portalForm', formType: form.id, formName: form.title, approvalRequired: false, formData: vals,
+    action: 'create', formType: form.id, formName: form.title, approvalRequired: !!form.approval, formData: vals,
+    formDataJson: JSON.stringify(vals), formFieldsText: lines.join('\n'), formRecordType: 'FORM_SUBMISSION', formVersion: 1,
     requesterName: currentUser.name, requesterEmail: currentUser.email, department: extractChoice(currentUser.department),
     subject, category: form.category || vals.category || 'User Management', priority: vals.priority || form.priority,
     detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open', approvalRequired: false,
@@ -2732,16 +2803,34 @@ function setAiMode(m) {
   document.querySelectorAll('.oai-mode').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
   if (m === 'ai') mountCopilot(); else setTimeout(() => $('chatInput').focus(), 60);
 }
+function copyText(txt, okMsg) {
+  const done = () => showToast(okMsg || 'Copied.');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, () => showToast('Could not copy. Please copy it manually.', 'error'));
+  else { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { showToast('Could not copy.', 'error'); } ta.remove(); }
+}
 function mountCopilot() {
-  const box = $('oaiAi'); if (box.dataset.mounted) return;    const teamsUrl = (CONFIG.copilot.teamsAppUrl || 'https://teams.microsoft.com/').trim();
-    box.innerHTML = `<div class="h-full p-6 flex flex-col items-center justify-center text-center bg-[var(--c-bg)]">
-      <div class="w-14 h-14 rounded-2xl bg-[#464EB8] text-white flex items-center justify-center font-title-extrabold text-xl mb-4">T</div>
-      <div class="text-lg font-title-extrabold text-[var(--c-body)]">Use ORBIT Agent in Microsoft Teams</div>
-      <p class="text-sm text-[var(--c-soft)] mt-2 max-w-xs">Install the published Copilot Studio agent in Teams for a full-screen, signed-in support experience.</p>
-      <a href="${esc(teamsUrl)}" target="_blank" rel="noopener" class="mt-5 px-5 py-3 rounded-xl bg-[#464EB8] text-white font-sub-medium text-sm">Open ORBIT Agent in Teams</a>
-      <p class="text-[10px] text-[var(--c-soft)] mt-3">Admin: replace CONFIG.copilot.teamsAppUrl with the Teams installation link.</p>
-    </div>`;
-    box.dataset.mounted = '1';
+  /* ORBIT AI is a Copilot Studio agent published to Microsoft Teams. This tab asks the user to install/open it there. */
+  const box = $('oaiAi'); if (box.dataset.mounted) return;
+  const cp = CONFIG.copilot || {};
+  const name = cp.teamsAppName || 'ORBIT - IT Knowledge base';
+  const url = /^https:\/\//i.test(cp.teamsUrl || '') ? cp.teamsUrl : '';
+  const web = copilotSrc();
+  box.innerHTML = `<div class="tm-card">
+    <div class="tm-head"><span class="tm-ico"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.4-4 8-9 8a9.9 9.9 0 01-4-.8L3 20l1.3-3.6A7.7 7.7 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg></span>
+      <div><div class="tm-title">Chat with ORBIT AI in Microsoft Teams</div><div class="tm-sub">Install the “${esc(name)}” agent once, then ask it anything about IT.</div></div></div>
+    <ol class="tm-steps">
+      <li><span>1</span>Open Microsoft Teams (desktop app or web).</li>
+      <li><span>2</span>Go to <b>Apps</b> and search for <b>${esc(name)}</b>.</li>
+      <li><span>3</span>Select <b>Add</b> (or <b>Open</b>), then pin it to your sidebar.</li>
+    </ol>
+    <div class="tm-actions">
+      <a class="tm-btn primary" href="${esc(url || 'https://teams.microsoft.com/')}" target="_blank" rel="noopener noreferrer">${url ? 'Open ORBIT AI in Teams' : 'Open Microsoft Teams'}</a>
+      <button type="button" class="tm-btn" onclick="copyText(${esc(JSON.stringify(name))}, 'Agent name copied. Paste it into the Teams app search.')">Copy agent name</button>
+    </div>
+    ${web ? `<a class="tm-link" href="${esc(web)}" target="_blank" rel="noopener noreferrer">Prefer the browser? Open the web chat in a new tab ↗</a>` : ''}
+    <p class="tm-note">Cannot find it? Ask IT to share the agent with your team (Copilot Studio → Channels → Microsoft Teams → Availability options).</p>
+  </div>`;
+  box.dataset.mounted = '1';
 }
 
 function chatBtn(label, fn, ghost) { const i = chatLinkFns.push(fn) - 1; return `<button class="ans-link ${ghost ? 'ghost' : ''}" onclick="chatLink(${i})">${esc(label)}</button>`; }
@@ -2874,6 +2963,7 @@ function chatTickets(text) {
 
 /* ==================== INIT ==================== */
 window.addEventListener('DOMContentLoaded', async () => {
+  try { const q = new URLSearchParams(location.search).get('ticket'); if (q) sessionStorage.setItem('orbitOpenTicket', q); } catch (e) {}
   $('yr').textContent = new Date().getFullYear();
   rebuildAssigneeDirectory();
   renderSimulateRoleButtons();

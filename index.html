@@ -457,6 +457,27 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
 .kb-row .t { flex: 1; min-width: 0; font-weight: 700; font-size: 14px; }
 .kb-row .t small { display: block; margin-top: 2px; font-weight: 500; font-size: 12px; color: var(--c-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .kb-row .id { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--c-soft); }
+
+  /* v15: clearer signed-document workflow, scoped to the Forms modal */
+  #modalForm .form-body {gap:20px;padding:24px 30px 26px;}
+  #modalForm .fsec {gap:12px;}
+  #modalForm .form-foot {gap:12px;justify-content:space-between;}
+  #modalForm .pdf-workflow {padding:0;border:0;background:transparent;gap:18px;}
+  #modalForm .pdf-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:0;}
+  #modalForm .pdf-steps li {border:1px solid var(--c-line);background:var(--c-card);border-radius:13px;padding:15px 13px;line-height:1.5;min-width:0;}
+  #modalForm .pdf-steps .num {display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--c-tint);color:var(--c-primary);font-weight:800;margin-bottom:10px;}
+  #modalForm .pdf-steps strong {display:block;color:var(--c-body);font-size:13px;margin-bottom:5px;}
+  #modalForm .pdf-steps p {font-size:12px;color:var(--c-soft);}
+  #modalForm .pdf-download {display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--c-line);background:var(--c-bg);border-radius:13px;padding:15px 17px;}
+  #modalForm .pdf-download p {font-size:12px;color:var(--c-soft);margin-top:4px;}
+  #modalForm .pdf-download a {display:inline-flex;align-items:center;justify-content:center;background:var(--c-primary);color:#fff;text-decoration:none;border-radius:10px;padding:11px 16px;white-space:nowrap;}
+  #modalForm .pdf-upload {border:1.5px dashed var(--c-primary);border-radius:14px;padding:20px;background:var(--c-tint);}
+  #modalForm .pdf-upload label {font-size:14px;font-weight:800;color:var(--c-body);display:block;margin-bottom:7px;}
+  #modalForm .pdf-upload p {font-size:12px;color:var(--c-soft);margin-bottom:13px;}
+  #modalForm .pdf-upload input {display:block;padding:12px;border-radius:10px;border:1px solid var(--c-line);background:var(--c-card);color:var(--c-body);}
+  #modalForm .pdf-upload .selected-file {font-size:12px;font-weight:700;color:var(--c-primary);margin-top:9px;overflow-wrap:anywhere;}
+  #modalForm .form-foot .form-print-legacy {display:none;}
+  @media(max-width:640px){#modalForm .form-body{padding:18px 16px 22px}#modalForm .pdf-steps{grid-template-columns:1fr}#modalForm .pdf-download{align-items:stretch;flex-direction:column}#modalForm .pdf-download a{white-space:normal}#modalForm .form-foot{padding:14px 16px}}
 </style>
 </head>
 <body class="min-h-screen">
@@ -786,13 +807,13 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
           <div id="fmFields" class="fgrid"></div>
         </section>
         <section class="fsec">
-          <h4 class="fsec-title">Attachments <span class="fsec-opt">optional</span></h4>
+          <h4 class="fsec-title" id="fmAttachmentHeading">Signed document submission</h4>
           <div id="fmPdfArea"></div><div id="fmAttach"></div>
         </section>
         <div class="note-box"><span>ℹ️</span><p id="fmApproval"></p></div>
       </div>
       <div class="form-foot">
-        <button type="button" onclick="printOfficialPhbForm()" class="px-4 py-2.5 rounded-xl border border-[var(--c-navy)] text-[var(--c-navy)] font-sub-medium text-sm hover:bg-[var(--c-blue-tint)]">Print / Save Official PHB Form</button>
+        <button type="button" onclick="printOfficialPhbForm()" class="form-print-legacy px-4 py-2.5 rounded-xl border border-[var(--c-navy)] text-[var(--c-navy)] font-sub-medium text-sm hover:bg-[var(--c-blue-tint)]">Print / Save Official PHB Form</button>
         <div class="flex gap-2 ml-auto">
           <button type="button" onclick="closeModal('modalForm')" class="px-4 py-2.5 rounded-xl border border-[var(--c-line)] font-sub-medium text-sm text-[var(--c-soft)]">Cancel</button>
           <button type="submit" id="fmSubmit" class="px-6 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm">Submit request</button>
@@ -1114,7 +1135,7 @@ const TICKET_CATEGORIES = ['User Management', 'Device Management', 'Software Sup
 const FORMS = [
   { id: 'it-request-form', title: 'IT Request Form', icon: 'other', external: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=d_qazABZOEyCYsImxMLifXOdbm8erIFPukfdB4Ae7P9UQ09CRVkxNkFPQzEwSk44TzJSOUg0QUpSQy4u', approval: false, category: '', priority: 'Normal', subjectKey: '',
     desc: 'General IT service request (Microsoft Forms): user accounts, devices, software, network, access and more.', keywords: ['it request', 'request form', 'service request', 'support service', 'ITD request'], fields: [] },
-  { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'staffNo',
+  { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'Form', priority: 'High', approval: false, subjectKey: 'staffNo',
     desc: 'Official IT asset return and digital clearance checklist prior to leaving PHB.',
     keywords: ['clearance', 'exit', 'resign', 'return laptop', 'offboarding', 'assets'],
     fields: [
@@ -1757,7 +1778,23 @@ function fieldHTML(f) {
 function signedPdfHTML(id) {
   const form=FORMS.find(f=>f.id===id); if(!form||form.external)return '';
   const url=(CONFIG.officialPdfLinks[id]||'').trim();
-  return `<div class="pdf-workflow"><strong>${esc(form.title)}: signed PDF submission</strong><small>1. Download the official fillable PDF. 2. Complete and send it for an approved e-signature. 3. Upload the signed PDF. 4. ITD reviews the request.</small>${isHttpsUrl(url)&&isSharePointUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Download official PDF</a>`:'<small>ITD must configure the official PDF link.</small>'}<label class="lbl" for="signedFormPdf">Signed PDF (maximum 5 MB) *</label><input id="signedFormPdf" type="file" accept=".pdf,application/pdf" required></div>`;
+  const name=id==='it-clearance'?'IT Clearance Form.pdf':form.title+'.pdf';
+  const dl=isHttpsUrl(url)&&isSharePointUrl(url)
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>`
+    : '<span class="text-xs text-[var(--c-orange)]">Official template link not configured by ITD.</span>';
+  return `<div class="pdf-workflow">
+    <ol class="pdf-steps" aria-label="Submission steps">
+      <li><span class="num">1</span><strong>Download &amp; complete</strong><p>Open the approved PHB PDF and fill in all required information.</p></li>
+      <li><span class="num">2</span><strong>Obtain e-signatures</strong><p>Send the PDF to your Manager/HOD and other required signatories. Save the fully signed copy.</p></li>
+      <li><span class="num">3</span><strong>Upload to ITD</strong><p>Attach the signed PDF below and submit it for ITD verification and records.</p></li>
+    </ol>
+    <div class="pdf-download"><div><strong class="text-sm">Official PHB template</strong><p>${esc(name)} · Use the approved version</p></div>${dl}</div>
+    <div class="pdf-upload"><label for="signedFormPdf">Upload completed &amp; signed PDF <span class="text-[var(--c-orange)]">*</span></label><p>PDF only · Maximum 5 MB · Ensure all required signatures are included.</p><input id="signedFormPdf" type="file" accept=".pdf,application/pdf" required onchange="showSignedPdfName(this)"><div id="signedPdfName" class="selected-file" aria-live="polite">No file selected</div></div>
+  </div>`;
+}
+function showSignedPdfName(input) {
+  const el=$('signedPdfName'); if(!el)return;
+  const f=input.files?.[0];el.textContent=f?`${f.name} · ${(f.size/1024/1024).toFixed(2)} MB selected`:'No file selected';
 }
 async function saveSignedFormPdf(formId) {
   const file=$('signedFormPdf')?.files?.[0];
@@ -2850,10 +2887,13 @@ function openForm(id) {
   $('fmReqName').value = currentUser.name || '';
   $('fmReqEmail').value = currentUser.email || '';
   $('fmReqDept').value = extractChoice(currentUser.department) || '';
-  $('fmFields').innerHTML = id === 'it-clearance' ? '<p class="col-full text-sm text-[var(--c-soft)]">Complete the official PDF and obtain the required e-signatures. Upload the signed file below.</p>' : form.fields.map(fieldHTML).join('');
+  $('fmFields').innerHTML = '';
+  $('fmFields').parentElement.classList.add('hidden');
   mountAttach('form', 'fmAttach');
   $('fmPdfArea').innerHTML=signedPdfHTML(id);
-  $('fmApproval').textContent = 'Obtain an approved e-signature on the official PDF, upload it, then submit for ITD verification.';
+  $('fmAttach').classList.add('hidden');
+  $('fmAttachmentHeading').textContent='Complete and submit the official form';
+  $('fmApproval').textContent = 'Your signed PDF will be stored in the restricted SharePoint IT Forms library and linked to an ORBIT ticket. ITD will review the document and verify approvals.';
   $('modalForm').classList.remove('hidden');
 }
 

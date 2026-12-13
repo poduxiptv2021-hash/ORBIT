@@ -641,12 +641,18 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     <div class="banner">
       <p class="eyebrow">Dashboard</p>
       <h1>Ticket Dashboard</h1>
-      <p>A concise operational view of tickets created, tickets closed, open backlog, resolution time and service demand.</p>
+      <p>Ticket activity, Knowledge Base feedback and audit records for ITD review.</p>
     </div>
     <div class="dash-toolbar">
-      <select id="dashPeriod" onchange="dashFilterChanged()" class="inp !w-auto">
-        <option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 6 months</option><option value="365">Last 12 months</option><option value="all">All time</option>
+      <label class="text-xs font-semibold" for="dashMonth">Month</label>
+      <select id="dashMonth" onchange="dashFilterChanged()" class="inp !w-auto" aria-label="Audit month">
+        <option value="all">All months</option>
+        <option value="0">January</option><option value="1">February</option><option value="2">March</option>
+        <option value="3">April</option><option value="4">May</option><option value="5">June</option>
+        <option value="6">July</option><option value="7">August</option><option value="8">September</option>
+        <option value="9">October</option><option value="10">November</option><option value="11">December</option>
       </select>
+      <label class="text-xs font-semibold" for="dashYear">Year</label>
       <select id="dashYear" onchange="dashFilterChanged()" class="inp !w-auto" aria-label="Select reporting year"><option value="all">All years</option></select>
         <select id="dashDept" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All departments</option></select>
       <select id="dashCat" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All categories</option></select>
@@ -655,11 +661,11 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
         <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (PDF)</button>
       </span>
     </div>
-    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div><div id="repetitiveKpi" class="card p-5 space-y-2"></div>
+    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     <div class="grid lg:grid-cols-3 gap-5">
-      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Last 6 months</span></div><div id="dashVolume"></div></div>
+      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Selected reporting period</span></div><div class="overflow-x-auto"><div id="dashVolume" class="min-w-[600px]"></div></div></div>
       <div class="card dcard"><div class="dcard-h"><h3>Ticket status</h3><span id="dashStatusTotal"></span></div><div id="dashStatus"></div></div>
-      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Average time to close</h3><span>By month closed</span></div><div id="dashAvg"></div></div>
+      <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Average time to close</h3><span>By month closed</span></div><div class="overflow-x-auto"><div id="dashAvg" class="min-w-[600px]"></div></div></div>
       <div class="card dcard"><div class="dcard-h"><h3>Priority</h3><span>Tickets created</span></div><div id="dashPrio"></div></div>
       <div class="card dcard lg:col-span-3"><div class="dcard-h"><h3>Service category</h3><span>Tickets created in the period</span></div><div id="dashCategory"></div></div>
     </div>
@@ -1745,12 +1751,19 @@ function renderRepetitiveKpi() {
   <p class="text-xs text-[var(--c-soft)]">Calculation: (Baseline repetitive tickets − Current repetitive tickets) ÷ Baseline × 100. Compare equal-length periods and consistent issue definitions. Annual baseline is not comparable with a shorter period filter.</p>`;
 }
 function renderSelfServiceKpi() {
-  const box=$('selfServiceKpi');if(!box)return;
-  const relevant=kbFeedbackRows.filter(x=>periodMatch(Date.parse(x.FeedbackDate||x.Created||'')));
-  const total=relevant.length,solved=relevant.filter(x=>x.IssueResolved===true||String(x.IssueResolved).toLowerCase()==='true').length;
-  const yes=relevant.filter(x=>x.Helpful===true||String(x.Helpful).toLowerCase()==='true').length;
-  box.innerHTML=`<div class="dash-kpi"><small>Self-Service Success Rate</small><b>${total?(100*solved/total).toFixed(1)+'%':'N/A'}</b><span>${solved} confirmed resolutions / ${total} feedback records</span><p class="text-xs mt-2">Calculation: Confirmed resolved ÷ Total feedback × 100. A helpful article does not prove an issue was resolved.</p></div><div class="dash-kpi"><small>Knowledge Base helpfulness</small><b>${total?(100*yes/total).toFixed(1)+'%':'N/A'}</b><span>${yes} helpful responses / ${total} feedback records</span><p class="text-xs mt-2">Calculation: Helpful Yes ÷ Total feedback × 100. This measures usefulness, not ticket avoidance.</p></div>`;
-}
+    const box=$('selfServiceKpi'); if(!box)return;
+    const records=kbFeedbackRows.filter(x=>periodMatch(Date.parse(x.FeedbackDate||x.Created||'')));
+    const yes=v=>v===true||String(v).toLowerCase()==='true';
+    const resolved=records.filter(x=>yes(x.IssueResolved)).length;
+    const helpful=records.filter(x=>yes(x.Helpful)).length;
+    const cards=[
+      ['Knowledge Base Feedback',records.length,'Responses recorded in ORBIT_KB_Feedback'],
+      ['Issues Resolved by Self-Service',resolved,'Users confirmed the suggested solution worked'],
+      ['Helpful Article Responses',helpful,'Users selected Yes for article helpfulness']
+    ];
+    box.className='grid grid-cols-1 md:grid-cols-3 gap-4';
+    box.innerHTML=cards.map(([title,value,note])=>`<div class="dash-kpi"><small>${title}</small><b>${value}</b><span>${note}</span></div>`).join('');
+  }
 /* ==================== FORMS ==================== */
 function renderForms() {
   const order = ['it-request-form', 'it-access-request', 'it-clearance', 'it-incident-report', 'notebook-custodian', 'bmo-userid-termination'];
@@ -2648,9 +2661,16 @@ function dashRows() {
   return ticketsStore.filter(t => dept === 'ALL' || extractChoice(t.Department) === dept)
     .map(t => ({ t, c: ticketCreatedMs(t), r: t.Status === 'Resolved' ? ticketResolvedMs(t) : NaN }));
 }
-function dashSpan() { const p = $('dashPeriod').value; return p === 'all' ? Infinity : Number(p) * 864e5; }
-function yearMatch(ms) { const y=$('dashYear')?.value||'all';return y==='all'||(!isNaN(ms)&&new Date(ms).getFullYear()===Number(y)); }
-function periodMatch(ms) {if(isNaN(ms)||!yearMatch(ms))return false;const span=dashSpan();return span===Infinity||Date.now()-ms<=span;}
+function yearMatch(ms) {
+  if (!Number.isFinite(ms)) return false;
+  const y=$('dashYear')?.value||'all';
+  return y==='all'||new Date(ms).getFullYear()===Number(y);
+}
+function periodMatch(ms) {
+  if (!yearMatch(ms)) return false;
+  const m=$('dashMonth')?.value||'all';
+  return m==='all'||new Date(ms).getMonth()===Number(m);
+}
 function populateDashYears() {
   const sel=$('dashYear');if(!sel)return;
   const old=sel.dataset.initialized?sel.value:String(new Date().getFullYear());sel.dataset.initialized='1';
@@ -2705,11 +2725,11 @@ function renderDashboard() {
     catSel.innerHTML = '<option value="ALL">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   }
   populateDashYears();
-    const rows = dashBaseRows().filter(x => yearMatch(x.c)||yearMatch(x.r)), now = Date.now(), span = dashSpan();
+    const rows = dashBaseRows().filter(x => periodMatch(x.c)||periodMatch(x.r)), now = Date.now();
   const createdIn = rows.filter(x => periodMatch(x.c));
   const closedIn = rows.filter(x => x.t.Status === 'Resolved' && periodMatch(x.r));
   const timed = closedIn.filter(x => !isNaN(x.c) && x.r >= x.c);
-  const open = rows.filter(x => x.t.Status !== 'Resolved' && yearMatch(x.c));
+  const open = rows.filter(x => x.t.Status !== 'Resolved' && periodMatch(x.c));
   const ages = open.filter(x => !isNaN(x.c)).map(x => (now - x.c) / 864e5);
   const oldest = ages.length ? Math.floor(Math.max(...ages)) : 0;
   const avg = timed.length ? timed.reduce((s, x) => s + (x.r - x.c), 0) / timed.length : NaN;
@@ -2724,8 +2744,20 @@ function renderDashboard() {
 
   /* last 6 months: created vs closed (bar chart) and average time to close (bar chart) */
   const months = [];
-  const d0 = $('dashYear').value !== 'all' ? new Date(Number($('dashYear').value), 11, 1) : new Date(); d0.setDate(1); d0.setHours(0, 0, 0, 0);
-  for (let i = 5; i >= 0; i--) { const d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push({ key: d.getFullYear() * 12 + d.getMonth(), label: `${DASH_MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, cr: 0, cl: 0, sum: 0, n: 0 }); }
+  const selectedYear=$('dashYear').value;
+  const selectedMonth=$('dashMonth').value;
+  const today=new Date();
+  const addMonth=(year,month)=>months.push({key:year*12+month,label:`${DASH_MONTHS[month]} ${String(year).slice(2)}`,cr:0,cl:0,sum:0,n:0});
+  if (selectedMonth!=='all') {
+    const y=selectedYear==='all'?today.getFullYear():Number(selectedYear);
+    if(selectedYear==='all') {
+      [...new Set(rows.flatMap(x=>[x.c,x.r]).filter(Number.isFinite).filter(ms=>new Date(ms).getMonth()===Number(selectedMonth)).map(ms=>new Date(ms).getFullYear()))].sort((a,b)=>a-b).slice(-12).forEach(yr=>addMonth(yr,Number(selectedMonth)));
+    } else addMonth(y,Number(selectedMonth));
+  } else if(selectedYear!=='all') {
+    for(let m=0;m<12;m++)addMonth(Number(selectedYear),m);
+  } else {
+    for(let i=5;i>=0;i--){const d=new Date(today.getFullYear(),today.getMonth()-i,1);addMonth(d.getFullYear(),d.getMonth());}
+  }
   const mk = ms => { const d = new Date(ms); return d.getFullYear() * 12 + d.getMonth(); };
   rows.forEach(x => {
     if (!isNaN(x.c)) { const m = months.find(z => z.key === mk(x.c)); if (m) m.cr++; }
@@ -2767,7 +2799,6 @@ function renderDashboard() {
 
 /* audit log: ticket created date and closed date, no details */
 function auditRows() {
-  const now = Date.now(), span = dashSpan();
   return dashBaseRows().filter(x => periodMatch(x.c) || periodMatch(x.r))
     .sort((a, b) => (isNaN(b.c) ? 0 : b.c) - (isNaN(a.c) ? 0 : a.c))
     .map(x => {
@@ -2797,7 +2828,7 @@ function renderAuditTable() {
       <td class="whitespace-nowrap">${esc(r.Created) || '–'}</td>
       <td class="whitespace-nowrap">${r.Closed ? esc(r.Closed) : '<span class="text-[var(--c-soft)]">Still open</span>'}</td>
       <td class="whitespace-nowrap">${r._ok ? fmtDuration(r._r - r._c) : '–'}</td></tr>`).join('')
-    : '<tr><td colspan="8" class="text-center py-8 text-[var(--c-soft)]">No tickets in this view.</td></tr>';
+    : '<tr><td colspan="7" class="text-center py-8 text-[var(--c-soft)]">No tickets in this view.</td></tr>';
   const btn = (label, n, on) => `<button ${on ? '' : 'disabled'} onclick="dashAuditGo(${n})" class="px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium ${on ? 'hover:border-[var(--c-primary)] text-[var(--c-body)]' : 'opacity-40 cursor-not-allowed'}">${label}</button>`;
   $('dashAuditPager').innerHTML = `<span class="font-mono">${rows.length ? `Showing ${start + 1}–${start + slice.length} of ${rows.length}` : ''}</span>` +
     (pages > 1 ? `<span class="inline-flex items-center gap-2">${btn('← Previous', dashAuditPage - 1, dashAuditPage > 1)}<span class="font-mono px-1">Page ${dashAuditPage} / ${pages}</span>${btn('Next →', dashAuditPage + 1, dashAuditPage < pages)}</span>` : '');
@@ -2806,7 +2837,7 @@ function dashAuditGo(n) { dashAuditPage = n; renderAuditTable(); }
 function dashAuditSet(f) { dashAuditFilter = f; dashAuditPage = 1; renderAuditTable(); }
 function dashFilterChanged() { dashAuditPage = 1; renderDashboard(); }
 
-function auditHeader() { return `${$('dashPeriod').selectedOptions[0].text} · ${$('dashDept').selectedOptions[0].text} · ${$('dashCat').selectedOptions[0].text}`; }
+function auditHeader() { return `${$('dashMonth').selectedOptions[0].text} · ${$('dashYear').selectedOptions[0].text} · ${$('dashDept').selectedOptions[0].text} · ${$('dashCat').selectedOptions[0].text}`; }
 const AUDIT_COLS = ['Ticket ID', 'Department', 'Service category', 'Service detail', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'Assigned to', 'Confirmed by requester'];
 function exportAuditExcel() {
   if (!window.XLSX) { showToast('Excel library not loaded.', 'error'); return; }

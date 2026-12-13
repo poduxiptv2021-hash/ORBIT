@@ -626,14 +626,15 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
       <select id="dashPeriod" onchange="dashFilterChanged()" class="inp !w-auto">
         <option value="30">Last 30 days</option><option value="90" selected>Last 90 days</option><option value="180">Last 6 months</option><option value="365">Last 12 months</option><option value="all">All time</option>
       </select>
-      <select id="dashDept" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All departments</option></select>
+      <select id="dashYear" onchange="dashFilterChanged()" class="inp !w-auto" aria-label="Select reporting year"><option value="all">All years</option></select>
+        <select id="dashDept" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All departments</option></select>
       <select id="dashCat" onchange="dashFilterChanged()" class="inp !w-auto"><option value="ALL">All categories</option></select>
       <span class="ml-auto inline-flex gap-2">
         <button onclick="exportAuditExcel()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (Excel)</button>
         <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (PDF)</button>
       </span>
     </div>
-    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div><div id="repetitiveKpi" class="card p-5 space-y-2"></div>
     <div class="grid lg:grid-cols-3 gap-5">
       <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Last 6 months</span></div><div id="dashVolume"></div></div>
       <div class="card dcard"><div class="dcard-h"><h3>Ticket status</h3><span id="dashStatusTotal"></span></div><div id="dashStatus"></div></div>
@@ -977,8 +978,8 @@ const CONFIG = {
   },
   /* Logo on the printed PHB forms: an https image URL or a data URI (dark logo on transparent/white, PNG or SVG). Empty = placeholder box. */
   printLogo: '',
-  officialPdfLinks: {'it-clearance':'','it-incident-report':'','notebook-custodian':'','bmo-userid-termination':''},
-  pdfUploadFlow: '',
+  officialPdfLinks: {'it-clearance':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQCmQeJtZoZMSozUsenuI7t9AYceRis26Z-s1See9w7wv1s?e=RYxKdE','it-incident-report':'','notebook-custodian':'','bmo-userid-termination':''},
+  pdfUploadFlow: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/2977c47ec29c4d259b4d89bed12fa117/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=t0Al_oXpDbYvudKm0oBXY9mL5-YHrqEQYkbK9YBV-Eo',
   kbFeedbackFlow: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/06/workflows/4a0aa0e5b3c74623ba3ee86b759b9e0d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Ovsb0GDnR6qZxK63zI0vEwz5lZ7_9IvU7yVvAF7O95A',
   departments: [],    // optional extra department names for dropdowns
   /* Resolution targets (days) used by the Dashboard's "resolved within target" figure. EDIT to match your IT service targets. */
@@ -1707,11 +1708,24 @@ async function loadKbFeedback() {
   try{const r=await callFlow(CONFIG.kbFeedbackFlow,{action:'getFeedbackSummary'});if(!Array.isArray(r.feedback))throw new Error('Feedback array missing');kbFeedbackRows=r.feedback;if(activeTab==='dashboard')renderDashboard();}
   catch(e){console.warn('KB feedback load failed',e);kbFeedbackRows=[];}
 }
+function renderRepetitiveKpi() {
+  const box=$('repetitiveKpi');if(!box)return;
+  const y=$('dashYear')?.value||'all', cats=CONFIG.repetitiveIssueCategories||[];
+  const baseline=CONFIG.repetitiveBaselineByYear?.[y];
+  const current=ticketsStore.filter(t=>cats.includes(extractChoice(t.Category))&&periodMatch(ticketCreatedMs(t))).length;
+  const valid=$('dashPeriod').value==='all'&&y!=='all'&&cats.length>0&&Number.isFinite(Number(baseline))&&Number(baseline)>0&&baseline!==null;
+  const pct=valid?((Number(baseline)-current)/Number(baseline)*100):null;
+  box.innerHTML=`<h3 class="font-bold text-lg">Repetitive IT Request Reduction <span class="text-sm text-[var(--c-soft)]">Primary Reworks KPI · Target ≥30%</span></h3>
+  <p class="text-2xl font-extrabold">${valid?pct.toFixed(1)+'%':'Not available'}</p>
+  <p class="text-sm">${valid?`${current} repetitive tickets in ${esc(y)} compared with ${baseline} baseline tickets. ${pct>=30?'Target achieved.':'Below target.'}`:'Configure the verified pre-ORBIT baseline and repetitive issue categories to enable this KPI.'}</p>
+  <p class="text-xs text-[var(--c-soft)]">Calculation: (Baseline repetitive tickets − Current repetitive tickets) ÷ Baseline × 100. Compare equal-length periods and consistent issue definitions. Annual baseline is not comparable with a shorter period filter.</p>`;
+}
 function renderSelfServiceKpi() {
   const box=$('selfServiceKpi');if(!box)return;
-  const total=kbFeedbackRows.length,solved=kbFeedbackRows.filter(x=>x.IssueResolved===true||String(x.IssueResolved).toLowerCase()==='true').length;
-  const yes=kbFeedbackRows.filter(x=>x.Helpful===true||String(x.Helpful).toLowerCase()==='true').length;
-  box.innerHTML=`<div class="dash-kpi"><small>Self-Service Success Rate</small><b>${total?(100*solved/total).toFixed(1)+'%':'N/A'}</b><span>${solved} confirmed resolutions / ${total} feedback records</span></div><div class="dash-kpi"><small>Knowledge Base helpfulness</small><b>${total?(100*yes/total).toFixed(1)+'%':'N/A'}</b><span>${yes} helpful responses / ${total} feedback records</span></div>`;
+  const relevant=kbFeedbackRows.filter(x=>periodMatch(Date.parse(x.FeedbackDate||x.Created||'')));
+  const total=relevant.length,solved=relevant.filter(x=>x.IssueResolved===true||String(x.IssueResolved).toLowerCase()==='true').length;
+  const yes=relevant.filter(x=>x.Helpful===true||String(x.Helpful).toLowerCase()==='true').length;
+  box.innerHTML=`<div class="dash-kpi"><small>Self-Service Success Rate</small><b>${total?(100*solved/total).toFixed(1)+'%':'N/A'}</b><span>${solved} confirmed resolutions / ${total} feedback records</span><p class="text-xs mt-2">Calculation: Confirmed resolved ÷ Total feedback × 100. A helpful article does not prove an issue was resolved.</p></div><div class="dash-kpi"><small>Knowledge Base helpfulness</small><b>${total?(100*yes/total).toFixed(1)+'%':'N/A'}</b><span>${yes} helpful responses / ${total} feedback records</span><p class="text-xs mt-2">Calculation: Helpful Yes ÷ Total feedback × 100. This measures usefulness, not ticket avoidance.</p></div>`;
 }
 /* ==================== FORMS ==================== */
 function renderForms() {
@@ -2595,6 +2609,17 @@ function dashRows() {
     .map(t => ({ t, c: ticketCreatedMs(t), r: t.Status === 'Resolved' ? ticketResolvedMs(t) : NaN }));
 }
 function dashSpan() { const p = $('dashPeriod').value; return p === 'all' ? Infinity : Number(p) * 864e5; }
+function yearMatch(ms) { const y=$('dashYear')?.value||'all';return y==='all'||(!isNaN(ms)&&new Date(ms).getFullYear()===Number(y)); }
+function periodMatch(ms) {if(isNaN(ms)||!yearMatch(ms))return false;const span=dashSpan();return span===Infinity||Date.now()-ms<=span;}
+function populateDashYears() {
+  const sel=$('dashYear');if(!sel)return;
+  const old=sel.dataset.initialized?sel.value:String(new Date().getFullYear());sel.dataset.initialized='1';
+  const years=new Set([new Date().getFullYear()]);
+  ticketsStore.forEach(t=>{const d=ticketCreatedMs(t);if(!isNaN(d))years.add(new Date(d).getFullYear());});
+  kbFeedbackRows.forEach(r=>{const d=Date.parse(r.FeedbackDate||r.Created||'');if(!isNaN(d))years.add(new Date(d).getFullYear());});
+  sel.innerHTML='<option value="all">All years</option>'+[...years].sort((a,b)=>b-a).map(y=>`<option value="${y}">${y}</option>`).join('');
+  sel.value=old==='all'||years.has(Number(old))?old:String(new Date().getFullYear());
+}
 function targetFor(t) { return ((CONFIG.targetDays || {})[t.Priority] || 5); }
 
 /* ==================== DASHBOARD (HOD IT / IT Admin): aggregates + audit dates, no ticket details ==================== */
@@ -2639,11 +2664,12 @@ function renderDashboard() {
     const cats = Array.from(new Set([...Object.keys(ITD_CATALOG), ...ticketsStore.map(t => extractChoice(t.Category)).filter(Boolean)]));
     catSel.innerHTML = '<option value="ALL">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   }
-  const rows = dashBaseRows(), now = Date.now(), span = dashSpan();
-  const createdIn = rows.filter(x => isNaN(x.c) || (now - x.c) <= span);
-  const closedIn = rows.filter(x => x.t.Status === 'Resolved' && !isNaN(x.r) && (now - x.r) <= span);
+  populateDashYears();
+    const rows = dashBaseRows().filter(x => yearMatch(x.c)||yearMatch(x.r)), now = Date.now(), span = dashSpan();
+  const createdIn = rows.filter(x => periodMatch(x.c));
+  const closedIn = rows.filter(x => x.t.Status === 'Resolved' && periodMatch(x.r));
   const timed = closedIn.filter(x => !isNaN(x.c) && x.r >= x.c);
-  const open = rows.filter(x => x.t.Status !== 'Resolved');
+  const open = rows.filter(x => x.t.Status !== 'Resolved' && yearMatch(x.c));
   const ages = open.filter(x => !isNaN(x.c)).map(x => (now - x.c) / 864e5);
   const oldest = ages.length ? Math.floor(Math.max(...ages)) : 0;
   const avg = timed.length ? timed.reduce((s, x) => s + (x.r - x.c), 0) / timed.length : NaN;
@@ -2658,7 +2684,7 @@ function renderDashboard() {
 
   /* last 6 months: created vs closed (bar chart) and average time to close (bar chart) */
   const months = [];
-  const d0 = new Date(); d0.setDate(1); d0.setHours(0, 0, 0, 0);
+  const d0 = $('dashYear').value !== 'all' ? new Date(Number($('dashYear').value), 11, 1) : new Date(); d0.setDate(1); d0.setHours(0, 0, 0, 0);
   for (let i = 5; i >= 0; i--) { const d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); months.push({ key: d.getFullYear() * 12 + d.getMonth(), label: `${DASH_MONTHS[d.getMonth()]} ${String(d.getFullYear()).slice(2)}`, cr: 0, cl: 0, sum: 0, n: 0 }); }
   const mk = ms => { const d = new Date(ms); return d.getFullYear() * 12 + d.getMonth(); };
   rows.forEach(x => {
@@ -2691,6 +2717,7 @@ function renderDashboard() {
 
   renderAuditTable();
   renderSelfServiceKpi();
+  renderRepetitiveKpi();
   $('dashNote').textContent = 'Figures are aggregated. Subjects, descriptions, remarks, requester names and attachment links are never shown or exported here.';
   setTimeout(() => {
     document.querySelectorAll('#viewDashboard [data-w]').forEach(e => { e.style.width = e.dataset.w + '%'; });
@@ -2701,7 +2728,7 @@ function renderDashboard() {
 /* audit log: ticket created date and closed date, no details */
 function auditRows() {
   const now = Date.now(), span = dashSpan();
-  return dashBaseRows().filter(x => isNaN(x.c) || (now - x.c) <= span || (!isNaN(x.r) && (now - x.r) <= span))
+  return dashBaseRows().filter(x => periodMatch(x.c) || periodMatch(x.r))
     .sort((a, b) => (isNaN(b.c) ? 0 : b.c) - (isNaN(a.c) ? 0 : a.c))
     .map(x => {
       const t = x.t, sv = ticketService(t), ok = !isNaN(x.c) && !isNaN(x.r) && x.r >= x.c;
@@ -2823,7 +2850,7 @@ function openForm(id) {
   $('fmReqName').value = currentUser.name || '';
   $('fmReqEmail').value = currentUser.email || '';
   $('fmReqDept').value = extractChoice(currentUser.department) || '';
-  $('fmFields').innerHTML = form.fields.map(fieldHTML).join('');
+  $('fmFields').innerHTML = id === 'it-clearance' ? '<p class="col-full text-sm text-[var(--c-soft)]">Complete the official PDF and obtain the required e-signatures. Upload the signed file below.</p>' : form.fields.map(fieldHTML).join('');
   mountAttach('form', 'fmAttach');
   $('fmPdfArea').innerHTML=signedPdfHTML(id);
   $('fmApproval').textContent = 'Obtain an approved e-signature on the official PDF, upload it, then submit for ITD verification.';
@@ -2835,7 +2862,7 @@ async function submitDynamicForm(e) {
   const form = FORMS.find(f => f.id === activeFormId);
   if (!form || !currentUser) return;
   const vals = {}, lines = [];
-  for (const f of form.fields) {
+  for (const f of (form.id === 'it-clearance' ? [] : form.fields)) {
     let v;
     if (f.type === 'checks') {
       const picked = Array.from(document.querySelectorAll(`#fmFields [data-k="${f.k}"]:checked`)).map(x => x.value);
@@ -2869,7 +2896,7 @@ async function submitDynamicForm(e) {
     btn.textContent='Submitting to ITD...';
     const id = await createTicket(payload);
     closeModal('modalForm');
-    showFormDone(formInfoFromSubmit(form, vals, links, id));
+    showFormDone(formInfoFromSubmit(form, vals, payload.attachmentLinks, id));
   } catch (err) { showToast('Could not submit form: ' + err.message, 'error'); }
   btn.disabled = false; btn.textContent = 'Submit request';
 }

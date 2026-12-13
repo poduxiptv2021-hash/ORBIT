@@ -73,7 +73,7 @@
 }
 
 html { scroll-behavior: smooth; }
-body { background: var(--c-bg); color: var(--c-body); font-family: 'DIN Alternate 2014','DIN Alternate','Barlow',sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
+body { background: var(--c-bg); color: var(--c-body); font-family: 'DIN Alternate 2014','DIN Alternate',Arial,sans-serif; font-weight: 500; -webkit-font-smoothing: antialiased; }
 .font-title-extrabold { font-weight: 800; letter-spacing: -0.015em; }
 .font-sub-medium { font-weight: 600; }
 .hidden { display: none !important; }
@@ -478,6 +478,97 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
   #modalForm .pdf-upload .selected-file {font-size:12px;font-weight:700;color:var(--c-primary);margin-top:9px;overflow-wrap:anywhere;}
   #modalForm .form-foot .form-print-legacy {display:none;}
   @media(max-width:640px){#modalForm .form-body{padding:18px 16px 22px}#modalForm .pdf-steps{grid-template-columns:1fr}#modalForm .pdf-download{align-items:stretch;flex-direction:column}#modalForm .pdf-download a{white-space:normal}#modalForm .form-foot{padding:14px 16px}}
+
+/* v19 corporate experience: restrained PHB navy and green, more tactile navigation */
+:root {--c-bg:#F5F7FA;--c-line:#DBE4EC;--c-body:#122B43;--c-soft:#536A7E;--c-tint:#EAF5EF;--c-primary:#167A50}
+body {background:#F5F7FA}
+.topbar {background:#102F4B;box-shadow:0 3px 18px rgba(12,39,62,.14)}
+.topbar .nav-tab {border-radius:9px}
+.card,.kb-acc {box-shadow:0 4px 20px rgba(19,45,68,.045)}
+.banner {border:0;padding:18px 0 22px}
+.banner h1 {font-size:clamp(27px,3vw,36px)}
+.kb-acc {transition:border-color .18s,box-shadow .18s}
+.kb-acc:hover {border-color:#a5cabb;box-shadow:0 8px 25px rgba(19,45,68,.08)}
+.kb-row {transition:background .16s,padding .16s}
+.kb-row:hover {padding-left:23px}
+.kb-search input {border-radius:13px}
+.form-card {border-radius:15px;position:relative;overflow:hidden}
+.form-card:after {content:'↗';position:absolute;right:20px;top:19px;font-size:19px;color:#167A50;opacity:0;transform:translate(-5px,5px);transition:.18s}
+.form-card:hover:after {opacity:1;transform:none}
+/* Sign-in landing */
+body.home-lock {height:auto;min-height:100dvh;overflow:auto}
+body.home-lock main {display:block;padding:28px 20px 44px}
+body.home-lock #viewSignIn {width:100%;max-height:none}
+.si-box {max-width:1190px;min-height:570px;grid-template-columns:1.1fr .9fr;border-radius:22px;box-shadow:0 28px 75px -42px rgba(10,36,56,.45)}
+.si-side {align-items:stretch;background:linear-gradient(145deg,#0D2C49,#14543F)}
+.si-side-in {padding:clamp(30px,4vw,62px);display:flex;flex-direction:column;justify-content:space-between;width:100%}
+.si-side h2 {font-size:clamp(32px,3.4vw,48px);line-height:1.08;letter-spacing:-.035em;max-width:440px}
+.si-side p {font-size:15px;max-width:430px}
+.si-kicker {color:#A9E2C7}
+.si-orbit {opacity:.5;transform:scale(1.12)}
+.si-main {padding:clamp(30px,4vw,62px);justify-content:center;gap:0}
+.si-main h1 {font-size:clamp(27px,2.8vw,36px)}
+.si-lead {margin-bottom:22px;line-height:1.55}
+.si-btn {background:#167A50;color:#fff;border-color:#167A50;transition:transform .18s,background .18s,box-shadow .18s}
+.si-btn:hover {background:#11623F;color:#fff;border-color:#11623F;transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(10,90,55,.6)}
+.si-btn:focus-visible,.si-quick button:focus-visible,.si-topic:focus-visible {outline:3px solid #4FD5A0;outline-offset:3px}
+.si-quick {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.si-quick button {display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--c-line);border-radius:12px;padding:13px;background:var(--c-card);color:var(--c-body);font-weight:700;font-size:13px;transition:.18s}
+.si-quick button:hover {border-color:#167A50;background:var(--c-tint);transform:translateY(-2px)}
+.si-quick .ico {width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--c-tint);color:#167A50;font-size:17px;flex:none}
+.si-topics {display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.si-topic {padding:7px 12px;border-radius:30px;border:1px solid rgba(255,255,255,.27);color:#fff;font-size:12px;background:rgba(255,255,255,.07);transition:.18s}
+.si-topic:hover {background:rgba(255,255,255,.2);transform:translateY(-1px)}
+.si-smallhead {font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--c-soft);font-weight:800;margin-top:24px}
+.si-status {display:flex;gap:8px;align-items:center;font-size:12px;color:var(--c-soft);margin-top:18px}
+.si-status i {width:8px;height:8px;background:#167A50;border-radius:50%}
+.si-footer {margin-top:26px;padding-top:18px;border-top:1px solid var(--c-line);font-size:12px;color:var(--c-soft)}
+.dark .si-quick button {background:var(--c-card)}
+@media(max-width:800px){.si-box{grid-template-columns:1fr}.si-side{min-height:340px}.si-main{padding:32px 26px}.si-side-in{padding:32px}.si-side h2{font-size:35px}}
+@media(max-width:420px){.si-quick{grid-template-columns:1fr}.si-side h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){.si-btn,.si-quick button,.si-topic,.form-card,.kb-row{transition:none!important}}
+
+/* PHB ORBIT modern sign-in landing: isolated from authenticated screens */
+body.home-lock {height:auto;min-height:100dvh;overflow:auto;display:block}
+body.home-lock main {display:block;max-width:1500px;padding:22px 22px 30px}
+body.home-lock #viewSignIn {width:100%;max-height:none}
+.phb-home {display:grid;grid-template-columns:1fr 1fr;min-height:min(740px,calc(100dvh - 140px));border-radius:22px;overflow:hidden;position:relative;box-shadow:0 28px 65px rgba(7,36,50,.22);border:1px solid rgba(25,93,75,.18);font-family:'DIN Alternate 2014','DIN Alternate',Arial,sans-serif}
+.phb-home-story {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 80% 40%,rgba(0,169,128,.30),transparent 50%),linear-gradient(128deg,#041f31 0%,#073e3c 48%,#082a43 100%);color:#fff;min-height:540px;display:flex;align-items:center}
+.phb-home-story:before {content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,rgba(174,236,208,.30) 1.5px,transparent 2px);background-size:14px 14px;mask-image:linear-gradient(110deg,#000,transparent 26%,transparent 75%,#000)}
+.phb-home-story:after {content:'';position:absolute;inset:auto -12% -36% -25%;height:65%;background:radial-gradient(ellipse,rgba(19,194,135,.24),transparent 66%);pointer-events:none}
+.phb-orbit-art {position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.88}
+.phb-orbit-art .ring {position:absolute;left:-26%;top:26%;width:130%;height:58%;border:2px solid rgba(97,240,202,.28);border-radius:50%;transform:rotate(-27deg);box-shadow:0 0 25px rgba(30,222,165,.12)}
+.phb-orbit-art .r2 {left:-20%;top:30%;width:115%;height:44%;border-color:rgba(68,230,186,.44);box-shadow:0 0 24px rgba(54,230,172,.26),inset 0 0 17px rgba(54,230,172,.15)}
+.phb-orbit-art .r3 {left:-15%;top:18%;width:116%;height:70%;border-color:rgba(171,244,225,.14);transform:rotate(27deg)}
+.phb-orbit-art .planet {position:absolute;border-radius:50%;background:radial-gradient(circle at 30% 25%,#a7f4df,#3e8c8b 28%,#082f44 72%);box-shadow:0 0 19px rgba(113,246,211,.4)}
+.phb-orbit-art .p1 {width:31px;height:31px;top:17%;left:21%}.phb-orbit-art .p2 {width:48px;height:48px;bottom:13%;right:15%}.phb-orbit-art .p3 {width:18px;height:18px;top:25%;right:14%}
+.phb-story-content {position:relative;z-index:1;width:100%;padding:clamp(30px,6vw,80px);padding-right:30px}
+.phb-eyebrow {display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(134,242,191,.42);border-radius:999px;background:rgba(13,137,93,.75);padding:9px 15px;font-size:11px;font-weight:800;letter-spacing:.09em;box-shadow:0 5px 22px rgba(23,196,127,.15)}
+.phb-dot {display:inline-block;width:8px;height:8px;flex:none;background:#4ee4a0;border-radius:50%;box-shadow:0 0 10px rgba(79,228,160,.8)}
+.phb-story-content h1 {margin:26px 0 10px;color:#fff;font-family:'DIN BlackAlternate','DIN Alternate 2014','DIN Alternate',Arial,sans-serif;font-size:clamp(38px,4.1vw,66px);font-weight:900;letter-spacing:-.035em;line-height:1.07}
+.phb-story-content h1 span {color:#8cf0c6}.phb-tagline {color:#d2e5e9;font-size:clamp(16px,1.45vw,21px);line-height:1.5}
+.phb-service-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:35px;max-width:540px}
+.phb-service-tiles button {min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:18px;text-align:left;padding:18px 14px;background:rgba(236,255,249,.11);border:1px solid rgba(210,252,238,.27);border-radius:15px;color:#fff;backdrop-filter:blur(8px);transition:transform .18s,background .18s,border-color .18s}
+.phb-service-tiles button:hover {transform:translateY(-3px);background:rgba(236,255,249,.20);border-color:#8cf0c6}
+.phb-service-tiles button:focus-visible,.phb-ms-btn:focus-visible {outline:3px solid #a9f2d0;outline-offset:3px}
+.phb-service-tiles strong {font-size:clamp(12px,1.05vw,15px);line-height:1.35}.tile-icon {display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:rgba(97,235,181,.17);color:#9df7d4;font-size:27px;font-weight:600}
+.phb-support-caption {display:inline-flex;align-items:center;gap:9px;margin-top:25px;padding:8px 13px;border:1px solid rgba(204,252,235,.25);background:rgba(3,36,44,.35);border-radius:999px;color:#d4eee7;font-size:12px}
+.phb-home-login {position:relative;display:grid;place-items:center;padding:45px 38px;background:radial-gradient(ellipse at 96% 5%,rgba(111,222,170,.21),transparent 52%),linear-gradient(145deg,#f6f9fc,#e5f3f0)}
+.phb-home-login:before,.phb-home-login:after {content:'';position:absolute;border:1px solid rgba(37,176,141,.11);width:100%;height:40%;border-radius:50%;transform:rotate(-28deg);pointer-events:none}
+.phb-home-login:after {transform:rotate(22deg);height:55%}
+.phb-login-card {position:relative;z-index:1;width:min(100%,470px);padding:clamp(26px,3vw,44px);border:1px solid rgba(202,219,222,.8);border-radius:22px;background:rgba(255,255,255,.93);box-shadow:0 22px 55px rgba(20,53,65,.13);color:#0e2a34}
+.phb-login-eyebrow {font-size:11px;font-weight:800;letter-spacing:.15em;color:#167a50;margin-bottom:12px}
+.phb-login-card h2 {font-family:'DIN BlackAlternate','DIN Alternate 2014','DIN Alternate',Arial,sans-serif;font-size:clamp(34px,3vw,46px);font-weight:900;line-height:1.15;color:#0b2932}
+.phb-login-card>p {font-size:15px;color:#526676;line-height:1.5;margin:10px 0 28px}
+.phb-ms-btn {display:flex;align-items:center;gap:13px;width:100%;padding:16px 18px;border-radius:12px;border:1px solid #bdd6c9;background:#fff;box-shadow:0 6px 16px rgba(25,99,71,.13);font-size:15px;font-weight:800;color:#143c35;text-align:left;transition:transform .16s,box-shadow .16s}
+.phb-ms-btn:hover {transform:translateY(-2px);box-shadow:0 10px 22px rgba(25,99,71,.2)}.ms-arrow {margin-left:auto;font-size:21px;color:#167a50}
+.ms-grid {display:grid;grid-template-columns:repeat(2,9px);grid-template-rows:repeat(2,9px);gap:2px;flex:none}.ms-grid i:nth-child(1){background:#f25022}.ms-grid i:nth-child(2){background:#7fba00}.ms-grid i:nth-child(3){background:#00a4ef}.ms-grid i:nth-child(4){background:#ffb900}
+.phb-login-foot {border-top:1px solid #dbe7e3;margin-top:27px;padding-top:19px;display:grid;gap:12px}.phb-login-foot p {font-size:12px;color:#647786;line-height:1.5}
+.phb-home-bottom {grid-column:1/-1;background:linear-gradient(90deg,#0b3e37,#123b51);color:#d2e9e3;display:flex;justify-content:space-between;gap:15px;padding:16px 30px;font-size:11px;letter-spacing:.08em;font-weight:700}
+.dark .phb-home-login {background:linear-gradient(145deg,#102c35,#123e3c)}.dark .phb-login-card {background:#112b34;color:#eaf7f3;border-color:#3c6261}.dark .phb-login-card h2 {color:#eaf7f3}.dark .phb-login-card>p,.dark .phb-login-foot p {color:#bdd0d1}.dark .phb-ms-btn {background:#183b41;color:#fff;border-color:#426e64}
+@media(max-width:900px){.phb-home {grid-template-columns:1fr}.phb-home-story {min-height:480px}.phb-home-login {padding:45px 22px}.phb-story-content{padding:42px 30px}.phb-service-tiles{max-width:600px}}
+@media(max-width:480px){body.home-lock main{padding:12px}.phb-home{border-radius:15px}.phb-home-story{min-height:510px}.phb-story-content{padding:32px 20px}.phb-service-tiles{gap:8px}.phb-service-tiles button{padding:12px 9px;gap:10px}.phb-service-tiles strong{font-size:11px}.phb-eyebrow{font-size:9px}.phb-home-bottom{padding:14px;flex-direction:column;gap:4px}}
+@media(prefers-reduced-motion:reduce){.phb-service-tiles button,.phb-ms-btn{transition:none}}
 </style>
 </head>
 <body class="min-h-screen">
@@ -554,41 +645,40 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
 <main class="max-w-[1400px] mx-auto px-4 sm:px-6 py-6 pb-28">
 
   <!-- ==================== HOMEPAGE (single screen, no scrolling) ==================== -->
-  <section id="viewSignIn" class="tab-view">
-    <div class="si-box">
-      <div class="si-side">
-        <svg class="si-orbit" viewBox="0 0 400 400" aria-hidden="true">
-          <g fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="1.2">
-            <ellipse cx="260" cy="250" rx="170" ry="62" transform="rotate(-24 260 250)"/>
-            <ellipse cx="260" cy="250" rx="125" ry="46" transform="rotate(-24 260 250)"/>
-            <ellipse cx="260" cy="250" rx="215" ry="84" transform="rotate(-24 260 250)"/>
-          </g>
-          <circle cx="396" cy="170" r="5" fill="#3DBE86"/><circle cx="118" cy="320" r="3.5" fill="#fff" fill-opacity=".7"/><circle cx="318" cy="352" r="2.5" fill="#fff" fill-opacity=".5"/>
-        </svg>
-        <div class="si-side-in">
-          <div class="si-kicker">PHB · Business IT Department</div>
-          <h2>IT Service Portal</h2>
-          <p>Tickets, official forms and the IT knowledge base for PHB staff, in one place.</p>
-          <ul>
-            <li>Raise and track IT tickets</li>
-            <li>Submit official PHB forms</li>
-            <li>Search guides, SOPs and fixes</li>
-          </ul>
+      <section id="viewSignIn" class="tab-view">
+      <div class="phb-home">
+        <div class="phb-home-story">
+          <div class="phb-orbit-art" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="planet p1"></span><span class="planet p2"></span><span class="planet p3"></span></div>
+          <div class="phb-story-content">
+            <span class="phb-eyebrow"><span class="phb-dot"></span> PHB · INFORMATION TECHNOLOGY DEPARTMENT</span>
+            <h1>Welcome to <span>ORBIT</span></h1>
+            <p class="phb-tagline">Your gateway to seamless IT services.</p>
+            <div class="phb-service-tiles" aria-label="ORBIT services">
+              <button type="button" onclick="homeGo('tickets')"><span class="tile-icon">↗</span><strong>Raise &amp; track<br>IT tickets</strong></button>
+              <button type="button" onclick="homeGo('forms')"><span class="tile-icon">▤</span><strong>Access official<br>PHB forms</strong></button>
+              <button type="button" onclick="homeGo('kb')"><span class="tile-icon">⌕</span><strong>Explore the<br>Knowledge Base</strong></button>
+            </div>
+            <div class="phb-support-caption"><span class="phb-dot"></span> IT support and self-service resources</div>
+          </div>
         </div>
+        <div class="phb-home-login">
+          <div class="phb-login-card">
+            <div class="phb-login-eyebrow">SECURE STAFF ACCESS</div>
+            <h2>Sign in</h2>
+            <p>Use your PHB Microsoft 365 account to continue.</p>
+            <button type="button" class="phb-ms-btn" onclick="startSSO()" aria-label="Sign in with Microsoft 365">
+              <span class="ms-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sign in with Microsoft 365</span><span class="ms-arrow">→</span>
+            </button>
+            <div class="phb-login-foot">
+              <p>Forgot your password? Contact ITD or use the approved Microsoft 365 account recovery process.</p>
+              <p>Access is limited to authorised PHB personnel.</p>
+            </div>
+          </div>
+        </div>
+        <div class="phb-home-bottom"><span>PELABURAN HARTANAH BERHAD</span><span>ORBIT · IT Service Portal</span></div>
       </div>
-      <div class="si-main">
-        <h1>Sign in</h1>
-        <p class="si-lead">Use your PHB Microsoft 365 account to continue.</p>
-        <button type="button" onclick="startSSO()" class="si-btn">
-          <svg viewBox="0 0 21 21" width="18" height="18" aria-hidden="true"><rect x="1" y="1" width="9" height="9" fill="#F25022"/><rect x="11" y="1" width="9" height="9" fill="#7FBA00"/><rect x="1" y="11" width="9" height="9" fill="#00A4EF"/><rect x="11" y="11" width="9" height="9" fill="#FFB900"/></svg>
-          Sign in with Microsoft 365
-        </button>
-        <p class="si-note">Access is limited to PHB staff. Need help signing in? Use the chat in the corner.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== TICKET QUEUE ==================== -->
+    </section>
+<!-- ==================== TICKET QUEUE ==================== -->
   <section id="viewTickets" class="tab-view hidden space-y-5">
     <div class="banner">
       <p class="eyebrow" id="ticketEyebrow">Ticket Queue</p>
@@ -683,7 +773,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     <div class="banner">
       <p class="eyebrow">Knowledge Base</p>
       <h1>Find answers, guides and procedures</h1>
-      <p>One repository for FAQs, IT guides, SOPs and troubleshooting steps.</p>
+      <p>PHB IT support guidance for Microsoft 365, IFCA, SharePoint, official forms and common workplace issues. Draft procedures require ITD validation.</p>
     </div>
 
     <div class="kb-search">
@@ -707,7 +797,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     <div class="banner">
       <p class="eyebrow">Forms</p>
       <h1>Request something from IT</h1>
-      <p>Official PHB forms. Fill in the details and the form is submitted directly to ITD, where you can track it in the Ticket Queue.</p>
+      <p>Download approved PHB forms, complete and obtain required signatures, then upload the signed PDF for ITD review and ticket tracking.</p>
     </div>
     <div id="formsGrid" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5"></div>
   </section>
@@ -1020,15 +1110,15 @@ const DEMO = !CONFIG.flows.load || (!CONFIG.flows.create && !CONFIG.flows.save);
 /* ==================== 2. KNOWLEDGE BASE REPOSITORY ==================== */
 /* Troubleshooting + how-to articles come from the existing ORBIT knowledge base. */
 const RAW_KB_ARTICLES = [
-  { id: 'KB-0101', cat: 'Network & VPN', dept: 'Information Technology', sev: 'crit', title: "VPN won't connect or keeps dropping", desc: "Fix the most common VPN client errors and dropped tunnels.", tags: ['vpn', 'remote access', 'connection'], steps: ["Confirm you have an active internet connection.", "Fully quit the VPN client (not just close window) and reopen.", "Restart computer if client was open before update.", "Switch to nearest server region.", "Flush DNS via command prompt: ipconfig /flushdns"] },
+  { id: 'KB-0101', cat: 'Network & VPN', dept: 'Information Technology', sev: 'crit', title: "VPN won't connect or keeps dropping", desc: "Fix the most common VPN client errors and dropped tunnels.", tags: ['vpn', 'remote access', 'connection'], steps: ["Confirm you have an active internet connection.", "Fully quit the VPN client (not just close window) and reopen.", "Restart computer if client was open before update.", "Use only the PHB-approved VPN connection profile.", "Flush DNS via command prompt: ipconfig /flushdns"] },
   { id: 'KB-0102', cat: 'Network & VPN', dept: 'Information Technology', sev: 'warn', title: "Wi-Fi keeps disconnecting", desc: "Stabilize a flaky office or home Wi-Fi connection.", tags: ['wifi', 'wireless', 'connectivity'], steps: ["Move closer to access point — office Wi-Fi range drops past 2 walls.", "Forget the network and rejoin with fresh password.", "Toggle Wi-Fi off and back on; or toggle Airplane mode for 5s.", "Update network adapter driver via Device Manager."] },
-  { id: 'KB-0103', cat: 'Network & VPN', dept: 'Corporate Services & HR', sev: 'ok', title: "How to set up VPN on a new device", desc: "First-time VPN client install and configuration during onboarding.", tags: ['vpn', 'setup', 'onboarding'], steps: ["Download approved client from Software Center.", "Install and launch client, sign in with PHB email.", "Complete MFA approval on mobile phone.", "Select primary server region and click Connect."] },
-  { id: 'KB-0104', cat: 'Network & VPN', dept: 'Information Technology', sev: 'warn', title: "Slow internet on company network", desc: "Diagnose and resolve sluggish browsing or downloads.", tags: ['speed', 'bandwidth', 'wifi'], steps: ["Run speed test and note baseline result.", "Close bandwidth-heavy apps (video calls, large background syncs).", "Disconnect from VPN briefly to check if speed improves.", "Switch from Wi-Fi to ethernet cable if available."] },
+  { id: 'KB-0103', cat: 'Network & VPN', dept: 'Corporate Services & HR', sev: 'ok', title: "How to set up VPN on a new device", desc: "First-time VPN client install and configuration during onboarding.", tags: ['vpn', 'setup', 'onboarding'], steps: ["Request the PHB-approved VPN client and configuration from ITD.", "Install and launch client, sign in with PHB email.", "Complete MFA approval on mobile phone.", "Use the connection profile and instructions supplied by ITD."] },
+  { id: 'KB-0104', cat: 'Network & VPN', dept: 'Information Technology', sev: 'warn', title: "Slow internet on company network", desc: "Diagnose and resolve sluggish browsing or downloads.", tags: ['speed', 'bandwidth', 'wifi'], steps: ["Run speed test and note baseline result.", "Close bandwidth-heavy apps (video calls, large background syncs).", "Note whether the issue occurs only when connected to the approved PHB VPN; do not disable required security controls.", "Switch from Wi-Fi to ethernet cable if available."] },
 
   { id: 'KB-0201', cat: 'Hardware', dept: 'Information Technology', sev: 'crit', title: "Laptop won't turn on", desc: "Troubleshoot a completely unresponsive laptop.", tags: ['laptop', 'power', 'boot'], steps: ["Plug directly into wall outlet (not power strip) and check charging light.", "Hold power button for 15 seconds to force hard reset.", "Try a different charging cable or adapter.", "Remove battery (if removable), wait 30s, reinsert."] },
-  { id: 'KB-0202', cat: 'Hardware', dept: 'Finance & Asset Management', sev: 'warn', title: "External monitor not detected", desc: "Fix dual or external display connection issues.", tags: ['monitor', 'display', 'dock'], steps: ["Confirm cable is firmly seated at both ends.", "Press Win + P and select Extend or Duplicate.", "On Mac: System Settings > Displays > Detect Displays.", "Unplug and replug docking station USB-C cable."] },
+  { id: 'KB-0202', cat: 'Hardware', dept: 'Finance & Asset Management', sev: 'warn', title: "External monitor not detected", desc: "Fix dual or external display connection issues.", tags: ['monitor', 'display', 'dock'], steps: ["Confirm cable is firmly seated at both ends.", "Press Win + P and select Extend or Duplicate.", "If the approved PHB device uses another operating system, contact ITD for device-specific steps.", "Unplug and replug docking station USB-C cable."] },
   { id: 'KB-0203', cat: 'Hardware', dept: 'Information Technology', sev: 'ok', title: "Connecting to a docking station", desc: "Set up a single-cable docking station correctly.", tags: ['dock', 'setup', 'monitors'], steps: ["Connect dock to wall power first.", "Connect USB-C cable to laptop.", "Wait 10s for monitors and peripherals to initialize.", "If peripheral fails, reinsert its specific cable into dock."] },
-  { id: 'KB-0204', cat: 'Hardware', dept: 'Corporate Services & HR', sev: 'warn', title: "Printer shows offline or won't print", desc: "Get a networked office printer working again.", tags: ['printer', 'offline', 'spooler'], steps: ["Confirm printer screen shows Ready and has paper/toner.", "Remove printer in Printers & Scanners, then re-add.", "Restart print spooler: Services > Print Spooler > Restart."] },
+  { id: 'KB-0204', cat: 'Hardware', dept: 'Corporate Services & HR', sev: 'warn', title: "Printer shows offline or won't print", desc: "Get a networked office printer working again.", tags: ['printer', 'offline', 'spooler'], steps: ["Confirm printer screen shows Ready and has paper/toner.", "Check the selected printer and print queue; contact ITD before changing managed printer settings.", "If the printer remains offline, submit an ORBIT ticket with the printer name and location."] },
   { id: 'KB-0205', cat: 'Hardware', dept: 'Finance & Asset Management', sev: 'ok', title: "Requesting a loaner laptop", desc: "Process for getting temporary hardware during repairs.", tags: ['loaner', 'replacement', 'equipment'], steps: ["Submit ticket with manager approval.", "Back up local files to OneDrive.", "Collect loaner from ITD desk within 1 business day."] },
 
   { id: 'KB-0301', cat: 'Software', dept: 'Information Technology', sev: 'warn', title: "Computer running slow", desc: "Speed up a sluggish Windows or Mac machine.", tags: ['performance', 'slow', 'ram'], steps: ["Restart computer to clear memory buildup.", "Open Task Manager and close high-CPU background apps.", "Ensure at least 10% disk space is free.", "Pause OneDrive cloud sync temporarily."] },
@@ -1036,8 +1126,8 @@ const RAW_KB_ARTICLES = [
   { id: 'KB-0303', cat: 'Software', dept: 'Information Technology', sev: 'ok', title: "Installing approved software", desc: "How to install applications without admin rights.", tags: ['install', 'software center', 'request'], steps: ["Open Start > Software Center.", "Browse pre-approved catalog.", "Click Install on required application."] },
   { id: 'KB-0304', cat: 'Software', dept: 'Information Technology', sev: 'ok', title: "Update is stuck or won't install", desc: "Unstick a frozen Windows or macOS update.", tags: ['update', 'windows update', 'patch'], steps: ["Leave laptop plugged in and connected for 30 min.", "Restart machine to resume update.", "Run Windows Update Troubleshooter.", "Ensure at least 15GB free disk space."] },
 
-  { id: 'KB-0401', cat: 'Account & Access', dept: 'Information Technology', sev: 'crit', title: "Locked out of your account", desc: "Regain access after failed login attempts.", tags: ['lockout', 'login', 'password'], steps: ["Wait 15 minutes for automatic lockout cooldown.", "Use Forgot Password link on login screen.", "Verify identity via Authenticator app.", "If recovery fails, call IT HelpDesk with photo ID."] },
-  { id: 'KB-0402', cat: 'Account & Access', dept: 'Information Technology', sev: 'ok', title: "How to reset your password", desc: "Self-service password reset walkthrough.", tags: ['password', 'reset', '2fa'], steps: ["Visit password.phb.com.my", "Verify 2FA via Authenticator.", "Create new 12+ char password with numbers/symbols.", "Update saved password on mobile devices."] },
+  { id: 'KB-0401', cat: 'Account & Access', dept: 'Information Technology', sev: 'crit', title: "Locked out of your account", desc: "Regain access after failed login attempts.", tags: ['lockout', 'login', 'password'], steps: ["Check the sign-in error and avoid repeated attempts if your account is locked.", "Use Forgot Password link on login screen.", "Verify identity via Authenticator app.", "If recovery fails, contact ITD using the approved identity-verification process."] },
+  { id: 'KB-0402', cat: 'Account & Access', dept: 'Information Technology', sev: 'ok', title: "How to reset your password", desc: "Self-service password reset walkthrough.", tags: ['password', 'reset', '2fa'], steps: ["Use the PHB-approved Microsoft 365 password reset route provided by ITD", "Verify 2FA via Authenticator.", "Create new 12+ char password with numbers/symbols.", "Update saved password on mobile devices."] },
   { id: 'KB-0403', cat: 'Account & Access', dept: 'Corporate Services & HR', sev: 'warn', title: "Setting up multi-factor authentication (MFA)", desc: "Configure or change your MFA method.", tags: ['mfa', '2fa', 'authenticator'], steps: ["Install Microsoft Authenticator on mobile phone.", "Go to Account Settings > Security.", "Scan displayed QR code with phone camera.", "Enter 6-digit confirmation code."] },
   { id: 'KB-0404', cat: 'Account & Access', dept: 'Finance & Asset Management', sev: 'warn', title: "Requesting access to shared drive", desc: "Get permission to a restricted team folder.", tags: ['access', 'permission', 'folder'], steps: ["Copy exact network folder path.", "Submit Access Request ticket naming manager.", "Wait for manager email approval flag."] },
 
@@ -1045,10 +1135,10 @@ const RAW_KB_ARTICLES = [
   { id: 'KB-0502', cat: 'Email & Calendar', dept: 'Corporate Services & HR', sev: 'ok', title: "Setting up a shared mailbox", desc: "Add team mailbox to Microsoft Outlook.", tags: ['shared mailbox', 'outlook', 'team'], steps: ["Confirm access is granted by IT.", "In Outlook: File > Account Settings > Account Settings.", "Select account > More Settings > Advanced > Add.", "Type shared mailbox name and click OK."] },
   { id: 'KB-0503', cat: 'Email & Calendar', dept: 'Project & Development', sev: 'ok', title: "Calendar invites not showing up", desc: "Resolve missing or delayed meeting invites.", tags: ['calendar', 'invite', 'outlook'], steps: ["Check Junk/Clutter folder.", "Confirm sender used exact PHB address.", "Toggle calendar sync off and on in settings."] },
 
-  { id: 'KB-0601', cat: 'Security', dept: 'Information Technology', sev: 'crit', title: "I clicked a suspicious link or attachment", desc: "Immediate steps after potential phishing click.", tags: ['phishing', 'security', 'incident'], steps: ["Disconnect Wi-Fi immediately or unplug ethernet cable.", "Do NOT enter credentials on any prompt.", "Change password from a separate trusted device.", "Submit Critical Security Incident ticket."] },
+  { id: 'KB-0601', cat: 'Security', dept: 'Information Technology', sev: 'crit', title: "I clicked a suspicious link or attachment", desc: "Immediate steps after potential phishing click.", tags: ['phishing', 'security', 'incident'], steps: ["If you suspect malware or compromise, stop interacting with the suspicious content and report the incident to ITD immediately.", "Do NOT enter credentials on any prompt.", "Follow ITD instructions for password reset and device isolation.", "Submit Critical Security Incident ticket."] },
   { id: 'KB-0602', cat: 'Security', dept: 'Corporate Services & HR', sev: 'warn', title: "How to spot a phishing email", desc: "Common red flags in suspicious emails.", tags: ['phishing', 'security', 'email'], steps: ["Check sender email domain carefully.", "Look for urgent threats or wire transfer requests.", "Hover over links to verify destination URL.", "Use Outlook Report Phishing button."] },
   { id: 'KB-0603', cat: 'Security', dept: 'Information Technology', sev: 'ok', title: "Enabling full-disk encryption", desc: "Confirm BitLocker or FileVault protection.", tags: ['encryption', 'bitlocker', 'filevault'], steps: ["Windows: Settings > Privacy & Security > Device Encryption.", "Mac: System Settings > Privacy & Security > FileVault.", "Confirm status shows On."] },
-  { id: 'KB-0604', cat: 'Security', dept: 'Finance & Asset Management', sev: 'warn', title: "Reporting a lost or stolen device", desc: "Steps to take if a PHB laptop goes missing.", tags: ['lost', 'stolen', 'device'], steps: ["Call IT HelpDesk immediately.", "Provide asset tag or serial number.", "IT will remotely lock and wipe device.", "File police report for insurance."] }
+  { id: 'KB-0604', cat: 'Security', dept: 'Finance & Asset Management', sev: 'warn', title: "Reporting a lost or stolen device", desc: "Steps to take if a PHB laptop goes missing.", tags: ['lost', 'stolen', 'device'], steps: ["Call IT HelpDesk immediately.", "Provide asset tag or serial number.", "IT will remotely lock and wipe device.", "Follow PHB security and asset-reporting instructions; ITD will advise if additional reporting is needed."] }
 ];
 
 
@@ -1067,7 +1157,7 @@ const KB_ITEMS = [
   { id: 'FAQ-005', type: 'faq', cat: 'Account & Access', title: 'What should I do if my login fails?', tags: ['login', 'password', 'mfa', 'locked'],
     body: 'Check your PHB credentials and the MFA prompt first, or follow the Account & Access articles. If your account is locked or access still fails, submit a ticket.' },
   { id: 'FAQ-006', type: 'faq', cat: 'Forms & Requests', title: 'Which form should I use?', tags: ['form', 'clearance', 'incident', 'notebook', 'bmo'],
-    body: 'Use PHB – IT Clearance Form when you leave PHB and return IT assets, PHB – IT Incident Report Form for theft, loss, damage, virus or hacker incidents, PHB – Notebook Custodian Form when you receive a PHB notebook, and PHB – BMO UserID Termination Form to remove a BMO site user ID. These forms are submitted directly to ITD. For faults and any other support request use New Ticket; Access Management requests need your manager approval first.' },
+    body: 'Use PHB – IT Clearance Form when you leave PHB and return IT assets, PHB – IT Incident Report Form for theft, loss, damage, virus or hacker incidents, PHB – Notebook Custodian Form when you receive a PHB notebook, and PHB – BMO UserID Termination Form to remove a BMO site user ID. Complete the approved PDF, obtain the required signatures, and upload it through Forms. For faults use New Ticket. The Access Management ticket workflow is separate from signed IT Access Request Form submissions.' },
   { id: 'FAQ-007', type: 'faq', cat: 'ORBIT Chat', title: 'What can the ORBIT chat do?', tags: ['ai', 'chat', 'copilot', 'assistant'],
     body: 'ORBIT is a virtual IT support assistant. It asks a few questions, finds the answer in the IT repository, points you to the right form and helps you raise a ticket if the answer does not solve your problem. It works before and after sign-in.' },
   { id: 'FAQ-008', type: 'faq', cat: 'Tickets', title: 'Why is my ticket "Awaiting Confirmation"?', tags: ['closure', 'confirm', 'status'],
@@ -1075,6 +1165,16 @@ const KB_ITEMS = [
   { id: 'FAQ-009', type: 'faq', cat: 'Tickets', title: 'How do I attach files to a ticket?', tags: ['attachment', 'sharepoint', 'file', 'link'],
     body: 'Upload the file to SharePoint or OneDrive, share it so people in PHB can view it, then paste the link under Attachments when you submit the ticket or form. You can add more than one link.' },
 
+  { id: 'FAQ-PHB-01', type: 'faq', cat: 'PHB Systems & Access', title: 'How do I request IFCA Property365 access?', tags: ['ifca','property365','rental management','soa','access'],
+    body: 'For IFCA Property365 access, use the official PHB IT Access Request Form in ORBIT Forms, describe the module and report needed (for example Rental Management or Statement of Account), obtain the required manager approval/signatures and upload the signed PDF. ITD verifies the request and access rights before provisioning.' },
+  { id: 'FAQ-PHB-02', type: 'faq', cat: 'PHB Systems & Access', title: 'How do I request access to EDMS, SharePoint or BoardPAC?', tags: ['edms','sharepoint','boardpac','shared folder','permission'],
+    body: 'Use the PHB IT Access Request Form. State the exact system, site, folder or document area, the access level required and business reason. Obtain the required approvals before submitting the signed form for ITD review. Access is not granted automatically.' },
+  { id: 'FAQ-PHB-03', type: 'faq', cat: 'PHB Forms & Records', title: 'How do I submit a signed IT Clearance Form?', tags: ['clearance','esign','signed pdf','offboarding'],
+    body: 'Open Forms > PHB – IT Clearance Form. Download the official PDF, complete it, obtain the required electronic signatures and upload the signed PDF (maximum 5 MB). ORBIT saves it through the configured SharePoint upload flow and creates a ticket for ITD review after successful confirmation.' },
+  { id: 'FAQ-PHB-04', type: 'faq', cat: 'PHB Forms & Records', title: 'Where can I find my submitted IT forms?', tags: ['forms','ticket queue','pdf','records'],
+    body: 'After a successful submission, open Ticket Queue and select the relevant form ticket. ITD can review the linked signed PDF stored in the restricted SharePoint library. If submission shows an error, check with ITD before retrying because the file may already have been saved.' },
+  { id: 'FAQ-PHB-05', type: 'faq', cat: 'PHB IT Portals', title: 'What should I do if ORBIT, iGIFT or an internal portal does not load?', tags: ['orbit','igift','portal','sharepoint','power automate'],
+    body: 'Confirm Microsoft 365 sign-in and network connectivity, then refresh once. Record the portal name, time, error message and whether the issue affects others. Submit an ORBIT ticket without sharing passwords or confidential data in screenshots.' },
   /* ---- IT guides (portal how-tos) ---- */
   { id: 'GD-0701', type: 'guide', cat: 'ORBIT & Tickets', title: 'How to submit a ticket and track it', desc: 'Raise a request with the IT Division and follow its progress.', tags: ['ticket', 'submit', 'track'],
     steps: ['Sign in with your Microsoft 365 account.', 'Select New Ticket (or open a request under Forms).', 'Choose the category and priority, then describe the problem and any error message.', 'Submit. Your ticket appears in the Ticket Queue as "Pending HOD IT To Assign" until IT assigns it.', 'Open the ticket at any time to see its status, assignee, remarks and progress history.'] },
@@ -1340,6 +1440,8 @@ async function fetchOutlookProfile() {
   } catch (err) { return { department: '', jobTitle: '' }; }
 }
 
+function homeGo(tab) { if(currentUser) showTab(tab); else { wantedTab=tab; startSSO(); } }
+function homeTopic(term) { if(currentUser) {showTab('kb');$('kbSearch').value=term;renderKb();} else {wantedTab='kb';startSSO();} }
 async function startSSO() {
   // Microsoft 365 sign-in works independently from Power Automate.
   if (!msalApp) { showToast('MSAL library is not initialized or invalid Client ID.', 'error'); return; }

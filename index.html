@@ -310,7 +310,9 @@ body.is-leader .leader-only { display: inline-flex; }
 .form-body .inp { min-height: 44px; padding: 11px 14px; font-size: 14px; border-radius: 12px; }
 .form-body textarea.inp { min-height: 104px; line-height: 1.5; resize: vertical; }
 .form-body .inp[readonly] { background: transparent; border-style: dashed; color: var(--c-soft); }
-.subfield-box { margin-top: 4px; padding: 18px; border-radius: 16px; border: 1px solid var(--c-line); background: var(--c-bg); display: flex; flex-direction: column; gap: 18px; }
+#formServiceDetail{max-width:100%;text-overflow:ellipsis} .service-help{font-size:12px;line-height:1.5;color:var(--c-soft);padding:10px 12px;background:var(--c-bg);border:1px solid var(--c-line);border-radius:10px;overflow-wrap:anywhere}
+  .pdf-workflow{padding:16px;border:1px solid var(--c-line);border-radius:12px;background:var(--c-bg);display:grid;gap:12px}.pdf-workflow input[type=file]{width:100%}.pdf-workflow a{color:var(--c-primary);font-weight:700;text-decoration:underline}.pdf-workflow small{color:var(--c-soft)}
+  .subfield-box { margin-top: 4px; padding: 18px; border-radius: 16px; border: 1px solid var(--c-line); background: var(--c-bg); display: flex; flex-direction: column; gap: 18px; }
 .subfield-box.hidden { display: none; }
 .subfield-box .grid { gap: 18px 16px !important; }
 .chk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -475,8 +477,9 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     </a>
 
     <nav class="hidden md:flex items-center gap-1 ml-4" aria-label="Main">
-      <button class="nav-tab auth-only" data-tab="tickets" onclick="showTab('tickets')">Ticket Queue <span class="nav-count js-ticket-count hidden">0</span></button>
       <button class="nav-tab auth-only" data-tab="kb" onclick="showTab('kb')">Knowledge Base</button>
+        <button class="nav-tab auth-only" data-tab="tickets" onclick="showTab('tickets')">Ticket Queue <span class="nav-count js-ticket-count hidden">0</span></button>
+      
       <button class="nav-tab auth-only" data-tab="forms" onclick="showTab('forms')">Forms</button>
       <button class="nav-tab leader-only" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
     </nav>
@@ -519,8 +522,9 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     </div>
   </div>
   <nav class="md:hidden px-3 pb-3 gap-1 overflow-x-auto auth-only" aria-label="Main (mobile)">
-    <button class="nav-tab auth-only" data-tab="tickets" onclick="showTab('tickets')">Ticket Queue <span class="nav-count js-ticket-count hidden">0</span></button>
     <button class="nav-tab auth-only" data-tab="kb" onclick="showTab('kb')">Knowledge Base</button>
+        <button class="nav-tab auth-only" data-tab="tickets" onclick="showTab('tickets')">Ticket Queue <span class="nav-count js-ticket-count hidden">0</span></button>
+    
     <button class="nav-tab auth-only" data-tab="forms" onclick="showTab('forms')">Forms</button>
     <button class="nav-tab leader-only" data-tab="dashboard" onclick="showTab('dashboard')">Dashboard</button>
   </nav>
@@ -601,7 +605,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
         <table class="w-full text-xs text-left">
           <thead><tr class="text-[10px] uppercase tracking-wider text-[var(--c-soft)] border-b border-[var(--c-line)]">
             <th class="py-2 px-4">ID</th><th class="py-2 px-4">Subject</th><th class="py-2 px-4">Department</th><th class="py-2 px-4">Category</th>
-            <th class="py-2 px-4">Created</th><th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
+            <th class="py-2 px-4">Priority</th><th class="py-2 px-4">Status</th><th class="py-2 px-4">Assigned to</th><th class="py-2 px-4 text-right"></th>
           </tr></thead>
           <tbody id="ticketTableBody" class="divide-y divide-[var(--c-line)]"></tbody>
         </table>
@@ -629,7 +633,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
         <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (PDF)</button>
       </span>
     </div>
-    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     <div class="grid lg:grid-cols-3 gap-5">
       <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Last 6 months</span></div><div id="dashVolume"></div></div>
       <div class="card dcard"><div class="dcard-h"><h3>Ticket status</h3><span id="dashStatusTotal"></span></div><div id="dashStatus"></div></div>
@@ -640,7 +644,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     <div class="card dcard">
       <div class="dcard-h"><h3>Audit log: created and closed dates</h3><span class="inline-flex items-center gap-3"><span id="dashAuditCount" class="font-mono"></span>
         <select onchange="dashAuditSet(this.value)" class="inp !w-auto !py-1.5 !text-xs"><option value="ALL">All tickets</option><option value="CLOSED">Closed only</option><option value="OPEN">Still open</option></select></span></div>
-      <div class="overflow-x-auto"><table class="dtable"><thead><tr><th>Ticket</th><th>Service category</th><th>Priority</th><th>Status</th><th>Created</th><th>Closed</th><th>Time to close</th><th>SLA</th></tr></thead><tbody id="dashAuditBody"></tbody></table></div>
+      <div class="overflow-x-auto"><table class="dtable"><thead><tr><th>Ticket</th><th>Service category</th><th>Priority</th><th>Status</th><th>Created</th><th>Closed</th><th>Time to close</th></tr></thead><tbody id="dashAuditBody"></tbody></table></div>
       <div id="dashAuditPager" class="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs text-[var(--c-soft)]"></div>
     </div>
     <p id="dashNote" class="text-[11px] text-[var(--c-soft)]"></p>
@@ -782,7 +786,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
         </section>
         <section class="fsec">
           <h4 class="fsec-title">Attachments <span class="fsec-opt">optional</span></h4>
-          <div id="fmAttach"></div>
+          <div id="fmPdfArea"></div><div id="fmAttach"></div>
         </section>
         <div class="note-box"><span>ℹ️</span><p id="fmApproval"></p></div>
       </div>
@@ -826,7 +830,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
               </select></div>
             <div class="col-full"><label class="lbl">ITD Service Details &amp; SLA <span class="text-[var(--c-orange)]">*</span></label><select id="formServiceDetail" required class="inp" onchange="onItdDetailChange()"></select></div>
           </div>
-          <div id="itdSubFieldWrap" class="hidden subfield-box"></div>
+          <div id="serviceHelp" class="service-help hidden"></div><div id="itdSubFieldWrap" class="hidden subfield-box"></div>
         </section>
         <section class="fsec">
           <h4 class="fsec-title">Your request</h4>
@@ -967,12 +971,15 @@ const CONFIG = {
   copilot: {
     /* ORBIT AI is the Copilot Studio agent published to Microsoft Teams. Paste its Teams link here to get an "Open in Teams" button:
        Copilot Studio → Channels → Microsoft Teams → Availability options → Copy link (https://teams.microsoft.com/l/app/<id>). */
-    teamsUrl: 'https://teams.microsoft.com/l/app/?source=agent-details-page&sharedAppResource=TaosSharedApp&titleId=T_899e56f1-6889-e02c-2f58-c5100e8af802',
+    teamsUrl: '',
     teamsAppName: 'ORBIT - IT Knowledge base',
     embed: '\1'   /* optional: only used for a "open web chat in a new tab" link */
   },
   /* Logo on the printed PHB forms: an https image URL or a data URI (dark logo on transparent/white, PNG or SVG). Empty = placeholder box. */
-  printLogo: 'https://www.phb.com.my/clients/asset_E5316276-9983-47F1-A6C2-76D0C7985656/contentms/img/logo/logo-phb.svg',
+  printLogo: '',
+  officialPdfLinks: {'it-clearance':'','it-incident-report':'','notebook-custodian':'','bmo-userid-termination':''},
+  pdfUploadFlow: '',
+  kbFeedbackFlow: '',
   departments: [],    // optional extra department names for dropdowns
   /* Resolution targets (days) used by the Dashboard's "resolved within target" figure. EDIT to match your IT service targets. */
   targetDays: { Critical: 1, High: 3, Medium: 5, Low: 10 }
@@ -1482,6 +1489,7 @@ async function loadSession(manual) {
     };
     const spUsers = (d && (d.users || d.orbitUsers || d.ORBITUsers)) || [];
     setSession(userPayload, (d && (d.tickets || d.value)) || [], spUsers, d || {});
+    if(isLeader()) loadKbFeedback();
     if (manual) showToast('Refreshed live tickets & ORBITUsers.');
   } catch (e) {
     console.error("loadSession failed:", e);
@@ -1675,8 +1683,8 @@ function openKb(id) {
   const subject = (i.type === 'troubleshooting' ? 'Issue: ' : 'Help with: ') + i.title;
   $('kbmFooter').innerHTML = `
     <span class="text-xs text-[var(--c-soft)] mr-auto">Was this helpful?
-      <button onclick="showToast('Thanks for the feedback.')" class="ml-1 px-2 py-0.5 rounded border border-[var(--c-line)] hover:border-[var(--c-primary)]">Yes</button>
-      <button onclick="showToast('Thanks. Try ORBIT AI or submit a ticket.')" class="px-2 py-0.5 rounded border border-[var(--c-line)] hover:border-[var(--c-primary)]">No</button></span>
+      <button onclick="saveKbFeedback('${i.id}',true,false)" class="ml-1 px-2 py-0.5 rounded border border-[var(--c-line)] hover:border-[var(--c-primary)]">Yes</button>
+      <button onclick="saveKbFeedback('${i.id}',false,false)" class="px-2 py-0.5 rounded border border-[var(--c-line)] hover:border-[var(--c-primary)]">No</button></span>
     ${form ? `<button onclick="closeModal('modalKb');openForm('${form.id}')" class="px-3 py-2 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] text-xs font-sub-medium">Open ${esc(form.title)}</button>` : ''}
     <button onclick="closeModal('modalKb');openAi('ask')" class="px-3 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Ask ORBIT AI</button>
     <button id="kbmTicketBtn" class="px-3 py-2 rounded-xl brand-gradient-bar text-xs font-sub-medium">Submit a ticket</button>`;
@@ -1686,6 +1694,25 @@ function openKb(id) {
 
 
 
+let kbFeedbackRows=[];
+async function saveKbFeedback(articleId,helpful,resolved) {
+  if(!currentUser){showToast('Sign in to record feedback.','error');return;}
+  if(!CONFIG.kbFeedbackFlow){showToast('ITD must connect ORBIT_KB_Feedback first.','error');return;}
+  try{const r=await callFlow(CONFIG.kbFeedbackFlow,{action:'saveFeedback',articleId,articleTitle:KB_ITEMS.find(x=>x.id===articleId)?.title||'',helpful,issueResolved:resolved,userEmail:currentUser.email,feedbackDate:new Date().toISOString()});
+    if(r.saved!==true)throw new Error('Save not confirmed');showToast('Feedback saved.');await loadKbFeedback();
+  }catch(e){showToast('Feedback not saved: '+e.message,'error')}
+}
+async function loadKbFeedback() {
+  if(!currentUser||!isLeader()||!CONFIG.kbFeedbackFlow)return;
+  try{const r=await callFlow(CONFIG.kbFeedbackFlow,{action:'getFeedbackSummary'});if(!Array.isArray(r.feedback))throw new Error('Feedback array missing');kbFeedbackRows=r.feedback;if(activeTab==='dashboard')renderDashboard();}
+  catch(e){console.warn('KB feedback load failed',e);kbFeedbackRows=[];}
+}
+function renderSelfServiceKpi() {
+  const box=$('selfServiceKpi');if(!box)return;
+  const total=kbFeedbackRows.length,solved=kbFeedbackRows.filter(x=>x.IssueResolved===true||String(x.IssueResolved).toLowerCase()==='true').length;
+  const yes=kbFeedbackRows.filter(x=>x.Helpful===true||String(x.Helpful).toLowerCase()==='true').length;
+  box.innerHTML=`<div class="dash-kpi"><small>Self-Service Success Rate</small><b>${total?(100*solved/total).toFixed(1)+'%':'N/A'}</b><span>${solved} confirmed resolutions / ${total} feedback records</span></div><div class="dash-kpi"><small>Knowledge Base helpfulness</small><b>${total?(100*yes/total).toFixed(1)+'%':'N/A'}</b><span>${yes} helpful responses / ${total} feedback records</span></div>`;
+}
 /* ==================== FORMS ==================== */
 function renderForms() {
   const order = ['it-request-form', 'it-clearance', 'it-incident-report', 'notebook-custodian', 'bmo-userid-termination'];
@@ -1713,6 +1740,23 @@ function fieldHTML(f) {
 }
 
 
+function signedPdfHTML(id) {
+  const form=FORMS.find(f=>f.id===id); if(!form||form.external)return '';
+  const url=(CONFIG.officialPdfLinks[id]||'').trim();
+  return `<div class="pdf-workflow"><strong>${esc(form.title)}: signed PDF submission</strong><small>1. Download the official fillable PDF. 2. Complete and send it for an approved e-signature. 3. Upload the signed PDF. 4. ITD reviews the request.</small>${isHttpsUrl(url)&&isSharePointUrl(url)?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Download official PDF</a>`:'<small>ITD must configure the official PDF link.</small>'}<label class="lbl" for="signedFormPdf">Signed PDF (maximum 5 MB) *</label><input id="signedFormPdf" type="file" accept=".pdf,application/pdf" required></div>`;
+}
+async function saveSignedFormPdf(formId) {
+  const file=$('signedFormPdf')?.files?.[0];
+  if(!file)throw new Error('Upload the signed PDF first.');
+  if(file.size>5*1024*1024||file.size<5||!/\.pdf$/i.test(file.name))throw new Error('Choose a valid PDF under 5 MB.');
+  const header=new Uint8Array(await file.slice(0,5).arrayBuffer());
+  if(String.fromCharCode(...header)!=='%PDF-')throw new Error('The selected file is not a PDF.');
+  if(!CONFIG.pdfUploadFlow)throw new Error('ITD must configure the SharePoint upload flow before files can be saved.');
+  const b64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=()=>reject(new Error('PDF reading failed'));r.onload=()=>resolve(String(r.result).split(',')[1]);r.readAsDataURL(file)});
+  const result=await callFlow(CONFIG.pdfUploadFlow,{action:'saveSignedPdf',formType:formId,fileName:file.name,fileContentBase64:b64,requesterEmail:currentUser.email,uploadId:crypto.randomUUID()});
+  if(result.saved!==true||!isHttpsUrl(result.fileUrl||'')||!isSharePointUrl(result.fileUrl||''))throw new Error('SharePoint did not confirm the PDF was saved.');
+  return result.fileUrl;
+}
 /* ==================== TABS, ACCESS & ROLE VIEW ==================== */
 const TAB_VIEW = { signin: 'viewSignIn', tickets: 'viewTickets', kb: 'viewKb', forms: 'viewForms', dashboard: 'viewDashboard' };
 const PROTECTED_TABS = ['tickets', 'kb', 'forms', 'dashboard'];
@@ -1721,13 +1765,13 @@ function isLeader() { return !!currentUser && (currentUser.role === 'hod_it' || 
 function isMine(t) { return !!currentUser && (t.RequesterEmail || '').toLowerCase().trim() === (currentUser.email || '').toLowerCase().trim(); }
 
 function showTab(t, silent) {
-  if (t === 'home') t = currentUser ? 'tickets' : 'signin';
-  if (!TAB_VIEW[t]) t = currentUser ? 'tickets' : 'signin';
+  if (t === 'home') t = currentUser ? 'kb' : 'signin';
+  if (!TAB_VIEW[t]) t = currentUser ? 'kb' : 'signin';
   if (!currentUser) {
     /* signed out: the only page is the sign-in page */
     if (PROTECTED_TABS.includes(t) && !silent) { pendingAction = () => showTab(t); showToast('Please sign in to continue.'); }
     t = 'signin';
-  } else if (t === 'signin') t = 'tickets';
+  } else if (t === 'signin') t = 'kb';
   if (t === 'dashboard' && currentUser && !isLeader()) { if (!silent) showToast('The dashboard is for IT leadership.'); t = 'tickets'; }
   activeTab = t;
   Object.keys(TAB_VIEW).forEach(k => $(TAB_VIEW[k]).classList.toggle('hidden', k !== t));
@@ -1782,7 +1826,7 @@ function applyRoleView() {
     else { $('ticketTitle').textContent = 'My Ticket Queue'; $('ticketSub').textContent = 'Tickets you have submitted to the IT Division.'; }
     fillAssigneeSelect();
   }
-  if (!u) showTab('signin', true); else if (activeTab === 'signin') showTab('tickets', true);
+  if (!u) showTab('signin', true); else if (activeTab === 'signin') showTab('kb', true);
 }
 
 function closeModal(id) { $(id).classList.add('hidden'); }
@@ -1861,7 +1905,7 @@ function ticketRowHTML(t, dept) {
         <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
         <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
-        <td class="py-3.5 px-4 whitespace-nowrap text-[var(--c-soft)]">${esc(t.Submitted || t.CreatedIso || '')}</td>
+        
         <td class="py-3.5 px-4 whitespace-nowrap ${t.Priority === 'Critical' ? 'prio-crit' : t.Priority === 'High' ? 'prio-high' : 'text-[var(--c-soft)]'}">${esc(t.Priority)}</td>
         <td class="py-3.5 px-4">${statusBadge(t.Status)}</td>
         <td class="py-3.5 px-4">${pending ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-sub-medium bg-[var(--c-blue-tint)] text-[var(--c-accent-blue)] whitespace-nowrap">Unassigned</span>` : `<span class="font-sub-medium whitespace-nowrap">${esc(assignee)}</span>`}</td>
@@ -1873,7 +1917,7 @@ function renderListView(all) {
   const tbody = $('ticketTableBody'), pager = $('ticketPager');
   if (!all.length) {
     const hint = $('statusFilterSelect').value === 'ACTIVE' ? 'No active tickets. Switch the status filter to "Resolved" or "All statuses" to see closed tickets.' : 'No tickets match your filters.';
-    tbody.innerHTML = `<tr><td colspan="9" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" class="text-center py-10 text-[var(--c-soft)]">${esc(hint)}</td></tr>`;
     pager.innerHTML = '';
     queueDeptNames = [];
     return;
@@ -1906,7 +1950,7 @@ function renderListView(all) {
   if (ticketPage < 1) ticketPage = 1;
   const pg = pages[ticketPage - 1];
   tbody.innerHTML = pg.map(e => e.h
-    ? `<tr class="dept-row" onclick="toggleDept(${e.di})" title="${e.collapsed ? 'Click to expand' : 'Click to collapse'}"><td colspan="9" class="py-2.5 px-4"><span class="chev ${e.collapsed ? '' : 'open'}">▶</span><span class="font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(e.d)}</span> <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${e.count})</span>${e.cont ? ' <span class="text-[10px] text-[var(--c-soft)]">continued</span>' : ''}<span class="dept-hint">${e.collapsed ? 'Show' : 'Hide'}</span></td></tr>`
+    ? `<tr class="dept-row" onclick="toggleDept(${e.di})" title="${e.collapsed ? 'Click to expand' : 'Click to collapse'}"><td colspan="8" class="py-2.5 px-4"><span class="chev ${e.collapsed ? '' : 'open'}">▶</span><span class="font-title-extrabold text-[11px] uppercase tracking-wider text-[var(--c-primary)]">Department: ${esc(e.d)}</span> <span class="font-mono text-[var(--c-accent-blue)] ml-1">(${e.count})</span>${e.cont ? ' <span class="text-[10px] text-[var(--c-soft)]">continued</span>' : ''}<span class="dept-hint">${e.collapsed ? 'Show' : 'Hide'}</span></td></tr>`
     : ticketRowHTML(e.t, e.d)).join('');
   const before = pages.slice(0, ticketPage - 1).reduce((s, p) => s + p.filter(e => !e.h).length, 0);
   const onPage = pg.filter(e => !e.h).length;
@@ -2270,7 +2314,7 @@ async function createTicket(payload) {
       Submitted: payload.submittedAt, CreatedIso: payload.createdIso, Detail: payload.detail, AttachmentLinks: payload.attachmentLinks, AuditTrail: payload.auditTrail, Trail: payload.trail });
     filterAndRenderTickets();
   } else {
-    const url = (payload.formType && CONFIG.flows.form) ? CONFIG.flows.form : (CONFIG.flows.create || CONFIG.flows.save);
+    const url = (payload.formType && !payload.signedPdfReview && CONFIG.flows.form) ? CONFIG.flows.form : (CONFIG.flows.create || CONFIG.flows.save);
     const r = await callFlow(url, payload);
     id = r.ticketId || '';
     try { await sendTicketNotification({ ...payload, ticketId: id, action: 'create', notifyType: 'ticket_created', notifyChannel: 'email', ticketUrl: ticketLink(id) }); } catch (n) { console.warn('Initial notify failed:', n); }
@@ -2366,7 +2410,7 @@ function initItdTicketForm() {
 function onItdCategoryChange() {
   const cat = $('formCategory').value;
   const detSel = $('formServiceDetail');
-  detSel.innerHTML = (ITD_CATALOG[cat] || []).map(d => `<option value="${esc(d)}">${esc(d)}</option>`).join('');
+  detSel.innerHTML = (ITD_CATALOG[cat] || []).map(d => `<option value="${esc(d)}">${esc(cat === 'Access Management' && d.length > 60 ? 'Access to PHB systems and data [2 business days]' : d)}</option>`).join('');
   onItdDetailChange();
 }
 
@@ -2374,6 +2418,7 @@ function onItdDetailChange() {
   const cat = $('formCategory').value;
   const det = $('formServiceDetail').value;
   const wrap = $('itdSubFieldWrap');
+  $('serviceHelp').textContent = det; $('serviceHelp').classList.toggle('hidden',cat !== 'Access Management');
   wrap.innerHTML = '';
   wrap.classList.add('hidden');
 
@@ -2645,6 +2690,7 @@ function renderDashboard() {
   $('dashCategory').innerHTML = `<div class="cat-cols">${hbars(cl, () => '#1B8754', Math.max(1, ...cl.map(e => e[1])))}</div>`;
 
   renderAuditTable();
+  renderSelfServiceKpi();
   $('dashNote').textContent = 'Figures are aggregated. Subjects, descriptions, remarks, requester names and attachment links are never shown or exported here.';
   setTimeout(() => {
     document.querySelectorAll('#viewDashboard [data-w]').forEach(e => { e.style.width = e.dataset.w + '%'; });
@@ -2683,7 +2729,7 @@ function renderAuditTable() {
       <td>${esc(r['Service category'])}</td><td>${esc(r.Priority)}</td><td>${statusBadge(r.Status)}</td>
       <td class="whitespace-nowrap">${esc(r.Created) || '–'}</td>
       <td class="whitespace-nowrap">${r.Closed ? esc(r.Closed) : '<span class="text-[var(--c-soft)]">Still open</span>'}</td>
-      <td class="whitespace-nowrap">${r._ok ? fmtDuration(r._r - r._c) : '–'}</td><td>${slaChip(r['SLA result'])}</td></tr>`).join('')
+      <td class="whitespace-nowrap">${r._ok ? fmtDuration(r._r - r._c) : '–'}</td></tr>`).join('')
     : '<tr><td colspan="8" class="text-center py-8 text-[var(--c-soft)]">No tickets in this view.</td></tr>';
   const btn = (label, n, on) => `<button ${on ? '' : 'disabled'} onclick="dashAuditGo(${n})" class="px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium ${on ? 'hover:border-[var(--c-primary)] text-[var(--c-body)]' : 'opacity-40 cursor-not-allowed'}">${label}</button>`;
   $('dashAuditPager').innerHTML = `<span class="font-mono">${rows.length ? `Showing ${start + 1}–${start + slice.length} of ${rows.length}` : ''}</span>` +
@@ -2694,7 +2740,7 @@ function dashAuditSet(f) { dashAuditFilter = f; dashAuditPage = 1; renderAuditTa
 function dashFilterChanged() { dashAuditPage = 1; renderDashboard(); }
 
 function auditHeader() { return `${$('dashPeriod').selectedOptions[0].text} · ${$('dashDept').selectedOptions[0].text} · ${$('dashCat').selectedOptions[0].text}`; }
-const AUDIT_COLS = ['Ticket ID', 'Department', 'Service category', 'Service detail', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'SLA (business days)', 'SLA result', 'Assigned to', 'Confirmed by requester'];
+const AUDIT_COLS = ['Ticket ID', 'Department', 'Service category', 'Service detail', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'Assigned to', 'Confirmed by requester'];
 function exportAuditExcel() {
   if (!window.XLSX) { showToast('Excel library not loaded.', 'error'); return; }
   const rows = auditRows().map(r => { const o = {}; AUDIT_COLS.forEach(c => o[c] = r[c]); return o; });
@@ -2713,7 +2759,7 @@ function exportAuditPDF() {
   doc.setTextColor(40, 40, 40); doc.setFontSize(9);
   doc.text(`Scope: ${auditHeader()}  ·  Generated ${new Date().toLocaleString('en-MY')}  ·  Aggregated data only: no ticket details`, 12, 25);
   doc.text([...document.querySelectorAll('#dashKpis .dash-kpi')].map(k => `${k.querySelector('small').textContent}: ${k.querySelector('b').textContent}`).join('   |   '), 12, 31);
-  const cols = ['Ticket ID', 'Service category', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'SLA result', 'Assigned to', 'Confirmed by requester'];
+  const cols = ['Ticket ID', 'Service category', 'Priority', 'Status', 'Created', 'Closed', 'Time to close (hours)', 'Assigned to', 'Confirmed by requester'];
   doc.autoTable({ startY: 36, head: [cols], body: auditRows().map(r => cols.map(c => r[c])), styles: { fontSize: 7 }, headStyles: { fillColor: [27, 135, 84] } });
   doc.save(`PHB_ORBIT_Audit_${new Date().toISOString().slice(0, 10)}.pdf`);
   showToast('Audit PDF exported (no ticket details).');
@@ -2779,7 +2825,8 @@ function openForm(id) {
   $('fmReqDept').value = extractChoice(currentUser.department) || '';
   $('fmFields').innerHTML = form.fields.map(fieldHTML).join('');
   mountAttach('form', 'fmAttach');
-  $('fmApproval').textContent = 'This form will be submitted directly to ITD. You can track it in the Ticket Queue after submission.';
+  $('fmPdfArea').innerHTML=signedPdfHTML(id);
+  $('fmApproval').textContent = 'Obtain an approved e-signature on the official PDF, upload it, then submit for ITD verification.';
   $('modalForm').classList.remove('hidden');
 }
 
@@ -2814,6 +2861,12 @@ async function submitDynamicForm(e) {
     submittedAt: tr.at, createdIso: new Date().toISOString(), auditTrail: tr.serialized, trail: tr.trail
   };
   try {
+    btn.textContent='Saving signed PDF...';
+    const savedUrl=await saveSignedFormPdf(form.id);
+    payload.signedPdfReview=true; payload.attachmentLinks=[...links,savedUrl];
+    payload.attachments=payload.attachmentLinks.join('\n');
+    payload.detail=detailWithLinks(`Form: ${form.title}\n`+lines.join('\n'),payload.attachmentLinks);
+    btn.textContent='Submitting to ITD...';
     const id = await createTicket(payload);
     closeModal('modalForm');
     showFormDone(formInfoFromSubmit(form, vals, links, id));
@@ -3007,8 +3060,8 @@ function answerHTML(item) {
 function showAnswer(item) {
   chatCtx.shown.push(item.id);
   const rest = chatCtx.ids.filter(id => !chatCtx.shown.includes(id));
-  const chips = [{ label: 'That fixed it', fn: () => { chatUser('That fixed it'); botSay(['Great, glad that worked! Anything else I can help with?'], [{ label: 'Ask another question', fn: () => { botSay(['Sure, what else is going on?'], []); chatFocus(); } }]); } },
-    { label: 'Not yet', alt: true, fn: () => notYet() }];
+  const chips = [{ label: 'That fixed it', fn: () => { saveKbFeedback(item.id,true,true); chatUser('That fixed it'); botSay(['Great, glad that worked! Anything else I can help with?'], [{ label: 'Ask another question', fn: () => { botSay(['Sure, what else is going on?'], []); chatFocus(); } }]); } },
+    { label: 'Not yet', alt: true, fn: () => {saveKbFeedback(item.id,false,false);notYet();} }];
   if (rest.length) chips.splice(1, 0, { label: 'Show another answer', alt: true, fn: () => { chatUser('Show another answer'); showAnswer(KB_ITEMS.find(i => i.id === rest[0])); } });
   botSay([item.type === 'faq' ? 'Here is what I found:' : 'This should help. Try these steps in order:', answerHTML(item), 'Did this solve your problem?'], chips);
 }

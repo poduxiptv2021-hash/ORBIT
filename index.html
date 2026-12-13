@@ -964,7 +964,7 @@ body.home-lock main { padding-top: 24px; padding-bottom: 24px; }
     <p id="fdRef" class="text-xs font-mono text-[var(--c-soft)] mt-1"></p>
     <p class="text-sm text-[var(--c-soft)] mt-3">It has gone to ITD. Keep a copy of your completed form for your records.</p>
     <div class="mt-6 flex flex-col gap-2">
-      <button onclick="downloadLastForm()" class="py-3 rounded-xl brand-gradient-bar font-sub-medium text-sm">Download form (PDF)</button>
+      
       <button onclick="closeModal('modalFormDone');showTab('tickets')" class="py-3 rounded-xl border border-[var(--c-line)] font-sub-medium text-sm hover:border-[var(--c-primary)]">View in Ticket Queue</button>
     </div>
   </div>
@@ -999,7 +999,7 @@ const CONFIG = {
   },
   /* Logo on the printed PHB forms: an https image URL or a data URI (dark logo on transparent/white, PNG or SVG). Empty = placeholder box. */
   printLogo: '',
-  officialPdfLinks: {'it-clearance':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQCmQeJtZoZMSozUsenuI7t9AYceRis26Z-s1See9w7wv1s?e=RYxKdE','it-incident-report':'','notebook-custodian':'','bmo-userid-termination':''},
+  officialPdfLinks: {'it-clearance':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQCmQeJtZoZMSozUsenuI7t9AYceRis26Z-s1See9w7wv1s?e=RYxKdE','it-access-request': 'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQA6vv-uPad6S500r9rLZhSJAanzmV-2tDb7JGsYl18ZM2c?e=BppHIM','it-incident-report':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQCuB1jdsG9YR5JeRXf5VPzoAfzSlxbcAQg4O2XXiDewh-4?e=HUpP1M','notebook-custodian':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQDRehWmttc7SaM51hVGNlx2AThS9gFZiZVB2bR7ZltT2TI?e=JTQ9bn','bmo-userid-termination':'https://phbcommy.sharepoint.com/:b:/s/SSDProject-SharePoint/IQCpIODvWnzLTbKTFK69Hkq0ATSPRrfbL4R2EUj9k1acAj4?e=XgfJIq'},
   pdfUploadFlow: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/08/workflows/2977c47ec29c4d259b4d89bed12fa117/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=t0Al_oXpDbYvudKm0oBXY9mL5-YHrqEQYkbK9YBV-Eo',
   kbFeedbackFlow: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/06/workflows/4a0aa0e5b3c74623ba3ee86b759b9e0d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Ovsb0GDnR6qZxK63zI0vEwz5lZ7_9IvU7yVvAF7O95A',
   departments: [],    // optional extra department names for dropdowns
@@ -1135,6 +1135,9 @@ const TICKET_CATEGORIES = ['User Management', 'Device Management', 'Software Sup
 const FORMS = [
   { id: 'it-request-form', title: 'IT Request Form', icon: 'other', external: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=d_qazABZOEyCYsImxMLifXOdbm8erIFPukfdB4Ae7P9UQ09CRVkxNkFPQzEwSk44TzJSOUg0QUpSQy4u', approval: false, category: '', priority: 'Normal', subjectKey: '',
     desc: 'General IT service request (Microsoft Forms): user accounts, devices, software, network, access and more.', keywords: ['it request', 'request form', 'service request', 'support service', 'ITD request'], fields: [] },
+    { id: 'it-access-request', title: 'PHB – IT Access Request Form', icon: 'lic', category: 'Form', priority: 'Normal', approval: false, subjectKey: '',
+      desc: 'Request new, changed or revoked system access using the approved PHB form and required electronic signatures.',
+      keywords: ['access request', 'it access', 'ifca access', 'permission', 'access rights', 'system access'], fields: [] },
   { id: 'it-clearance', title: 'PHB – IT Clearance Form', icon: 'userx', category: 'Form', priority: 'High', approval: false, subjectKey: 'staffNo',
     desc: 'Official IT asset return and digital clearance checklist prior to leaving PHB.',
     keywords: ['clearance', 'exit', 'resign', 'return laptop', 'offboarding', 'assets'],
@@ -1154,7 +1157,7 @@ const FORMS = [
       { k: 'witnessName', label: 'Witness / Supervisor Name', type: 'text', required: true },
       { k: 'witnessDesignation', label: 'Witness Designation', type: 'text', required: true }
     ] },
-  { id: 'it-incident-report', title: 'PHB – IT Incident Report Form', icon: 'other', category: 'System Administration', priority: 'High', approval: false, subjectKey: 'systemDeviceName',
+  { id: 'it-incident-report', title: 'PHB – IT Incident Report Form', icon: 'other', category: 'Form', priority: 'High', approval: false, subjectKey: 'systemDeviceName',
     desc: 'Report theft, loss, hardware damage, virus/hacker activity, or IT control incidents.',
     keywords: ['incident', 'theft', 'lost', 'stolen', 'damage', 'virus', 'hacker', 'security'],
     fields: [
@@ -1170,7 +1173,7 @@ const FORMS = [
       { k: 'policeReportNo', label: 'Police Report Number (if Yes)', type: 'text' },
       { k: 'reportingOfficer', label: 'Police Reporting Officer & Station (if Yes)', type: 'text', full: true }
     ] },
-  { id: 'notebook-custodian', title: 'PHB – Notebook Custodian Form', icon: 'hw', category: 'Device Management', priority: 'Normal', approval: false, subjectKey: 'serialNumber',
+  { id: 'notebook-custodian', title: 'PHB – Notebook Custodian Form', icon: 'hw', category: 'Form', priority: 'Normal', approval: false, subjectKey: 'serialNumber',
     desc: 'Acknowledge issuance, custody, and responsibility for a PHB company notebook and accessories.',
     keywords: ['notebook', 'laptop', 'custodian', 'handover', 'issuance', 'loaner'],
     fields: [
@@ -1188,7 +1191,7 @@ const FORMS = [
           'I agree to comply with PHB IT Security Policy and return all equipment upon transfer, resignation, or ITD request.'
         ] }
     ] },
-  { id: 'bmo-userid-termination', title: 'PHB – BMO UserID Termination Form', icon: 'userx', category: 'User Management', priority: 'High', approval: false, subjectKey: 'bmoUserId',
+  { id: 'bmo-userid-termination', title: 'PHB – BMO UserID Termination Form', icon: 'userx', category: 'Form', priority: 'High', approval: false, subjectKey: 'bmoUserId',
     desc: 'Building Management Office (BMO) site user ID deactivation, revocation, and handover request.',
     keywords: ['bmo', 'building management', 'userid', 'termination', 'site office', 'revoke'],
     fields: [
@@ -1750,7 +1753,7 @@ function renderSelfServiceKpi() {
 }
 /* ==================== FORMS ==================== */
 function renderForms() {
-  const order = ['it-request-form', 'it-clearance', 'it-incident-report', 'notebook-custodian', 'bmo-userid-termination'];
+  const order = ['it-request-form', 'it-access-request', 'it-clearance', 'it-incident-report', 'notebook-custodian', 'bmo-userid-termination'];
   const visible = order.map(id => FORMS.find(f => f.id === id)).filter(Boolean);
   $('formsGrid').innerHTML = visible.map(f => `
     <button class="form-card ${f.external ? 'ext' : ''}" onclick="openForm('${f.id}')">
@@ -1778,7 +1781,7 @@ function fieldHTML(f) {
 function signedPdfHTML(id) {
   const form=FORMS.find(f=>f.id===id); if(!form||form.external)return '';
   const url=(CONFIG.officialPdfLinks[id]||'').trim();
-  const name=id==='it-clearance'?'IT Clearance Form.pdf':form.title+'.pdf';
+  const name=({'it-clearance':'IT Clearance Form.pdf','it-access-request':'IT Access Request Form.pdf'})[id]||form.title+'.pdf';
   const dl=isHttpsUrl(url)&&isSharePointUrl(url)
     ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Download PDF ↗</a>`
     : '<span class="text-xs text-[var(--c-orange)]">Official template link not configured by ITD.</span>';
@@ -2902,7 +2905,7 @@ async function submitDynamicForm(e) {
   const form = FORMS.find(f => f.id === activeFormId);
   if (!form || !currentUser) return;
   const vals = {}, lines = [];
-  for (const f of (form.id === 'it-clearance' ? [] : form.fields)) {
+  for (const f of []) { // PDF-only Forms: official signed PDF is the record
     let v;
     if (f.type === 'checks') {
       const picked = Array.from(document.querySelectorAll(`#fmFields [data-k="${f.k}"]:checked`)).map(x => x.value);

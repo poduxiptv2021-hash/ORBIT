@@ -669,6 +669,31 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .orbit-line-graph{width:100%;height:235px;display:block}.orbit-line-graph .gridline{stroke:var(--c-line);stroke-width:1}.orbit-line-graph .line-created{fill:none;stroke:#1B8754;stroke-width:3}.orbit-line-graph .line-closed{fill:none;stroke:#113756;stroke-width:3}.orbit-line-graph text{font-size:11px;fill:var(--c-soft)}
 @media(max-width:950px){#kbGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}#formsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#kbGroups{grid-template-columns:1fr!important}#formsGrid{grid-template-columns:1fr}.si-nav{width:calc(100% - 16px);padding:0 12px}.si-menu{gap:8px}.si-word{font-size:1.15rem}}
+
+/* v25: PHB Knowledge Base category-first layout */
+#viewKb .kb-toolbar{display:none!important}
+#kbGroups{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important;align-items:stretch!important}
+.kb-category-btn{width:100%;display:flex;align-items:center;gap:17px;text-align:left;min-height:108px;padding:19px 20px;border:1px solid #ceddd6;border-radius:16px;background:var(--c-card);color:var(--c-body);box-shadow:0 3px 12px rgba(16,55,43,.035);transition:background .16s,border-color .16s,box-shadow .16s}
+.kb-category-btn:hover{border-color:#178257;box-shadow:0 8px 22px rgba(16,85,55,.10)}
+.kb-category-btn:focus-visible{outline:3px solid #63c79b;outline-offset:3px}
+.kb-category-btn.selected{background:linear-gradient(110deg,#e4f4e9,#f8fcfa);border:2px solid #0d7853;border-left:7px solid #0d7853;padding-left:14px;box-shadow:0 6px 18px rgba(12,101,69,.08)}
+.kb-category-icon{width:54px;height:54px;border-radius:13px;background:#e4f3eb;color:#086447;display:flex;align-items:center;justify-content:center;flex:none}
+.kb-category-icon svg{width:28px;height:28px}
+.kb-category-label{font-size:17px;line-height:1.25;font-weight:800;flex:1;min-width:0}
+.kb-category-arrow{color:#0c6b4b;font-size:27px;font-weight:400;flex:none}
+.kb-articles-panel{margin-top:28px;padding:26px 30px;background:var(--c-card);border:1px solid var(--c-line);border-radius:18px;box-shadow:0 5px 16px rgba(12,58,42,.04)}
+.kb-articles-heading{display:flex;align-items:flex-start;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--c-line)}
+.kb-articles-heading:before{content:'';width:5px;height:44px;border-radius:5px;background:#3fbd89;flex:none}
+.kb-articles-heading h3{font-size:22px;line-height:1.2;font-weight:800;color:var(--c-body)}
+.kb-articles-heading p{font-size:13px;color:var(--c-soft);margin-top:5px}
+.kb-article-btn{display:flex;align-items:center;width:100%;text-align:left;gap:17px;padding:14px 10px;border-bottom:1px solid var(--c-line);color:var(--c-body)}
+.kb-article-btn:last-child{border-bottom:0}.kb-article-btn:hover{background:var(--c-tint)}
+.kb-article-btn:focus-visible{outline:2px solid #168356;outline-offset:-2px}
+.kb-article-icon{width:42px;height:42px;border-radius:10px;background:#e5f5ec;color:#0b694b;display:flex;align-items:center;justify-content:center;flex:none}
+.kb-article-icon svg{width:23px;height:23px}.kb-article-title{flex:1;font-size:15px;font-weight:700;line-height:1.35}.kb-article-arrow{color:#0c6b4b;font-size:24px}
+.dark .kb-category-btn.selected{background:#133c2e}.dark .kb-category-icon,.dark .kb-article-icon{background:#174735;color:#b4f0d1}
+@media(max-width:980px){#kbGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:640px){#kbGroups{grid-template-columns:1fr!important;gap:12px!important}.kb-category-btn{min-height:84px;padding:13px 15px}.kb-articles-panel{padding:19px 16px}.kb-category-label{font-size:15px}}
 </style>
 </head>
 <body class="min-h-screen">
@@ -936,8 +961,9 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <span class="kb-tools"><button type="button" onclick="kbExpandAll(true)">Expand all</button><button type="button" onclick="kbExpandAll(false)">Collapse all</button><button type="button" onclick="resetKb()">Clear</button></span>
     </div>
     <div id="kbCount" class="font-mono text-xs text-[var(--c-soft)]"></div>
-    <div class="kb-sec-h kb-sec-cats"><h2>Knowledge categories</h2><span>Open a category to see its articles</span></div>
+    <div class="kb-sec-h kb-sec-cats"><h2>Knowledge categories</h2><span>Select a category to browse articles below</span></div>
     <div id="kbGroups"></div>
+    <section id="kbArticlesPanel" class="kb-articles-panel" aria-live="polite"></section>
   </section>
 
   <!-- ==================== TAB 3: FORMS ==================== -->
@@ -1920,59 +1946,51 @@ function kbSearchItems(q, limit) {
   return limit ? list.slice(0, limit) : list;
 }
 
-let kbOpen = new Set(), kbInit = false;
-function fillKbCats() {
-  const type = $('kbTypeSel').value, cur = $('kbCatSel').value;
-  const cats = [...new Set(KB_ITEMS.filter(i => type === 'all' || i.type === type).map(i => i.cat).filter(c => c !== 'Service Levels'))].sort();
-  $('kbCatSel').innerHTML = '<option value="ALL">All categories</option>' + cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  $('kbCatSel').value = cats.includes(cur) ? cur : 'ALL';
-}
-function resetKb() { $('kbSearch').value = ''; $('kbTypeSel').value = 'all'; fillKbCats(); $('kbCatSel').value = 'ALL'; kbOpen.clear(); kbInit = false; renderKb(); }
-function kbTypeChanged() { fillKbCats(); renderKb(); }
-function kbToggled(el) { if (el.open) kbOpen.add(el.dataset.cat); else kbOpen.delete(el.dataset.cat); }
-function kbExpandAll(on) {
-  if (on) document.querySelectorAll('#kbGroups .kb-acc').forEach(d => kbOpen.add(d.dataset.cat)); else kbOpen.clear();
-  kbInit = true; renderKb(!on);
-}
-function renderKb(noAuto) {
-  if (!$('kbCatSel').options.length || $('kbCatSel').options.length === 1) fillKbCats();
-  const q = ($('kbSearch').value || '').trim(), type = $('kbTypeSel').value, catSel = $('kbCatSel').value;
-  let list = q ? kbSearchItems(q) : [...KB_ITEMS];
-  list = list.filter(i => i.cat !== 'Service Levels' && (type === 'all' || i.type === type) && (catSel === 'ALL' || i.cat === catSel));
-  const order = { faq: 0, guide: 1, sop: 2, troubleshooting: 3 };
-  if (!q) list.sort((a, b) => order[a.type] - order[b.type] || a.id.localeCompare(b.id));
-  const popWrap = $('kbPopularWrap');
-  if (popWrap) {
-    const showPop = false;
-    popWrap.classList.toggle('hidden', !showPop);
-    if (showPop) $('kbPopular').innerHTML = KB_ITEMS.filter(i => i.type === 'faq').slice(0, 4).map(i =>
-      `<button class="kb-pop-card" onclick="openKb('${i.id}')"><span class="type-tag type-${i.type}">${KB_TYPE_LABEL[i.type]}</span><b>${esc(i.title)}</b><small>${esc((i.body || '').slice(0, 110))}${(i.body || '').length > 110 ? '…' : ''}</small></button>`).join('');
+  const KB_CATEGORY_ICONS = {
+    'Accounts & Access':'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9 2 2-3 3 2 2-3 3-2-2-3 3"/>',
+    'Devices & Software':'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M1 21h22l-3-4H4z"/>',
+    'Email & Microsoft 365':'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/>',
+    'General Guidelines':'<path d="M12 5c-3-2-7-2-10-1v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3-1-7-1-10 1zm0 0v15"/>',
+    'Network & Connectivity':'<path d="M2 9a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/>',
+    'ORBIT Portal':'<ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="7" r="1" fill="currentColor"/>',
+    'PHB Systems':'<rect x="3" y="3" width="18" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h7M11 17h7"/>',
+    'Security & Incidents':'<path d="m12 2 9 4v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8 12 3 3 5-6"/>',
+    'Staff Lifecycle & BMO':'<circle cx="9" cy="8" r="4"/><path d="M1 21v-2a8 8 0 0 1 16 0v2"/><path d="M17 5a4 4 0 0 1 0 7m1 3a7 7 0 0 1 5 6"/>'
+  };
+  const KB_DOC_ICON = '<path d="M7 2h7l5 5v15H7z"/><path d="M14 2v5h5M10 12h6M10 16h6"/>';
+  const kbIcon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+  const KB_CATEGORY_ORDER = ['Accounts & Access','Devices & Software','Email & Microsoft 365','General Guidelines','Network & Connectivity','ORBIT Portal','PHB Systems','Security & Incidents','Staff Lifecycle & BMO'];
+  let kbSelectedCategory = 'Accounts & Access';
+  function fillKbCats() {
+    const sel=$('kbCatSel'); if (!sel) return;
+    sel.innerHTML='<option value="ALL">All categories</option>'+KB_CATEGORY_ORDER.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
   }
-  const groups = new Map();
-  list.forEach(i => { if (!groups.has(i.cat)) groups.set(i.cat, []); groups.get(i.cat).push(i); });
-  const cats = [...groups.keys()].sort();
-  if (!kbInit) { kbInit = true; kbOpen.clear(); }
-  if (!noAuto && (q || catSel !== 'ALL')) cats.forEach(c => kbOpen.add(c));
-  $('kbCount').textContent = `${list.length} article${list.length === 1 ? '' : 's'} in ${cats.length} categor${cats.length === 1 ? 'y' : 'ies'}${q ? ` for “${q}”` : ''}`;
-  $('kbGroups').innerHTML = cats.length ? cats.map(c => `
-    <details class="kb-acc" data-cat="${esc(c)}" ${kbOpen.has(c) ? 'open' : ''} ontoggle="kbToggled(this)">
-      <summary><span class="chev open">▶</span><span>${esc(c)}</span><span class="cnt">${groups.get(c).length}</span></summary>
-      <div>${groups.get(c).map(i => `
-        <button class="kb-row" onclick="openKb('${i.id}')">
-          <span class="type-tag type-${i.type}">${KB_TYPE_LABEL[i.type]}</span>
-          <span class="t">${esc(i.title)}<small>${esc(i.desc || i.purpose || i.body || '')}</small></span>
-          <span class="id">${esc(i.id)}</span>
-        </button>`).join('')}</div>
-    </details>`).join('') : `
-    <div class="card p-8 text-center">
-      <div class="text-lg font-title-extrabold">No articles found</div>
-      <p class="text-sm text-[var(--c-soft)] mt-1">Try different words, or get help another way.</p>
-      <div class="mt-4 flex flex-wrap justify-center gap-2">
-        <button onclick="openAi('chat')" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium phb-hover-grad">Ask ORBIT</button>
-        <button onclick="openNewTicketModal({subject: ${esc(JSON.stringify(q ? 'Help with: ' + q : ''))}})" class="px-4 py-2 rounded-xl brand-gradient-bar text-sm font-sub-medium">Submit a ticket</button>
-      </div>
-    </div>`;
-}
+  function resetKb() { $('kbSearch').value=''; kbSelectedCategory='Accounts & Access'; renderKb(); }
+  function kbTypeChanged() { renderKb(); }
+  function kbToggled() {}
+  function kbExpandAll() { renderKb(); }
+  function selectKbCategory(category) {
+    if(!KB_CATEGORY_ORDER.includes(category))return;
+    kbSelectedCategory=category;
+    $('kbSearch').value='';
+    renderKb();
+    $('kbArticlesPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function renderKb() {
+    const query=($('kbSearch').value||'').trim();
+    const all=KB_ITEMS.filter(i=>i.cat!=='Service Levels');
+    const filtered=query?kbSearchItems(query).filter(i=>i.cat!=='Service Levels'):all.filter(i=>i.cat===kbSelectedCategory);
+    $('kbGroups').innerHTML=KB_CATEGORY_ORDER.map((c,i)=>{
+      const selected=c===kbSelectedCategory;
+      return `<button type="button" class="kb-category-btn${selected?' selected':''}" data-kb-cat="${i}" aria-pressed="${selected}" onclick="selectKbCategory(KB_CATEGORY_ORDER[${i}])"><span class="kb-category-icon">${kbIcon(KB_CATEGORY_ICONS[c])}</span><span class="kb-category-label">${esc(c)}</span><span class="kb-category-arrow" aria-hidden="true">›</span></button>`;
+    }).join('');
+    $('kbCount').textContent=query?`${filtered.length} search result${filtered.length===1?'':'s'}`:'';
+    const panel=$('kbArticlesPanel');
+    const title=query?'Search results':kbSelectedCategory;
+    panel.innerHTML=`<div class="kb-articles-heading"><div><h3>${esc(title)}</h3><p>${query?'Matching Knowledge Base articles':'Articles in this category'}</p></div></div>`+
+      (filtered.length?filtered.map(i=>`<button type="button" class="kb-article-btn" onclick="openKb('${i.id}')"><span class="kb-article-icon">${kbIcon(KB_DOC_ICON)}</span><span class="kb-article-title">${esc(i.title)}</span><span class="kb-article-arrow" aria-hidden="true">›</span></button>`).join(''):
+      '<p class="text-sm text-[var(--c-soft)] py-6">No articles found. Try another category or search term.</p>');
+  }
 function openKb(id) {
   const i = KB_ITEMS.find(x => x.id === id);
   if (!i) return;

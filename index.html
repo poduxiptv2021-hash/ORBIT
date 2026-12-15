@@ -331,21 +331,24 @@ body.is-leader .leader-only { display: inline-flex; }
 .chev.open { transform: rotate(90deg); }
 .dept-hint { float: right; font-size: 11px; font-weight: 700; color: var(--c-soft); }
 
-.tm-card { height: 100%; overflow-y: auto; padding: 22px 20px; display: flex; flex-direction: column; gap: 18px; background: var(--c-card); }
-.tm-head { display: flex; align-items: center; gap: 14px; }
-.tm-ico { flex: none; width: 52px; height: 52px; border-radius: 16px; background: #464EB8; color: #fff; display: flex; align-items: center; justify-content: center; }
-.tm-title { font-weight: 800; font-size: 17px; line-height: 1.2; color: var(--c-body); }
-.tm-sub { margin-top: 3px; font-size: 12.5px; color: var(--c-soft); line-height: 1.4; }
-.tm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-.tm-steps li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 13px; border-radius: 12px; background: var(--c-bg); border: 1px solid var(--c-line); font-size: 13px; line-height: 1.4; }
-.tm-steps li span { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #464EB8; color: #fff; font-weight: 800; font-size: 11px; display: flex; align-items: center; justify-content: center; }
-.tm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.tm-btn { flex: 1; text-align: center; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--c-line); font-weight: 700; font-size: 13px; color: var(--c-body); background: var(--c-card); }
-.tm-btn:hover { border-color: #464EB8; color: #464EB8; }
-.tm-btn.primary { background: #464EB8; border-color: #464EB8; color: #fff; }
-.tm-btn.primary:hover { filter: brightness(1.1); color: #fff; }
+.tm-card { height: 100%; overflow-y: auto; padding: 24px 22px 26px; display: flex; flex-direction: column; gap: 20px; background: var(--c-card); }
+.tm-head { display: flex; align-items: center; gap: 15px; padding-bottom: 18px; border-bottom: 1px solid var(--c-line); }
+.tm-ico { flex: none; width: 54px; height: 54px; border-radius: 16px; background: linear-gradient(135deg, #1B8754, #0E5C3E); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 18px -8px rgba(27,135,84,.7); }
+.tm-title { font-weight: 800; font-size: 17px; line-height: 1.25; color: var(--c-body); }
+.tm-sub { margin-top: 4px; font-size: 12.5px; color: var(--c-soft); line-height: 1.5; }
+.tm-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tm-steps li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 14px; background: linear-gradient(120deg, rgba(27,135,84,.09), rgba(27,135,84,.02) 75%); border: 1px solid rgba(27,135,84,.22); font-size: 13.5px; line-height: 1.55; color: var(--c-body); }
+.tm-steps li > span { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #1B8754; color: #fff; font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 4px rgba(27,135,84,.15); }
+.tm-steps li p { margin: 0; flex: 1; min-width: 0; }
+.tm-steps li b { font-weight: 800; color: #0E5C3E; }
+.dark .tm-steps li b { color: #9BE7C4; }
+.tm-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.tm-btn { flex: 1 1 160px; text-align: center; padding: 13px 16px; border-radius: 13px; border: 1px solid var(--c-line); font-weight: 700; font-size: 13.5px; color: var(--c-body); background: var(--c-card); transition: border-color .15s, color .15s, transform .15s; }
+.tm-btn:hover { border-color: #1B8754; color: #1B8754; transform: translateY(-1px); }
+.tm-btn.primary { background: linear-gradient(135deg, #1B8754, #0E5C3E); border-color: #1B8754; color: #fff; box-shadow: 0 8px 18px -10px rgba(27,135,84,.8); }
+.tm-btn.primary:hover { filter: brightness(1.08); color: #fff; }
 .tm-link { font-size: 12.5px; font-weight: 700; color: var(--c-primary); }
-.tm-note { font-size: 11.5px; line-height: 1.5; color: var(--c-soft); }
+.tm-note { font-size: 11.5px; line-height: 1.55; color: var(--c-soft); padding-top: 14px; border-top: 1px solid var(--c-line); }
 
 .dash-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .dcard { padding: 24px 26px; }
@@ -565,8 +568,8 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 }
 @keyframes orbitSweep { from { background-position: 0% 50%; } to { background-position: 240% 50%; } }
 @keyframes orbitGlow {
-  from { filter: drop-shadow(0 0 4px rgba(202,212,0,.30)); }
-  to   { filter: drop-shadow(0 0 18px rgba(202,212,0,.80)); }
+  from { filter: drop-shadow(0 0 5px rgba(142,230,189,.35)); }
+  to   { filter: drop-shadow(0 0 20px rgba(142,230,189,.85)); }
 }
 .si-hero h1 { text-shadow: 0 0 24px rgba(142,230,189,.25); }
 .si-pill { position: relative; overflow: hidden; }
@@ -645,7 +648,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .si-nav{top:12px;left:50%;right:auto;transform:translateX(-50%);width:min(1240px,calc(100% - 34px));height:68px}
 .si-brand{gap:9px}.si-brand .si-mark{width:38px;height:38px}
 .si-pill{background:rgba(8,52,39,.44);border:1px solid rgba(143,230,186,.3);box-shadow:0 9px 25px rgba(0,0,0,.32),0 2px 7px rgba(0,0,0,.25);text-shadow:0 2px 7px rgba(0,0,0,.65)}
-.si-pill::after{display:none!important}.si-hero h1 span{background:none!important;color:#8EE6BD!important;animation:none!important;filter:none!important;text-shadow:none!important}.si-hero h1{text-shadow:none!important}
+.si-pill::after{display:none!important}.si-hero h1 span{background:linear-gradient(100deg,#2FA876 0%,#8EE6BD 24%,#F2FFF8 42%,#8EE6BD 60%,#2FA876 100%)!important;background-size:250% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none!important;animation:orbitSweep 3.6s linear infinite,orbitGlow 2.4s ease-in-out infinite alternate!important}.si-hero h1{text-shadow:none!important}
 .si-tile,.si-tile:first-child{border:1px solid rgba(255,255,255,.2)!important;box-shadow:0 10px 24px rgba(0,0,0,.13)!important;background:rgba(255,255,255,.08)!important}
 .si-tile:hover,.si-tile:focus-visible{border-color:rgba(142,240,196,.65)!important;box-shadow:0 12px 28px rgba(0,0,0,.2)!important}
 #kbPopularWrap{display:none!important}
@@ -667,6 +670,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 #viewDashboard #dashVolume .vchart{height:220px}
 .orbit-donut-box{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.orbit-donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(#1B8754 0 var(--p1),#0A9498 var(--p1) var(--p2),#E2BF10 var(--p2) var(--p3),#113756 var(--p3) var(--p4),#6DB33F var(--p4) 100%);position:relative;flex:none}.orbit-donut:after{content:'';position:absolute;inset:33px;border-radius:50%;background:var(--c-card)}.orbit-status-legend{flex:1;min-width:130px}.orbit-status-legend div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0}.orbit-status-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
 .orbit-line-graph{width:100%;height:235px;display:block}.orbit-line-graph .gridline{stroke:var(--c-line);stroke-width:1}.orbit-line-graph .line-created{fill:none;stroke:#1B8754;stroke-width:3}.orbit-line-graph .line-closed{fill:none;stroke:#113756;stroke-width:3}.orbit-line-graph text{font-size:11px;fill:var(--c-soft)}
+@media (prefers-reduced-motion: reduce){.si-hero h1 span{animation:none!important}}
 @media(max-width:950px){#kbGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}#formsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){#kbGroups{grid-template-columns:1fr!important}#formsGrid{grid-template-columns:1fr}.si-nav{width:calc(100% - 16px);padding:0 12px}.si-menu{gap:8px}.si-word{font-size:1.15rem}}
 
@@ -694,6 +698,35 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .dark .kb-category-btn.selected{background:#133c2e}.dark .kb-category-icon,.dark .kb-article-icon{background:#174735;color:#b4f0d1}
 @media(max-width:980px){#kbGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:640px){#kbGroups{grid-template-columns:1fr!important;gap:12px!important}.kb-category-btn{min-height:84px;padding:13px 15px}.kb-articles-panel{padding:19px 16px}.kb-category-label{font-size:15px}}
+/* v26: dashboard numbers + reference layout, homepage glow */
+#viewDashboard #dashKpis .dash-kpi b{font-size:36px;line-height:1.1}
+#viewDashboard #dashKpis .dash-kpi:nth-child(1) b{color:#0E4D37}#viewDashboard #dashKpis .dash-kpi:nth-child(2) b{color:#1FA575}
+#viewDashboard #dashKpis .dash-kpi:nth-child(3) b{color:#D98E0C}#viewDashboard #dashKpis .dash-kpi:nth-child(4) b{color:#2F68BF}
+.dark #viewDashboard #dashKpis .dash-kpi:nth-child(1) b{color:#9BE7C4}
+.orbit-bar-graph{width:100%;height:auto;display:block}.orbit-bar-graph .gridline{stroke:var(--c-line);stroke-width:1}
+.orbit-bar-graph text{font-size:11px;fill:var(--c-soft)}.orbit-bar-graph .bar-n{font-size:11.5px;font-weight:800;fill:var(--c-body)}
+.legend-bars{display:flex;gap:18px;font-size:12px;margin-bottom:6px;color:var(--c-soft)}.legend-bars i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#dashStatus .orbit-donut{width:168px;height:168px}#dashStatus .orbit-donut:after{inset:40px}
+.dn-c{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:26px;font-weight:800;line-height:1}
+.dn-c small{font-size:10.5px;font-weight:600;color:var(--c-soft);margin-top:3px}
+.status-rows{flex:1;min-width:210px;display:grid;gap:13px}
+.srow{display:grid;grid-template-columns:1fr auto;column-gap:10px;row-gap:5px;align-items:center}
+.srow .srh{display:contents;font-size:13px}.srow .srh span{font-weight:700;display:flex;align-items:center}.srow .srh i{width:9px;height:9px;border-radius:50%;margin-right:7px;display:inline-block}
+.srow .srh b{font-size:13px;justify-self:end}.srow .srt{grid-column:1;height:8px;border-radius:99px;background:var(--c-line);overflow:hidden}
+.srow .srf{height:100%;border-radius:99px;transition:width .5s}.srow small{font-size:11px;color:var(--c-soft);justify-self:end}
+.ss-card{display:flex;flex-direction:column;min-width:0}.ss-card .k{font-size:12px;color:var(--c-soft)}.ss-card h3{font-size:17px;font-weight:800;margin:3px 0 12px}
+.ss-big{font-size:36px;font-weight:800;color:#0E4D37;line-height:1.1}.ss-big span{font-size:15px;font-weight:600;color:var(--c-body)}.dark .ss-big{color:#9BE7C4}
+.ss-sub{font-size:12px;color:var(--c-soft);margin-top:6px}
+.ss-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:12px 0 7px;background:#C7D2E8}.ss-bar i{background:#0E4D37}.ss-bar b{background:#7B8FBC}
+.ss-split{display:flex;justify-content:space-between;font-size:12px;color:var(--c-soft)}.ss-split b{color:var(--c-body)}
+.ss-donut-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.ss-donut{width:124px;height:124px;border-radius:50%;flex:none;position:relative;background:conic-gradient(#1FB586 0 var(--y),#6E85B7 var(--y) 100%)}
+.ss-donut:after{content:'';position:absolute;inset:28px;border-radius:50%;background:var(--c-card)}
+.ss-donut span{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px}
+.ss-legend{flex:1;min-width:140px;font-size:13px;font-weight:600}.ss-legend>div{display:flex;align-items:center;margin-bottom:5px}.ss-legend i{width:10px;height:10px;border-radius:50%;margin-right:7px;display:inline-block}
+.ss-line{width:100%;height:74px;display:block;margin:0 0 10px}.ss-line polyline{fill:none;stroke:#0E4D37;stroke-width:2.4;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ss-line polygon{fill:rgba(31,181,134,.14)}.ss-line circle{fill:#0E4D37}.dark .ss-line polyline,.dark .ss-line circle{stroke:#9BE7C4;fill:#9BE7C4}
+
 </style>
 </head>
 <body class="min-h-screen">
@@ -2048,19 +2081,40 @@ function renderRepetitiveKpi() {
   <p class="text-xs text-[var(--c-soft)]">Calculation: (Baseline repetitive tickets − Current repetitive tickets) ÷ Baseline × 100. Compare equal-length periods and consistent issue definitions. Annual baseline is not comparable with a shorter period filter.</p>`;
 }
 function renderSelfServiceKpi() {
-    const box=$('selfServiceKpi'); if(!box)return;
-    const records=kbFeedbackRows.filter(x=>periodMatch(Date.parse(x.FeedbackDate||x.Created||'')));
-    const yes=v=>v===true||String(v).toLowerCase()==='true';
-    const resolved=records.filter(x=>yes(x.IssueResolved)).length;
-    const helpful=records.filter(x=>yes(x.Helpful)).length;
-    const cards=[
-      ['Knowledge Base Feedback',records.length,'Responses recorded in ORBIT_KB_Feedback'],
-      ['Issues Resolved by Self-Service',resolved,'Users confirmed the suggested solution worked'],
-      ['Helpful Article Responses',helpful,'Users selected Yes for article helpfulness']
-    ];
-    box.className='grid grid-cols-1 md:grid-cols-3 gap-4';
-    box.innerHTML=cards.map(([title,value,note])=>`<div class="dash-kpi"><small>${title}</small><b>${value}</b><span>${note}</span></div>`).join('');
-  }
+  const box=$('selfServiceKpi'); if(!box)return;
+  const yes=v=>v===true||String(v).toLowerCase()==='true';
+  const ms=x=>Date.parse(x.FeedbackDate||x.Created||'');
+  const records=kbFeedbackRows.filter(x=>periodMatch(ms(x)));
+  const resolved=records.filter(x=>yes(x.IssueResolved)).length;
+  const votes=records.length, helpYes=records.filter(x=>yes(x.Helpful)).length, helpNo=Math.max(0,votes-helpYes);
+  const escalated=dashBaseRows().filter(x=>periodMatch(x.c)).length;
+  const base=resolved+escalated, selfPct=base?Math.round(resolved/base*100):0, escPct=base?100-selfPct:0;
+  const yesPct=votes?Math.round(helpYes/votes*100):0;
+  const day=864e5, t0=new Date(); t0.setHours(0,0,0,0);
+  const defl=(a,b)=>kbFeedbackRows.filter(x=>yes(x.IssueResolved)&&ms(x)>=a&&ms(x)<b).length;
+  const series=Array.from({length:10},(_,i)=>{const a=t0.getTime()-(9-i)*day;return defl(a,a+day)});
+  const today=series[9], wk=defl(t0.getTime()-6*day,t0.getTime()+day), prev=defl(t0.getTime()-13*day,t0.getTime()-6*day);
+  const chg=prev?Math.round((wk-prev)/prev*100):null;
+  const mx=Math.max(1,...series), pts=series.map((v,i)=>[8+i*(264/9),58-v/mx*46]);
+  const line=pts.map(p=>p.join(',')).join(' ');
+  const area=`8,62 ${line} 272,62`;
+  box.className='grid grid-cols-1 lg:grid-cols-3 gap-5';
+  box.innerHTML=`
+  <div class="card dcard ss-card"><small class="k">Self-Service Resolution vs Escalated Tickets</small><h3>Issues Resolved by Self-Service</h3>
+    <div class="ss-big">${selfPct}% <span>resolved via portal</span></div>
+    <p class="ss-sub">${resolved} self-service vs ${escalated} escalated</p>
+    <div class="ss-bar"><i style="width:${selfPct}%"></i><b style="width:${escPct}%"></b></div>
+    <div class="ss-split"><span>Self-service resolved <b>${selfPct}%</b></span><span>Escalated to IT queue <b>${escPct}%</b></span></div>
+    <p class="ss-sub">Users confirmed the suggested solution worked before ticket creation</p></div>
+  <div class="card dcard ss-card"><small class="k">Knowledge Base Article Helpfulness</small><h3>Helpful Article Responses</h3>
+    <div class="ss-donut-row"><div class="ss-donut" style="--y:${votes?yesPct:0}%"><span>${votes?yesPct+'%':'–'}</span></div>
+    <div class="ss-legend"><div><i style="background:#1FB586"></i>Yes (${yesPct}%) · ${helpYes}</div><div><i style="background:#6E85B7"></i>No (${votes?100-yesPct:0}%) · ${helpNo}</div>
+    <p class="ss-sub">${yesPct}% positive feedback · ${votes} total vote${votes===1?'':'s'}</p><p class="ss-sub">Users selected Yes for article helpfulness</p></div></div></div>
+  <div class="card dcard ss-card"><small class="k">Self-Service Deflections Trend</small><h3>Knowledge Base Feedback &amp; Deflections</h3>
+    <svg class="ss-line" viewBox="0 0 280 66" preserveAspectRatio="none" role="img" aria-label="Deflections over the last 10 days"><polygon points="${area}"></polygon><polyline points="${line}"></polyline>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"></circle>`).join('')}</svg>
+    <div class="ss-big">${today} <span>Deflection${today===1?'':'s'} Today</span></div>
+    <p class="ss-sub">Responses recorded in ORBIT_KB_Feedback${chg===null?'':` (${chg>=0?'▲':'▼'} ${Math.abs(chg)}% weekly)`}</p></div>`;
+}
 /* ==================== FORMS ==================== */
 function renderForms() {
   const order = ['it-request-form', 'it-access-request', 'it-clearance', 'it-incident-report', 'notebook-custodian', 'bmo-userid-termination'];
@@ -3047,10 +3101,13 @@ function orbitMiniChart(vals,color) {
 function orbitLineChart(months){
  if(!months.length)return '<div class="dash-empty">No period available.</div>';
  const max=Math.max(1,...months.flatMap(m=>[m.cr,m.cl]));
- const pos=(arr)=>arr.map((v,i)=>`${42+i* (550/Math.max(1,months.length-1))},${190-v/max*160}`).join(' ');
- const grid=[0,.25,.5,.75,1].map(v=>`<line class="gridline" x1="42" x2="592" y1="${190-v*160}" y2="${190-v*160}"></line><text x="34" y="${194-v*160}" text-anchor="end">${Math.round(max*v)}</text>`).join('');
- const labels=months.map((m,i)=>`<text x="${42+i*(550/Math.max(1,months.length-1))}" y="218" text-anchor="middle">${esc(m.label)}</text>`).join('');
- return `<div class="legend-line"><span><i style="background:#1B8754"></i>Created</span><span><i style="background:#113756"></i>Closed</span></div><svg class="orbit-line-graph" viewBox="0 0 610 230" role="img" aria-label="Line chart comparing tickets created and closed by month">${grid}<polyline class="line-created" points="${pos(months.map(m=>m.cr))}"></polyline><polyline class="line-closed" points="${pos(months.map(m=>m.cl))}"></polyline>${labels}</svg>`;
+ const step=max<=5?1:Math.ceil(max/5), top=step*Math.ceil(max/step);
+ const W=Math.max(620,months.length*60+60),H=250,L=40,R=W-12,B=205,T=26,ch=B-T;
+ const gw=(R-L)/months.length,bw=Math.min(22,gw/3),y=v=>B-v/top*ch;
+ let grid='';for(let v=0;v<=top;v+=step)grid+=`<line class="gridline" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"></line><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
+ const bar=(v,x,c)=>`<rect x="${x}" y="${y(v)}" width="${bw}" height="${B-y(v)}" rx="3" fill="${c}"></rect><text class="bar-n" x="${x+bw/2}" y="${y(v)-6}" text-anchor="middle">${v}</text>`;
+ const bars=months.map((m,i)=>{const cx=L+gw*i+gw/2;return bar(m.cr,cx-bw-2,'#0E4D37')+bar(m.cl,cx+2,'#2FC48D')+`<text x="${cx}" y="${B+20}" text-anchor="middle">${esc(m.label)}</text>`}).join('');
+ return `<div class="legend-bars"><span><i style="background:#0E4D37"></i>Created</span><span><i style="background:#2FC48D"></i>Closed</span></div><svg class="orbit-bar-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart comparing tickets created and closed by month">${grid}${bars}</svg>`;
 }
 function renderDashboard() {
   if (!currentUser || !isLeader() || !$('dashKpis')) return;
@@ -3113,7 +3170,7 @@ function renderDashboard() {
   $('dashStatusTotal').textContent = `${rows.length} tickets`;
   const totalStatus=Object.values(stCount).reduce((a,b)=>a+b,0);
     const vals=Object.values(stCount),acc=vals.map((_,i)=>totalStatus?vals.slice(0,i+1).reduce((a,b)=>a+b,0)/totalStatus*100:0);
-    $('dashStatus').innerHTML = `<div class="orbit-donut-box"><div class="orbit-donut" style="--p1:${acc[0]}%;--p2:${acc[1]}%;--p3:${acc[2]}%;--p4:${acc[3]}%" role="img" aria-label="Ticket status distribution"></div><div class="orbit-status-legend">${Object.entries(stCount).map(([k,v])=>`<div><span><i style="background:${STATUS_COLORS[k]}"></i>${esc(k)}</span><b>${v} (${totalStatus?Math.round(v/totalStatus*100):0}%)</b></div>`).join('')}</div></div>`;
+    $('dashStatus').innerHTML = `<div class="orbit-donut-box"><div class="orbit-donut" style="--p1:${acc[0]}%;--p2:${acc[1]}%;--p3:${acc[2]}%;--p4:${acc[3]}%" role="img" aria-label="Ticket status distribution"><span class="dn-c">${totalStatus}<small>tickets</small></span></div><div class="status-rows">${Object.entries(stCount).map(([k,v])=>{const p=totalStatus?Math.round(v/totalStatus*100):0;return `<div class="srow"><div class="srh"><span><i style="background:${STATUS_COLORS[k]}"></i>${esc(k)}</span><b>${v} ticket${v===1?'':'s'}</b></div><div class="srt"><div class="srf" style="width:${p}%;background:${STATUS_COLORS[k]}"></div></div><small>${p}%</small></div>`}).join('')}</div></div>`;
   const pr = { High: 0, Normal: 0, Low: 0 }; createdIn.forEach(x => { pr[normPriority(x.t.Priority)] = (pr[normPriority(x.t.Priority)] || 0) + 1; });
   $('dashPrio').innerHTML = hbars(Object.entries(pr), k => PRIO_COLORS[k] || '#1B8754', Math.max(1, ...Object.values(pr)));
   const cc = {}; createdIn.forEach(x => { const k = extractChoice(x.t.Category) || 'Others'; cc[k] = (cc[k] || 0) + 1; });
@@ -3415,9 +3472,9 @@ function mountCopilot() {
     <div class="tm-head"><span class="tm-ico"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.4-4 8-9 8a9.9 9.9 0 01-4-.8L3 20l1.3-3.6A7.7 7.7 0 013 12c0-4.4 4-8 9-8s9 3.6 9 8z"/></svg></span>
       <div><div class="tm-title">Chat with ORBIT AI in Microsoft Teams</div><div class="tm-sub">Install the “${esc(name)}” agent once, then ask it anything about IT.</div></div></div>
     <ol class="tm-steps">
-      <li><span>1</span>Open Microsoft Teams (desktop app or web).</li>
-      <li><span>2</span>Go to <b>Apps</b> and search for <b>${esc(name)}</b>.</li>
-      <li><span>3</span>Select <b>Add</b> (or <b>Open</b>), then pin it to your sidebar.</li>
+      <li><span>1</span><p>Open Microsoft Teams (desktop app or web).</p></li>
+      <li><span>2</span><p>Go to <b>Apps</b> and search for <b>${esc(name)}</b>.</p></li>
+      <li><span>3</span><p>Select <b>Add</b> (or <b>Open</b>), then pin it to your sidebar.</p></li>
     </ol>
     <div class="tm-actions">
       <a class="tm-btn primary" href="${esc(url || 'https://teams.microsoft.com/')}" target="_blank" rel="noopener noreferrer">${url ? 'Open ORBIT AI in Teams' : 'Open Microsoft Teams'}</a>

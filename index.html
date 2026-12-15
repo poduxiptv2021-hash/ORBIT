@@ -554,6 +554,51 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .form-card { border-top: 3px solid var(--c-primary); }
 .kb-acc > summary .cnt { background: #E9F3EE; }
 .oai-head, .oai-launch { background: linear-gradient(100deg, #062B24, #0D2A45); }
+
+/* ORBIT UX refinement: emerald glow, centered navigation and responsive panels */
+.si-left{background:radial-gradient(ellipse at 12% 86%,rgba(202,212,0,.27),transparent 47%),radial-gradient(ellipse at 78% 25%,rgba(33,200,132,.19),transparent 46%),linear-gradient(125deg,#041d1c 0%,#07372e 50%,#0c523e 100%)}
+.si-left::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 16% 72%,rgba(202,212,0,.28),transparent 2%),radial-gradient(circle at 68% 19%,rgba(202,212,0,.28),transparent 1.7%);filter:blur(8px)}
+.si-hero h1 span{text-shadow:0 0 22px rgba(142,230,189,.44)}
+.si-tile{box-shadow:inset 0 1px rgba(255,255,255,.1),0 12px 28px rgba(0,0,0,.12)}
+.si-tile:first-child{border-color:rgba(202,212,0,.62);box-shadow:0 0 24px rgba(202,212,0,.14),inset 0 0 18px rgba(202,212,0,.06)}
+.si-tile:hover,.si-tile:focus-visible{box-shadow:0 0 25px rgba(88,218,148,.24),inset 0 0 18px rgba(88,218,148,.09)}
+.si-nav{gap:14px}.si-menu{margin-left:auto}
+.topbar>div:first-child{max-width:1600px;position:relative;justify-content:space-between}
+.topbar nav[aria-label="Main"]{position:absolute;left:50%;transform:translateX(-50%);margin-left:0;gap:6px;padding:5px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.topbar .nav-tab{padding:10px 17px;border-radius:10px}
+.topbar .nav-tab.active{background:rgba(27,135,84,.36)}
+.oai-panel{width:min(520px,calc(100vw - 24px));height:min(740px,calc(100dvh - 92px))}
+.oai-head{padding:18px 20px}.chat-log{padding:20px}.msg .bub{font-size:14px}
+.kb-toolbar{grid-template-columns:minmax(160px,220px) minmax(180px,240px) 1fr}
+#kbGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.kb-acc{border-radius:18px;border-color:#cde5d8;box-shadow:0 4px 18px rgba(7,66,44,.05)}
+.kb-acc>summary{background:linear-gradient(105deg,#e5f6ec,#f8fdfa);color:#0c6547;border-bottom:1px solid #cfe6d8;padding:17px 20px}
+.kb-acc[open]>summary{background:linear-gradient(105deg,#d8f2e3,#f4fcf7)}
+.kb-acc .cnt{background:#0b7752;color:#fff}
+.kb-row{padding:15px 18px;align-items:flex-start}.kb-row:hover{background:#edf9f2}
+.kb-row .t small{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dark .kb-acc>summary,.dark .kb-acc[open]>summary{background:#123c30;color:#b4f5d4}
+.dark .kb-row:hover{background:#123c30}
+#viewDashboard .dash-kpi{border:1px solid var(--c-line);border-left:5px solid #0d684c;border-radius:16px;box-shadow:0 6px 20px rgba(13,42,69,.05);min-height:130px}
+#viewDashboard .dash-kpi:nth-child(2){border-left-color:#20ac7c}#viewDashboard .dash-kpi:nth-child(3){border-left-color:#e5a21c}#viewDashboard .dash-kpi:nth-child(4){border-left-color:#2655bf}
+#viewDashboard .dcard{border-radius:18px;box-shadow:0 4px 18px rgba(13,42,69,.04)}
+#viewDashboard .dash-toolbar{padding:4px 0;gap:10px}
+#viewDashboard .dash-toolbar>span button{background:#10684f;color:#fff;border-color:#10684f}
+#viewDashboard .dash-toolbar>span button:hover{background:#0b503d}
+.orbit-insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.orbit-insight{padding:22px;border-radius:18px;border:1px solid var(--c-line);background:var(--c-card);min-width:0}
+.orbit-insight h3{font-weight:800;font-size:16px;margin-bottom:10px}.orbit-insight p{font-size:12px;color:var(--c-soft);line-height:1.5}
+.orbit-big{font-size:28px;font-weight:800;color:var(--c-primary)}
+.orbit-track{height:13px;border-radius:20px;background:var(--c-blue-tint);overflow:hidden;margin:12px 0 8px;display:flex}
+.orbit-track>i{height:100%;background:#0e7655;display:block}.orbit-track>i+ i{background:#7795b7}
+.orbit-donut{width:112px;height:112px;border-radius:50%;position:relative;flex:none;background:conic-gradient(#20ac7c var(--pct),#7896b7 0)}
+.orbit-donut:after{content:"";position:absolute;inset:23px;background:var(--c-card);border-radius:50%}
+.orbit-donut-wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.orbit-legend{font-size:12px;line-height:2;color:var(--c-soft)}.orbit-legend b{color:var(--c-body)}
+.orbit-spark{width:100%;height:74px;display:block;margin:12px 0}.orbit-spark polyline{fill:none;stroke:#0e7655;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1200px){.topbar nav[aria-label="Main"]{position:static;transform:none;margin-left:0}.topbar>div:first-child{flex-wrap:wrap;justify-content:center}.topbar>div:first-child>a{margin-right:auto}.topbar>div:first-child>div:last-child{margin-left:auto}}
+@media(max-width:900px){#kbGroups{grid-template-columns:1fr}.orbit-insights{grid-template-columns:1fr}.si-nav{padding:0 12px}.si-menu{gap:9px}}
+@media(max-width:640px){.oai-panel{width:calc(100vw - 20px);height:min(740px,calc(100dvh - 72px))}.kb-toolbar{grid-template-columns:1fr}.kb-tools{grid-column:auto}.orbit-insight{padding:18px}}
 </style>
 </head>
 <body class="min-h-screen">
@@ -779,7 +824,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <button onclick="exportAuditPDF()" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-xs font-sub-medium phb-hover-grad">Export audit (PDF)</button>
       </span>
     </div>
-    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    <div id="dashKpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div><div id="selfServiceKpi" class="orbit-insights"></div>
     <div class="grid lg:grid-cols-3 gap-5">
       <div class="card dcard lg:col-span-2"><div class="dcard-h"><h3>Tickets created vs closed</h3><span>Selected reporting period</span></div><div class="overflow-x-auto"><div id="dashVolume" class="min-w-[600px]"></div></div></div>
       <div class="card dcard"><div class="dcard-h"><h3>Ticket status</h3><span id="dashStatusTotal"></span></div><div id="dashStatus"></div></div>
@@ -1258,6 +1303,14 @@ const KB_ITEMS = [
     steps: ['Save your work and check with a colleague whether they have the same problem.', 'Try again after a few minutes and make sure you are connected to the PHB network or VPN.', 'If it is down for several people, raise a High priority ticket under System Administration straight away. ITD decides if a server restart is needed.', 'Include the time it started and the screen or error you see.'] }
 ];
 
+  KB_ITEMS.push(
+    {id:'FAQ-012',type:'faq',cat:'Email & Microsoft 365',title:'How do I create an Outlook email signature?',tags:['signature','outlook','email','footer'],body:'In Outlook, open Settings, search for Signatures, create your signature and choose it for new messages and replies. Use the PHB-approved signature format. If the option is unavailable, contact ITD.'},
+    {id:'FAQ-013',type:'faq',cat:'Email & Microsoft 365',title:'How do I share a file with a colleague?',tags:['onedrive','sharepoint','share','file','link'],body:'Open the file in OneDrive or SharePoint, select Share, choose the appropriate PHB people and permissions, then Copy link. Avoid Anyone links for internal or confidential files.'},
+    {id:'FAQ-014',type:'faq',cat:'Devices & Software',title:'What should I do when my laptop battery is not charging?',tags:['battery','charger','power','laptop'],body:'Check that the power adapter is firmly connected and the socket works. Restart the notebook. If the charging indicator stays off or the adapter is damaged, stop using the damaged equipment and raise a Device Management ticket with the asset tag.'},
+    {id:'FAQ-015',type:'faq',cat:'Email & Microsoft 365',title:'How do I recover a deleted file in OneDrive?',tags:['deleted','restore','recycle bin','onedrive'],body:'Open OneDrive on the web, select Recycle bin, locate the file and select Restore. If it is not there or the file belongs to a shared library, ask ITD or the SharePoint site owner for assistance.'},
+    {id:'FAQ-016',type:'faq',cat:'ORBIT Portal',title:'How do I check the status of my IT request?',tags:['ticket','track','request','status'],body:'Sign in to ORBIT and open Ticket Queue. Select your ticket to see its status, assigned IT officer and progress updates. If it says Awaiting Confirmation, please test the solution and respond.'},
+    {id:'FAQ-017',type:'faq',cat:'Email & Microsoft 365',title:'Why am I not receiving Teams notifications?',tags:['teams','notification','alerts'],body:'In Microsoft Teams, check Settings > Notifications and activity. Make sure notifications are enabled for the relevant chats or channels, and check your device Do not disturb setting. Restart Teams if the issue continues.'}
+  );
 const KB_TYPES = [
   { key: 'all', label: 'All' }, { key: 'faq', label: 'FAQs' }, { key: 'guide', label: 'IT Guides' },
   { key: 'sop', label: 'SOPs' }, { key: 'troubleshooting', label: 'Troubleshooting' }
@@ -1892,19 +1945,23 @@ function renderRepetitiveKpi() {
   <p class="text-sm">${valid?`${current} repetitive tickets in ${esc(y)} compared with ${baseline} baseline tickets. ${pct>=30?'Target achieved.':'Below target.'}`:'Configure the verified pre-ORBIT baseline and repetitive issue categories to enable this KPI.'}</p>
   <p class="text-xs text-[var(--c-soft)]">Calculation: (Baseline repetitive tickets − Current repetitive tickets) ÷ Baseline × 100. Compare equal-length periods and consistent issue definitions. Annual baseline is not comparable with a shorter period filter.</p>`;
 }
-function renderSelfServiceKpi() {
-    const box=$('selfServiceKpi'); if(!box)return;
+  function renderSelfServiceKpi() {
+    const box=$('selfServiceKpi');if(!box)return;
     const records=kbFeedbackRows.filter(x=>periodMatch(Date.parse(x.FeedbackDate||x.Created||'')));
     const yes=v=>v===true||String(v).toLowerCase()==='true';
     const resolved=records.filter(x=>yes(x.IssueResolved)).length;
     const helpful=records.filter(x=>yes(x.Helpful)).length;
-    const cards=[
-      ['Knowledge Base Feedback',records.length,'Responses recorded in ORBIT_KB_Feedback'],
-      ['Issues Resolved by Self-Service',resolved,'Users confirmed the suggested solution worked'],
-      ['Helpful Article Responses',helpful,'Users selected Yes for article helpfulness']
-    ];
-    box.className='grid grid-cols-1 md:grid-cols-3 gap-4';
-    box.innerHTML=cards.map(([title,value,note])=>`<div class="dash-kpi"><small>${title}</small><b>${value}</b><span>${note}</span></div>`).join('');
+    const unhelpful=records.filter(x=>!yes(x.Helpful)).length;
+    const pct=records.length?Math.round(helpful/records.length*100):0;
+    const deflect=records.length?Math.round(resolved/records.length*100):0;
+    const days=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return d.toISOString().slice(0,10)});
+    const counts=days.map(d=>records.filter(x=>String(x.FeedbackDate||x.Created||'').slice(0,10)===d&&yes(x.IssueResolved)).length);
+    const mx=Math.max(1,...counts);
+    const points=counts.map((n,i)=>`${10+i*45},${65-n/mx*52}`).join(' ');
+    box.innerHTML=`
+      <div class="orbit-insight"><p>Self-service resolution vs escalated requests</p><h3>Issues Resolved by Self-Service</h3><div class="orbit-big">${records.length?deflect+'%':'No feedback yet'}</div><p>${resolved} confirmed resolved · ${records.length-resolved} not confirmed resolved</p><div class="orbit-track"><i style="width:${deflect}%"></i><i style="width:${100-deflect}%"></i></div><p>Based on ${records.length} recorded knowledge-base responses, not all portal tickets.</p></div>
+      <div class="orbit-insight"><p>Knowledge Base article helpfulness</p><h3>Helpful Article Responses</h3><div class="orbit-donut-wrap"><div class="orbit-donut" style="--pct:${pct}%" role="img" aria-label="${pct}% helpful responses"></div><div class="orbit-legend"><div><b>Yes: ${helpful}</b> (${pct}%)</div><div><b>No: ${unhelpful}</b> (${records.length?100-pct:0}%)</div><div>${records.length} feedback responses</div></div></div></div>
+      <div class="orbit-insight"><p>Knowledge Base self-service trend</p><h3>Confirmed Resolutions, Last 7 Days</h3><svg class="orbit-spark" viewBox="0 0 290 74" role="img" aria-label="Seven-day trend of confirmed self-service resolutions"><polyline points="${points}"></polyline></svg><div class="orbit-big">${counts[6]}</div><p>Confirmed today · ${counts.reduce((a,b)=>a+b,0)} over the last 7 days within the selected filters</p></div>`;
   }
 /* ==================== FORMS ==================== */
 function renderForms() {

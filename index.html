@@ -668,7 +668,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 #viewDashboard .dcard{border-radius:18px;box-shadow:0 4px 18px rgba(14,60,45,.04)}
 #viewDashboard .dash-toolbar>span button{background:#11694f;color:white;border-color:#11694f}
 #viewDashboard #dashVolume .vchart{height:220px}
-.orbit-donut-box{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.orbit-donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(#1B8754 0 var(--p1),#0A9498 var(--p1) var(--p2),#E2BF10 var(--p2) var(--p3),#113756 var(--p3) var(--p4),#6DB33F var(--p4) 100%);position:relative;flex:none}.orbit-donut:after{content:'';position:absolute;inset:33px;border-radius:50%;background:var(--c-card)}.orbit-status-legend{flex:1;min-width:130px}.orbit-status-legend div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0}.orbit-status-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
+.orbit-donut-box{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.orbit-donut{width:145px;height:145px;border-radius:50%;background:conic-gradient(#0E4D37 0 var(--p1),#3DBE86 var(--p1) var(--p2),#113756 var(--p2) var(--p3),#7E9AB3 var(--p3) var(--p4),#A9E3C9 var(--p4) 100%);position:relative;flex:none}.orbit-donut:after{content:'';position:absolute;inset:33px;border-radius:50%;background:var(--c-card)}.orbit-status-legend{flex:1;min-width:130px}.orbit-status-legend div{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:5px 0}.orbit-status-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:7px}
 .orbit-line-graph{width:100%;height:235px;display:block}.orbit-line-graph .gridline{stroke:var(--c-line);stroke-width:1}.orbit-line-graph .line-created{fill:none;stroke:#1B8754;stroke-width:3}.orbit-line-graph .line-closed{fill:none;stroke:#113756;stroke-width:3}.orbit-line-graph text{font-size:11px;fill:var(--c-soft)}
 @media (prefers-reduced-motion: reduce){.si-hero h1 span{animation:none!important}}
 @media(max-width:950px){#kbGroups{grid-template-columns:repeat(2,minmax(0,1fr))!important}#formsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -739,6 +739,18 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 #viewDashboard #dashKpis .dash-kpi .mini-chart{display:none!important}
 #viewDashboard #dashKpis .dash-kpi::after{display:none!important}
 #viewDashboard #dashKpis .dash-kpi b{display:block;margin:8px 0 6px}
+
+/* v28: three PHB colours only (deep green, emerald, PHB navy) */
+#viewDashboard #dashKpis .dash-kpi b{color:#0E4D37!important}
+.dark #viewDashboard #dashKpis .dash-kpi b{color:#9BE7C4!important}
+.ss-bar{background:var(--c-line)!important}.ss-bar i{background:#0E4D37!important}.ss-bar b{background:#3DBE86!important}
+.ss-split u{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;text-decoration:none}.ss-split u.dg{background:#0E4D37}.ss-split u.de{background:#3DBE86}
+.ss-donut{background:conic-gradient(#0E4D37 0 var(--y),#3DBE86 var(--y) 100%)!important}
+.ss-strong{color:var(--c-body);font-size:14px}
+.ss-bars{width:100%;height:auto;display:block;margin:8px 0 4px}.ss-bars line{stroke:var(--c-line);stroke-width:1}
+.ss-bars text{font-size:9.5px;fill:var(--c-soft)}.ss-bars .bn{font-size:12px;font-weight:800;fill:var(--c-body)}.ss-bars .bn.z{fill:var(--c-soft);font-weight:600}
+.ss-bars .bl.t{font-weight:800;fill:#0E4D37}.dark .ss-bars .bl.t{fill:#9BE7C4}.ss-bars .bd{font-size:8.5px}
+.legend-bars i[style*="#0E4D37"]{background:#0E4D37!important}
 
 </style>
 </head>
@@ -2105,28 +2117,30 @@ function renderSelfServiceKpi() {
   const yesPct=votes?Math.round(helpYes/votes*100):0;
   const day=864e5, t0=new Date(); t0.setHours(0,0,0,0);
   const defl=(a,b)=>kbFeedbackRows.filter(x=>yes(x.IssueResolved)&&ms(x)>=a&&ms(x)<b).length;
-  const series=Array.from({length:10},(_,i)=>{const a=t0.getTime()-(9-i)*day;return defl(a,a+day)});
-  const today=series[9], wk=defl(t0.getTime()-6*day,t0.getTime()+day), prev=defl(t0.getTime()-13*day,t0.getTime()-6*day);
+  const days=Array.from({length:7},(_,i)=>{const a=t0.getTime()-(6-i)*day;return {v:defl(a,a+day),d:new Date(a)}});
+  const today=days[6].v, wk=days.reduce((a,x)=>a+x.v,0), prev=defl(t0.getTime()-13*day,t0.getTime()-6*day);
   const chg=prev?Math.round((wk-prev)/prev*100):null;
-  const mx=Math.max(1,...series), pts=series.map((v,i)=>[8+i*(264/9),58-v/mx*46]);
-  const line=pts.map(p=>p.join(',')).join(' ');
-  const area=`8,62 ${line} 272,62`;
+  const mx=Math.max(1,...days.map(x=>x.v));
+  const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const bars=days.map((x,i)=>{const cx=24+i*38,h=x.v?Math.max(6,x.v/mx*46):0,isT=i===6;
+    return `<rect x="${cx-11}" y="${70-h}" width="22" height="${h}" rx="4" fill="${isT?'#0E4D37':'#3DBE86'}"></rect><text class="bn${x.v?'':' z'}" x="${cx}" y="${64-h}" text-anchor="middle">${x.v}</text><text class="bl${isT?' t':''}" x="${cx}" y="86" text-anchor="middle">${isT?'Today':WD[x.d.getDay()]}</text><text class="bd" x="${cx}" y="98" text-anchor="middle">${x.d.getDate()}/${x.d.getMonth()+1}</text>`}).join('');
   box.className='grid grid-cols-1 lg:grid-cols-3 gap-5';
   box.innerHTML=`
   <div class="card dcard ss-card"><small class="k">Self-Service Resolution vs Escalated Tickets</small><h3>Issues Resolved by Self-Service</h3>
     <div class="ss-big">${selfPct}% <span>resolved via portal</span></div>
     <p class="ss-sub">${resolved} self-service vs ${escalated} escalated</p>
     <div class="ss-bar"><i style="width:${selfPct}%"></i><b style="width:${escPct}%"></b></div>
-    <div class="ss-split"><span>Self-service resolved <b>${selfPct}%</b></span><span>Escalated to IT queue <b>${escPct}%</b></span></div>
+    <div class="ss-split"><span><u class="dg"></u>Self-service resolved <b>${selfPct}%</b></span><span><u class="de"></u>Escalated to IT queue <b>${escPct}%</b></span></div>
     <p class="ss-sub">Users confirmed the suggested solution worked before ticket creation</p></div>
   <div class="card dcard ss-card"><small class="k">Knowledge Base Article Helpfulness</small><h3>Helpful Article Responses</h3>
     <div class="ss-donut-row"><div class="ss-donut" style="--y:${votes?yesPct:0}%"><span>${votes?yesPct+'%':'–'}</span></div>
-    <div class="ss-legend"><div><i style="background:#1FB586"></i>Yes (${yesPct}%) · ${helpYes}</div><div><i style="background:#6E85B7"></i>No (${votes?100-yesPct:0}%) · ${helpNo}</div>
-    <p class="ss-sub">${yesPct}% positive feedback · ${votes} total vote${votes===1?'':'s'}</p><p class="ss-sub">Users selected Yes for article helpfulness</p></div></div></div>
-  <div class="card dcard ss-card"><small class="k">Self-Service Deflections Trend</small><h3>Knowledge Base Feedback &amp; Deflections</h3>
-    <svg class="ss-line" viewBox="0 0 280 66" preserveAspectRatio="none" role="img" aria-label="Deflections over the last 10 days"><polygon points="${area}"></polygon><polyline points="${line}"></polyline>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"></circle>`).join('')}</svg>
-    <div class="ss-big">${today} <span>Deflection${today===1?'':'s'} Today</span></div>
-    <p class="ss-sub">Responses recorded in ORBIT_KB_Feedback${chg===null?'':` (${chg>=0?'▲':'▼'} ${Math.abs(chg)}% weekly)`}</p></div>`;
+    <div class="ss-legend"><div><i style="background:#0E4D37"></i>Yes: ${helpYes} (${yesPct}%)</div><div><i style="background:#3DBE86"></i>No: ${helpNo} (${votes?100-yesPct:0}%)</div>
+    <p class="ss-sub">${votes} total vote${votes===1?'':'s'}</p><p class="ss-sub">Users selected Yes or No for article helpfulness</p></div></div></div>
+  <div class="card dcard ss-card"><small class="k">Self-Service Deflections</small><h3>Solved without raising a ticket</h3>
+    <div class="ss-big">${today} <span>solved today</span></div>
+    <p class="ss-sub"><b class="ss-strong">${wk}</b> in the last 7 days${chg===null?'':` · ${chg>=0?'▲':'▼'} ${Math.abs(chg)}% vs the week before`}</p>
+    <svg class="ss-bars" viewBox="0 0 270 102" role="img" aria-label="Tickets avoided per day over the last 7 days"><line x1="6" x2="264" y1="70" y2="70"></line>${bars}</svg>
+    <p class="ss-sub">Each bar is the number of people who found the answer in the Knowledge Base and did not need a ticket.</p></div>`;
 }
 /* ==================== FORMS ==================== */
 function renderForms() {
@@ -3076,8 +3090,8 @@ function targetFor(t) { return ((CONFIG.targetDays || {})[t.Priority] || 5); }
 const DASH_MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 let dashAuditPage = 1, dashAuditFilter = 'ALL';
 const DASH_PAGE = 10;
-const STATUS_COLORS = { 'Open': '#1B8754', 'In Progress': '#0A9498', 'Pending': '#E2BF10', 'Awaiting Confirmation': '#113756', 'Resolved': '#6DB33F' };
-const PRIO_COLORS = { High: '#CE7024', Normal: '#1B8754', Low: '#0A9498' };
+const STATUS_COLORS = { 'Open': '#0E4D37', 'In Progress': '#3DBE86', 'Pending': '#113756', 'Awaiting Confirmation': '#7E9AB3', 'Resolved': '#A9E3C9' };
+const PRIO_COLORS = { High: '#113756', Normal: '#0E4D37', Low: '#3DBE86' };
 
 function normPriority(p) { return p === 'Medium' ? 'Normal' : (p === 'Critical' ? 'High' : (p || 'Normal')); }
 function fmtDT(ms) { return isNaN(ms) ? '' : new Date(ms).toLocaleString('en-MY', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
@@ -3119,8 +3133,8 @@ function orbitLineChart(months){
  const gw=(R-L)/months.length,bw=Math.min(22,gw/3),y=v=>B-v/top*ch;
  let grid='';for(let v=0;v<=top;v+=step)grid+=`<line class="gridline" x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}"></line><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`;
  const bar=(v,x,c)=>`<rect x="${x}" y="${y(v)}" width="${bw}" height="${B-y(v)}" rx="3" fill="${c}"></rect><text class="bar-n" x="${x+bw/2}" y="${y(v)-6}" text-anchor="middle">${v}</text>`;
- const bars=months.map((m,i)=>{const cx=L+gw*i+gw/2;return bar(m.cr,cx-bw-2,'#0E4D37')+bar(m.cl,cx+2,'#2FC48D')+`<text x="${cx}" y="${B+20}" text-anchor="middle">${esc(m.label)}</text>`}).join('');
- return `<div class="legend-bars"><span><i style="background:#0E4D37"></i>Created</span><span><i style="background:#2FC48D"></i>Closed</span></div><svg class="orbit-bar-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart comparing tickets created and closed by month">${grid}${bars}</svg>`;
+ const bars=months.map((m,i)=>{const cx=L+gw*i+gw/2;return bar(m.cr,cx-bw-2,'#0E4D37')+bar(m.cl,cx+2,'#3DBE86')+`<text x="${cx}" y="${B+20}" text-anchor="middle">${esc(m.label)}</text>`}).join('');
+ return `<div class="legend-bars"><span><i style="background:#0E4D37"></i>Created</span><span><i style="background:#3DBE86"></i>Closed</span></div><svg class="orbit-bar-graph" viewBox="0 0 ${W} ${H}" role="img" aria-label="Bar chart comparing tickets created and closed by month">${grid}${bars}</svg>`;
 }
 function renderDashboard() {
   if (!currentUser || !isLeader() || !$('dashKpis')) return;
@@ -3171,7 +3185,7 @@ function renderDashboard() {
   const vmax = Math.max(1, ...months.map(m => Math.max(m.cr, m.cl)));
   $('dashVolume').innerHTML = orbitLineChart(months);
       const amax = Math.max(1, ...months.map(m => m.n ? m.sum / m.n : 0));
-  $('dashAvg').innerHTML = months.some(m => m.n) ? `<div class="vchart">${months.map(m => { const v = m.n ? m.sum / m.n : 0; return `<div class="vgroup"><div class="vbars"><div class="vcol2"><span class="n">${m.n ? fmtDuration(v) : '–'}</span><div class="vb" data-h="${m.n ? Math.max(4, v / amax * 100) : 0}" style="background:#0A9498;height:0"></div></div></div><div class="vlab">${m.label}</div></div>`; }).join('')}</div>` : '<div class="dash-empty">No closed tickets with dates yet.</div>';
+  $('dashAvg').innerHTML = months.some(m => m.n) ? `<div class="vchart">${months.map(m => { const v = m.n ? m.sum / m.n : 0; return `<div class="vgroup"><div class="vbars"><div class="vcol2"><span class="n">${m.n ? fmtDuration(v) : '–'}</span><div class="vb" data-h="${m.n ? Math.max(4, v / amax * 100) : 0}" style="background:#0E4D37;height:0"></div></div></div><div class="vlab">${m.label}</div></div>`; }).join('')}</div>` : '<div class="dash-empty">No closed tickets with dates yet.</div>';
 
   /* horizontal bars: status, priority, service category */
   const hbars = (entries, colorFn, max) => entries.length
@@ -3188,7 +3202,7 @@ function renderDashboard() {
   $('dashPrio').innerHTML = hbars(Object.entries(pr), k => PRIO_COLORS[k] || '#1B8754', Math.max(1, ...Object.values(pr)));
   const cc = {}; createdIn.forEach(x => { const k = extractChoice(x.t.Category) || 'Others'; cc[k] = (cc[k] || 0) + 1; });
   const cl = Object.entries(cc).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  $('dashCategory').innerHTML = `<div class="cat-cols">${hbars(cl, () => '#1B8754', Math.max(1, ...cl.map(e => e[1])))}</div>`;
+  $('dashCategory').innerHTML = `<div class="cat-cols">${hbars(cl, () => '#0E4D37', Math.max(1, ...cl.map(e => e[1])))}</div>`;
 
   renderAuditTable();
   renderSelfServiceKpi();

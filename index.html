@@ -752,6 +752,23 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .ss-bars .bl.t{font-weight:800;fill:#0E4D37}.dark .ss-bars .bl.t{fill:#9BE7C4}.ss-bars .bd{font-size:8.5px}
 .legend-bars i[style*="#0E4D37"]{background:#0E4D37!important}
 
+/* v29: robust header - logo left, tabs truly centred, tools at the far right */
+.topbar > div:first-child{position:relative;display:flex!important;flex-wrap:nowrap!important;align-items:center;max-width:none!important;width:100%;padding-left:28px!important;padding-right:28px!important}
+.topbar > div:first-child > div.ml-auto{margin-left:auto!important;justify-self:auto!important}
+@media (min-width:1480px){
+  .topbar nav[aria-label="Main"]{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;order:0!important;flex-basis:auto!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;justify-content:center;white-space:nowrap}
+}
+@media (min-width:768px) and (max-width:1479px){
+  .topbar > div:first-child{flex-wrap:wrap!important;row-gap:6px}
+  .topbar nav[aria-label="Main"]{position:static!important;transform:none!important;order:3!important;flex-basis:100%!important;width:100%!important;justify-content:center;margin:0!important;padding:0 0 4px!important;border:0!important}
+}
+
+/* v29b: the desktop tab bar is forced hidden by .hidden{!important} and the mobile bar leaks onto desktop. Swap them at >=768px. */
+@media (min-width:768px){
+  .topbar nav[aria-label="Main"]{display:flex!important;align-items:center;gap:6px}
+  .topbar nav[aria-label="Main (mobile)"]{display:none!important}
+}
+
 </style>
 </head>
 <body class="min-h-screen">

@@ -1243,7 +1243,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-[var(--c-bg)] border border-[var(--c-line)]">
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Requester</span><span id="drwRequester" class="font-sub-medium">Name</span></div>
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Department</span><span id="drwDepartment" class="font-sub-medium">Dept</span></div>
-        <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Category</span><span id="drwCategory" class="font-sub-medium">Cat</span></div>
+        <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Category<span id="drwCategoryTag" class="hidden normal-case text-[var(--c-primary)] font-bold"> · IT can edit</span></span><span id="drwCategory" class="font-sub-medium">Cat</span><select id="drwCategorySelect" class="inp hidden mt-1" aria-label="Category (IT only)" onchange="onDrawerCategoryChange()"></select><button type="button" id="drwCategorySave" onclick="saveCategoryOnly()" class="hidden mt-1.5 px-3 py-1.5 rounded-lg border border-[var(--c-primary)] text-[var(--c-primary)] text-[11px] font-sub-medium hover:bg-[var(--c-tint)]">Save category</button></div>
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Priority</span><span id="drwPriority" class="font-sub-medium">Priority</span></div>
         <div class="col-span-2"><span class="text-[var(--c-soft)] block uppercase text-[9px]">Assigned to</span><span id="drwAssignedTo" class="font-sub-medium">-</span></div>
       </div>
@@ -2554,6 +2554,13 @@ function renderDrawer() {
 
   /* IT panel (HOD IT and IT Admin see the same thing) + sticky action bar */
   const itPanel = leader && !resolved && !(mine && confirming);
+  const catSel = $('drwCategorySelect'), curCat = extractChoice(t.Category || '');
+  catSel.innerHTML = [...new Set([curCat, ...TICKET_CATEGORIES].filter(Boolean))].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  catSel.value = curCat;
+  catSel.classList.toggle('hidden', !leader);
+  $('drwCategory').classList.toggle('hidden', leader);
+  $('drwCategoryTag').classList.toggle('hidden', !leader);
+  $('drwCategorySave').classList.add('hidden');
   $('drwActionPanel').classList.toggle('hidden', !itPanel);
   $('drwAssigneeWrapper').classList.toggle('hidden', !canAssign);
   $('drwActionTitle').textContent = 'Update ticket';
@@ -2595,8 +2602,8 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
   const assignedBy = f.assignedBy !== undefined ? f.assignedBy : extractChoice(t.AssignedBy || '');
   const remarks = f.remarks !== undefined ? f.remarks : (t.Remarks || '');
   const payload = {
-    action: 'update', ticketId: t.TicketID, subject: t.Subject, detail: detailWithLinks(plainDetail(t), links), department: extractChoice(t.Department),
-    category: t.Category, priority: t.Priority, requesterName: t.RequesterName, requesterEmail: t.RequesterEmail,
+    action: 'update', ticketId: t.TicketID, subject: t.Subject, detail: detailWithLinks(f.detail !== undefined ? f.detail : plainDetail(t), links), department: extractChoice(t.Department),
+    category: f.category !== undefined ? f.category : t.Category, priority: t.Priority, requesterName: t.RequesterName, requesterEmail: t.RequesterEmail,
     status: f.status || t.Status, assignee, assignedTo: assignee, assigneeName: f.assigneeName || assignee, assigneeEmail,
     notifyAssignee: !!f.notifyAssignee && Boolean(assigneeEmail), notifyRequester: !!f.notifyRequester,
     assignedBy, assignBy: assignedBy, assignedByName: actor, assignedByEmail: f.assignedByEmail || (currentUser ? currentUser.email : ''),
@@ -2617,14 +2624,15 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
   };
   setDrawerBusy(true);
   try {
-    Object.assign(t, { Status: payload.status, Assignee: assignee, AssignedTo: assignee, AssignedBy: assignedBy, AssigneeEmail: assigneeEmail, Remarks: remarks,
+    if (f.detail !== undefined) t.Detail = payload.detail;
+    Object.assign(t, { Category: payload.category, Status: payload.status, Assignee: assignee, AssignedTo: assignee, AssignedBy: assignedBy, AssigneeEmail: assigneeEmail, Remarks: remarks,
       UpdatedAt: stamp, AuditTrail: serialized, Trail: trailLog, AttachmentLinks: links, ClosureNote: payload.closureNote, ResolvedAt: payload.resolvedAt,
       ClosureConfirmed: payload.closureConfirmed, ConfirmedBy: payload.confirmedBy });
     filterAndRenderTickets();
     let extra = '';
     if (!DEMO) {
       await callFlow(CONFIG.flows.save, payload);
-      try { const n = await sendTicketNotification(payload); extra = n.skipped ? ' (Notify flow not configured)' : ''; }
+      if (!f.silent) try { const n = await sendTicketNotification(payload); extra = n.skipped ? ' (Notify flow not configured)' : ''; }
       catch (e) { extra = ` (saved, but the notification failed: ${e.message})`; }
       await loadSession();
     }
@@ -2735,6 +2743,23 @@ function assignToMe() {
   showToast('Assigned to you. Choose “Send update” to save.');
 }
 
+function onDrawerCategoryChange() {
+  const t = currentTicket(); if (!t) return;
+  $('drwCategorySave').classList.toggle('hidden', $('drwCategorySelect').value === extractChoice(t.Category || ''));
+}
+
+/* Category-only save: works on any ticket (open, resolved, created earlier). No notification is sent. */
+async function saveCategoryOnly() {
+  const t = currentTicket(); if (!t || !isLeader()) return;
+  const newCat = $('drwCategorySelect').value, oldCat = extractChoice(t.Category || '');
+  if (!newCat || newCat === oldCat) return;
+  const d = plainDetail(t);
+  const detail = /^ITD Service Category:/m.test(d) ? d.replace(/^ITD Service Category:.*$/m, `ITD Service Category: ${newCat}`) : d;
+  await commitUpdate(t, { category: newCat, detail, silent: true, notifyType: 'update' },
+    [`Category changed by ${currentUser.name} (${currentUser.role.toUpperCase().replace('_', ' ')})`, `Category: ${oldCat || '-'} → ${newCat}`],
+    `Category updated to ${newCat}.`, true);
+}
+
 async function saveTicketChangesFromDrawer() {
   const t = currentTicket(); if (!t || !isLeader()) return;
   const prev = normalizeAssignee(t.AssignedTo || t.Assignee);
@@ -2749,6 +2774,13 @@ async function saveTicketChangesFromDrawer() {
     if (f.assignee === DEFAULT_PENDING_ASSIGNEE) { f.assignedBy = ''; f.assignedByEmail = ''; }
     else if (f.assignedBy === undefined) { f.assignedBy = currentUser.name; f.assignedByEmail = currentUser.email; }
     f.notifyAssignee = f.assignee !== DEFAULT_PENDING_ASSIGNEE && (f.assigneeEmail || '').toLowerCase() !== (currentUser.email || '').toLowerCase();
+  }
+  const newCat = $('drwCategorySelect').value, oldCat = extractChoice(t.Category || '');
+  if (newCat && newCat !== oldCat) {
+    f.category = newCat;
+    const d = plainDetail(t);
+    f.detail = /^ITD Service Category:/m.test(d) ? d.replace(/^ITD Service Category:.*$/m, `ITD Service Category: ${newCat}`) : d;
+    lines.push(`Category: ${oldCat || '-'} → ${newCat}`);
   }
   lines.push(`Assigned To: ${assigneeText(f.assignee)}`);
   if (f.remarks) lines.push(`Remarks: "${f.remarks}"`);

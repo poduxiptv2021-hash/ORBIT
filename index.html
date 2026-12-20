@@ -3059,7 +3059,7 @@ async function handleNewTicketSubmit(e) {
 
   if (cat === 'Device Management' && $('formDeviceItem')) {
     const dev = $('formDeviceItem').value === 'Other' ? ($('formDeviceOther').value.trim() || 'Other') : $('formDeviceItem').value;
-    extraLines.push(`Device Item (Pecahan): ${dev}`);
+    extraLines.push(`Device Item: ${dev}`);
     if ($('formDeviceAsset').value.trim()) extraLines.push(`Asset Tag / Serial No.: ${$('formDeviceAsset').value.trim()}`);
   } else if ((cat === 'Software Support' || serviceDetail.includes('Install/Uninstall software')) && $('formSoftwareItem')) {
     const sw = $('formSoftwareItem').value === 'Other' ? ($('formSoftwareOther').value.trim() || 'Other') : $('formSoftwareItem').value;

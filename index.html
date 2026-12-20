@@ -2773,7 +2773,7 @@ async function saveTicketChangesFromDrawer() {
   if (changed) {
     if (f.assignee === DEFAULT_PENDING_ASSIGNEE) { f.assignedBy = ''; f.assignedByEmail = ''; }
     else if (f.assignedBy === undefined) { f.assignedBy = currentUser.name; f.assignedByEmail = currentUser.email; }
-    f.notifyAssignee = f.assignee !== DEFAULT_PENDING_ASSIGNEE && (f.assigneeEmail || '').toLowerCase() !== (currentUser.email || '').toLowerCase();
+    f.notifyAssignee = f.assignee !== DEFAULT_PENDING_ASSIGNEE && Boolean((f.assigneeEmail || '').trim());
   }
   const newCat = $('drwCategorySelect').value, oldCat = extractChoice(t.Category || '');
   if (newCat && newCat !== oldCat) {

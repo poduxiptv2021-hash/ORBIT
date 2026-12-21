@@ -773,6 +773,11 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
   .topbar nav[aria-label="Main (mobile)"]{display:none!important}
 }
 
+
+.obf-toggle{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--c-line);border-radius:14px;background:var(--c-bg);font-size:13px;font-weight:600;color:var(--c-body);cursor:pointer}
+.obf-toggle input{width:16px;height:16px;accent-color:var(--c-primary)}
+.obf-note{margin-top:8px;font-size:12px;line-height:1.5;color:var(--c-soft)}
+.ob-chip{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;font-size:10px;font-weight:700;background:var(--c-tint);color:var(--c-primary);border:1px solid var(--c-line);vertical-align:middle;white-space:nowrap}
 </style>
 </head>
 <body class="min-h-screen">
@@ -1190,6 +1195,19 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
           </div>
         </section>
         <section class="fsec">
+          <h4 class="fsec-title">On behalf of someone else <span class="fsec-opt">optional</span></h4>
+          <label class="obf-toggle"><input type="checkbox" id="formOnBehalf" onchange="toggleOnBehalf()"> I am submitting this request for another person</label>
+          <div id="onBehalfBox" class="hidden" style="margin-top:12px">
+            <div class="fgrid fgrid-3 fsec-box">
+              <div><label class="lbl">Their name <span class="text-[var(--c-orange)]">*</span></label><input id="obName" type="text" class="inp" list="obNames" placeholder="Search staff or type a name" autocomplete="off" oninput="obPick('name')"></div>
+              <div><label class="lbl">Their email <span class="text-[var(--c-orange)]">*</span></label><input id="obEmail" type="email" class="inp font-mono" list="obEmails" placeholder="name@company.com" autocomplete="off" oninput="obPick('email')"></div>
+              <div><label class="lbl">Their department <span class="fsec-opt">optional</span></label><input id="obDept" type="text" class="inp" placeholder="e.g. Finance Department"></div>
+            </div>
+            <p class="obf-note">The ticket stays under your name, so you will get the updates and confirm when it is resolved. ITD will see who it is for.</p>
+          </div>
+          <datalist id="obNames"></datalist><datalist id="obEmails"></datalist>
+        </section>
+        <section class="fsec">
           <h4 class="fsec-title">Service</h4>
           <div class="fgrid">
             <div><label class="lbl">ITD Service Category <span class="text-[var(--c-orange)]">*</span></label><select id="formCategory" required class="inp" onchange="onItdCategoryChange()"></select></div>
@@ -1245,6 +1263,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Department</span><span id="drwDepartment" class="font-sub-medium">Dept</span></div>
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Category<span id="drwCategoryTag" class="hidden normal-case text-[var(--c-primary)] font-bold"> · IT can edit</span></span><span id="drwCategory" class="font-sub-medium">Cat</span><select id="drwCategorySelect" class="inp hidden mt-1" aria-label="Category (IT only)" onchange="onDrawerCategoryChange()"></select><button type="button" id="drwCategorySave" onclick="saveCategoryOnly()" class="hidden mt-1.5 px-3 py-1.5 rounded-lg border border-[var(--c-primary)] text-[var(--c-primary)] text-[11px] font-sub-medium hover:bg-[var(--c-tint)]">Save category</button></div>
         <div><span class="text-[var(--c-soft)] block uppercase text-[9px]">Priority</span><span id="drwPriority" class="font-sub-medium">Priority</span></div>
+        <div id="drwOnBehalfWrap" class="col-span-2 hidden"><span class="text-[var(--c-soft)] block uppercase text-[9px]">Requested on behalf of</span><span id="drwOnBehalf" class="font-sub-medium"></span></div>
         <div class="col-span-2"><span class="text-[var(--c-soft)] block uppercase text-[9px]">Assigned to</span><span id="drwAssignedTo" class="font-sub-medium">-</span></div>
       </div>
 
@@ -1717,6 +1736,23 @@ async function fetchOutlookProfile() {
   } catch (err) { return { department: '', jobTitle: '' }; }
 }
 
+/* Real mailbox address for the signed-in account.
+   Members: their UPN (unchanged). Invited guests (B2B): Entra can report a long
+   "name_partner.com#EXT#@tenant.onmicrosoft.com" username, so prefer the real email claim
+   and, as a last resort, rebuild the address from the #EXT# form. */
+function loginEmail(acc, claims) {
+  acc = acc || {}; claims = claims || {};
+  const cands = [acc.username, claims.preferred_username, claims.email, claims.upn].map(x => String(x || '').toLowerCase().trim()).filter(Boolean);
+  const real = cands.find(x => x.includes('@') && !x.includes('#ext#'));
+  if (real) return real;
+  const ext = cands.find(x => x.includes('#ext#'));
+  if (ext) {
+    const left = ext.split('#ext#')[0], i = left.lastIndexOf('_');
+    if (i > 0) return left.slice(0, i) + '@' + left.slice(i + 1);
+  }
+  return cands[0] || '';
+}
+
 async function startSSO() {
   // Microsoft 365 sign-in works independently from Power Automate.
   if (!msalApp) { showToast('MSAL library is not initialized or invalid Client ID.', 'error'); return; }
@@ -1758,7 +1794,7 @@ function logout() {
 function setSession(u, rows, usersListFromSP, rawData = {}) {
   const acc = (msalApp && (msalApp.getActiveAccount() || msalApp.getAllAccounts()[0])) || {};
   const claims = acc.idTokenClaims || {};
-  const msalEmail = (acc.username || claims.preferred_username || claims.email || '').toLowerCase().trim();
+  const msalEmail = loginEmail(acc, claims);
   const msalName = acc.name || claims.name || (msalEmail ? msalEmail.split('@')[0] : 'User');
 
   if (Array.isArray(usersListFromSP)) orbitUsersStore = usersListFromSP.map(normalizeOrbitUser);
@@ -1879,7 +1915,7 @@ async function sendTicketNotification(payload) {
 async function loadSession(manual) {
   const acc = (msalApp && (msalApp.getActiveAccount() || msalApp.getAllAccounts()[0])) || {};
   const claims = acc.idTokenClaims || {};
-  const msalEmail = acc.username || claims.preferred_username || claims.email || '';
+  const msalEmail = loginEmail(acc, claims);
   const msalName = acc.name || claims.name || '';
   const outlookProfile = await fetchOutlookProfile();
 
@@ -2368,7 +2404,7 @@ function ticketRowHTML(t, dept) {
   return `
       <tr onclick="openTicketDrawer('${esc(t.TicketID)}')" class="hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
         <td class="py-3.5 px-4 font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(t.TicketID)}</td>
-        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
+        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${onBehalfOf(t) ? ` <span class="ob-chip" title="Requested on behalf of ${esc(onBehalfOf(t))}">On behalf</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
         <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
         
@@ -2500,6 +2536,7 @@ function renderDrawer() {
   $('drwStatusBadge').innerHTML = statusBadge(status);
   $('drwRequester').textContent = `${t.RequesterName} (${t.RequesterEmail})`;
   $('drwDepartment').textContent = extractChoice(t.Department);
+  const obf = onBehalfOf(t); $('drwOnBehalfWrap').classList.toggle('hidden', !obf); $('drwOnBehalf').textContent = obf;
   $('drwCategory').textContent = t.Category;
   $('drwPriority').textContent = t.Priority;
   $('drwAssignedTo').textContent = assigneeText(assignee);
@@ -3039,9 +3076,40 @@ function openNewTicketModal(prefill) {
     $('formCategory').value = prefill.category;
     onItdCategoryChange();
   }
+  resetOnBehalf();
   mountAttach('ticket', 'ntAttach');
   $('modalNewTicket').classList.remove('hidden');
   $('formSubject').focus();
+}
+
+/* ---------- Request on behalf of someone else (optional, every category) ---------- */
+function resetOnBehalf() {
+  $('formOnBehalf').checked = false;
+  ['obName', 'obEmail', 'obDept'].forEach(id => { $(id).value = ''; });
+  toggleOnBehalf();
+  const act = (typeof orbitUsersStore !== 'undefined' ? orbitUsersStore : []).filter(u => u.active !== false && u.email);
+  $('obNames').innerHTML = act.map(u => `<option value="${esc(u.name)}">${esc(u.email)}</option>`).join('');
+  $('obEmails').innerHTML = act.map(u => `<option value="${esc(u.email)}">${esc(u.name)}</option>`).join('');
+}
+function toggleOnBehalf() {
+  const on = $('formOnBehalf').checked;
+  $('onBehalfBox').classList.toggle('hidden', !on);
+  $('obName').required = on; $('obEmail').required = on;
+  if (on) $('obName').focus();
+}
+function obPick(kind) {
+  const list = (typeof orbitUsersStore !== 'undefined' ? orbitUsersStore : []);
+  const v = $(kind === 'name' ? 'obName' : 'obEmail').value.trim().toLowerCase();
+  const u = list.find(x => kind === 'name' ? String(x.name || '').toLowerCase() === v : String(x.email || '').toLowerCase() === v);
+  if (!u) return;
+  $('obName').value = u.name || $('obName').value;
+  $('obEmail').value = u.email || $('obEmail').value;
+  if (u.department && !$('obDept').value.trim()) $('obDept').value = extractChoice(u.department);
+}
+/* Reads the "Requested on behalf of: Name (email)" line saved in the ticket details */
+function onBehalfOf(t) {
+  const m = String((t && t.Detail) || '').match(/^Requested on behalf of:\s*(.+)$/m);
+  return m ? m[1].trim() : '';
 }
 
 async function handleNewTicketSubmit(e) {
@@ -3053,6 +3121,17 @@ async function handleNewTicketSubmit(e) {
   const serviceDetail = $('formServiceDetail').value;
 
   const extraLines = [`ITD Service Category: ${cat}`, `ITD Service Detail: ${serviceDetail}`];
+  /* optional: on behalf of someone else (works for every category) */
+  const onBehalf = $('formOnBehalf').checked;
+  const obName = onBehalf ? $('obName').value.trim() : '';
+  const obEmail = onBehalf ? $('obEmail').value.trim().toLowerCase() : '';
+  const obDept = onBehalf ? $('obDept').value.trim() : '';
+  if (onBehalf) {
+    if (!obName || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(obEmail)) { showToast('Enter the name and a valid email of the person you are requesting for.', 'error'); btn.disabled = false; btn.textContent = 'Submit Request'; return; }
+    if (obEmail === String($('formReqEmail').value || '').trim().toLowerCase()) { showToast('That is your own email. Untick "on behalf" if the request is for you.', 'error'); btn.disabled = false; btn.textContent = 'Submit Request'; return; }
+    extraLines.push(`Requested on behalf of: ${obName} (${obEmail})`);
+    if (obDept) extraLines.push(`Beneficiary Department: ${obDept}`);
+  }
   let approvalRequired = false;
   let managerName = '';
   let managerEmail = '';
@@ -3075,13 +3154,14 @@ async function handleNewTicketSubmit(e) {
   }
 
   const fullDetailText = `${extraLines.join('\n')}\n\nDescription:\n${$('formDetail').value.trim()}`;
-  const tr = initialTrail(`ITD Support Request Created by ${$('formReqName').value.trim()}${approvalRequired ? ' (Pending Manager Approval)' : ''}`, approvalRequired ? 'Pending' : 'Open');
+  const tr = initialTrail(`ITD Support Request Created by ${$('formReqName').value.trim()}${onBehalf ? ` on behalf of ${obName}` : ''}${approvalRequired ? ' (Pending Manager Approval)' : ''}`, approvalRequired ? 'Pending' : 'Open');
   const payload = {
     action: 'create', requesterName: $('formReqName').value.trim(), requesterEmail: $('formReqEmail').value.trim(),
     subject: $('formSubject').value.trim(), category: cat, serviceDetail, priority: $('formPriority').value,
     department: $('formDept').value, detail: detailWithLinks(fullDetailText, links),
     status: approvalRequired ? 'Pending' : 'Open',
     approvalRequired, managerName, managerEmail,
+    onBehalf, onBehalfName: obName, onBehalfEmail: obEmail, onBehalfDepartment: obDept,
     attachmentLinks: links, attachments: links.join('\n'),
     assignee: DEFAULT_PENDING_ASSIGNEE, assignedTo: DEFAULT_PENDING_ASSIGNEE, assigneeEmail: '', assignedBy: '', assignBy: '',
     submittedAt: tr.at, createdIso: new Date().toISOString(), auditTrail: tr.serialized, trail: tr.trail

@@ -841,6 +841,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
           <div id="menuJobTitle" class="text-[var(--c-soft)]"></div>
           <div id="menuEmail" class="font-mono text-[var(--c-soft)] break-all"></div>
           <div id="menuDept" class="text-[var(--c-soft)]"></div>
+          <button id="menuChangePwd" onclick="openExtPwd();toggleUserDropdown()" class="hidden w-full mt-2 px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium text-left hover:border-[var(--c-primary)]">Change password</button>
           <div class="pt-2 mt-2 border-t border-[var(--c-line)] flex gap-2">
             <button onclick="loadSession(true);toggleUserDropdown()" class="flex-1 px-3 py-1.5 rounded-lg border border-[var(--c-line)] font-sub-medium hover:border-[var(--c-primary)]">Refresh</button>
             <button onclick="logout()" class="flex-1 px-3 py-1.5 rounded-lg border border-[#e3b3ae] text-[#b42318] font-sub-medium">Sign out</button>
@@ -907,7 +908,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <div class="si-or"><span>or</span></div>
         <button type="button" onclick="openExtLogin()" class="si-btn si-btn-alt">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          <span>External sign-in (email code)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          <span>External sign-in (email &amp; password)</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
         </button>
         <p class="si-ext-hint">For approved partners and contractors without a PHB Microsoft 365 account.</p>
         <ul class="si-links">
@@ -1133,7 +1134,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       </button>
       <button onclick="openExtLogin()" class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-2xl border border-dashed border-[var(--c-line)] font-sub-medium text-sm text-[var(--c-body)] hover:border-[var(--c-primary)] hover:text-[var(--c-primary)]">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-        External sign-in (email code)
+        External sign-in (email &amp; password)
       </button>
       <div id="demoRoleSelectorArea" class="hidden pt-3 border-t border-[var(--c-line)]">
         <label class="block text-[10px] font-mono uppercase tracking-wider text-[var(--c-soft)] mb-2">Loaded ORBITUsers accounts</label>
@@ -1152,23 +1153,37 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <button onclick="closeModal('modalExtLogin')" class="absolute top-4 right-4 text-white/80 hover:text-white p-1" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
       <p class="text-[11px] font-mono uppercase tracking-widest text-white/85 mb-1">ORBIT</p>
       <h2 class="text-2xl font-title-extrabold">External sign-in</h2>
-      <p class="text-xs text-white/90 mt-1">For approved partners and contractors who do not use a PHB Microsoft 365 account.</p>
+      <p class="text-xs text-white/90 mt-1">Sign in with your email and password. For approved partners and contractors who do not use a PHB Microsoft 365 account.</p>
     </div>
     <div class="p-6 space-y-4">
       <div id="extNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">External sign-in is not switched on yet. ITD still needs to add the three flow links in <code class="font-mono">CONFIG.flows</code> (extRequest, extSendCode, extVerify).</div>
-      <div id="extStep_email">
-        <label class="lbl">Your approved email address</label>
-        <input id="extEmail" type="email" class="inp" placeholder="name@yourcompany.com" autocomplete="email" onkeydown="if(event.key==='Enter'){event.preventDefault();extSendCode()}">
-        <button id="extSendBtn" type="button" onclick="extSendCode()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Email me a sign-in code</button>
-        <p class="text-xs text-[var(--c-soft)] mt-3">No access yet? <button type="button" class="font-sub-medium text-[var(--c-primary)] underline" onclick="$('extReqEmail').value=$('extEmail').value;extShowStep('request')">Request access</button></p>
+      <div id="extStep_login">
+        <label class="lbl">Email</label>
+        <input id="extEmail" type="email" class="inp" placeholder="name@yourcompany.com" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();$('extPass').focus()}">
+        <div class="flex items-center justify-between mt-3"><label class="lbl" style="margin:0">Password</label><button type="button" class="text-[11px] text-[var(--c-soft)] underline" onclick="extTogglePw('extPass')">Show / hide</button></div>
+        <input id="extPass" type="password" class="inp" autocomplete="current-password" onkeydown="if(event.key==='Enter'){event.preventDefault();extSignIn()}">
+        <label class="flex items-start gap-2 mt-3 text-xs text-[var(--c-soft)] cursor-pointer"><input type="checkbox" id="extRememberLogin" checked class="mt-0.5" style="accent-color:var(--c-primary)"><span>Keep me signed in on this device for <span class="extRememberDays">30</span> days. <b>Untick this on a shared computer.</b></span></label>
+        <button id="extLoginBtn" type="button" onclick="extSignIn()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Sign in</button>
+        <div class="flex justify-between text-xs mt-3"><button type="button" class="font-sub-medium text-[var(--c-primary)] underline" onclick="$('extForgotEmail').value=$('extEmail').value;extShowStep('forgot')">First time, or forgot password?</button><button type="button" class="text-[var(--c-soft)] underline" onclick="$('extReqEmail').value=$('extEmail').value;extShowStep('request')">Request access</button></div>
       </div>
-      <div id="extStep_code" class="hidden">
-        <p class="text-sm">We emailed a 6-digit code to <b id="extEmailShown"></b>. It expires in 10 minutes.</p>
+      <div id="extStep_forgot" class="hidden">
+        <p class="text-sm">Enter your approved email. We will send a 6-digit setup code so you can choose a new password.</p>
+        <label class="lbl mt-3">Approved email</label>
+        <input id="extForgotEmail" type="email" class="inp" placeholder="name@yourcompany.com" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();extSendSetupCode()}">
+        <button id="extForgotBtn" type="button" onclick="extSendSetupCode()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Email me a setup code</button>
+        <button type="button" class="mt-3 w-full text-center text-xs text-[var(--c-soft)] underline" onclick="extShowStep('login')">Back to sign-in</button>
+      </div>
+      <div id="extStep_setup" class="hidden">
+        <p class="text-sm">If <b id="extEmailShown"></b> is approved, we emailed a 6-digit code. It expires in 10 minutes. Check your junk folder too.</p>
         <label class="lbl mt-3">6-digit code</label>
-        <input id="extCode" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" class="inp font-mono text-center tracking-[.4em] text-lg" placeholder="000000" onkeydown="if(event.key==='Enter'){event.preventDefault();extVerify()}">
-        <label class="flex items-start gap-2 mt-3 text-xs text-[var(--c-soft)] cursor-pointer"><input type="checkbox" id="extRemember" checked class="mt-0.5" style="accent-color:var(--c-primary)"><span>Keep me signed in on this device for <span id="extRememberDays">30</span> days. <b>Untick this on a shared computer.</b></span></label>
-        <button id="extVerifyBtn" type="button" onclick="extVerify()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Verify and sign in</button>
-        <div class="flex justify-between text-xs mt-3"><button type="button" class="text-[var(--c-soft)] underline" onclick="extShowStep('email')">Use a different email</button><button type="button" class="text-[var(--c-primary)] font-sub-medium underline" onclick="extSendCode(true)">Resend code</button></div>
+        <input id="extSetCode" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" class="inp font-mono text-center tracking-[.4em] text-lg" placeholder="000000">
+        <div class="flex items-center justify-between mt-3"><label class="lbl" style="margin:0">New password</label><button type="button" class="text-[11px] text-[var(--c-soft)] underline" onclick="extTogglePw('extNewPass');extTogglePw('extNewPass2')">Show / hide</button></div>
+        <input id="extNewPass" type="password" class="inp" autocomplete="new-password" placeholder="At least 10 characters, with a letter and a number">
+        <label class="lbl mt-3">Confirm new password</label>
+        <input id="extNewPass2" type="password" class="inp" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();extSetPassword()}">
+        <label class="flex items-start gap-2 mt-3 text-xs text-[var(--c-soft)] cursor-pointer"><input type="checkbox" id="extRememberSetup" checked class="mt-0.5" style="accent-color:var(--c-primary)"><span>Keep me signed in on this device for <span class="extRememberDays">30</span> days. <b>Untick this on a shared computer.</b></span></label>
+        <button id="extSetBtn" type="button" onclick="extSetPassword()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Set password and sign in</button>
+        <div class="flex justify-between text-xs mt-3"><button type="button" class="text-[var(--c-soft)] underline" onclick="extShowStep('forgot')">Use a different email</button><button type="button" class="text-[var(--c-primary)] font-sub-medium underline" onclick="extSendSetupCode(true)">Resend code</button></div>
       </div>
       <div id="extStep_request" class="hidden space-y-3">
         <p class="text-sm">Tell us who you are. ITD will review your request and email you when you are approved.</p>
@@ -1178,14 +1193,28 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <div><label class="lbl">Why do you need access?</label><textarea id="extReqWhy" rows="3" class="inp" placeholder="e.g. Contractor working with the IT team on Project X until Dec 2027"></textarea></div>
         <button id="extReqBtn" type="button" onclick="extRequestAccess()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Send request</button>
         <button id="extMailBtn" type="button" onclick="extRequestByEmail()" class="hidden w-full px-4 py-3 rounded-2xl border border-[var(--c-line)] text-[var(--c-body)] font-sub-medium text-sm hover:border-[var(--c-primary)]">Send these details by email instead</button>
-        <button type="button" class="w-full text-center text-xs text-[var(--c-soft)] underline" onclick="extShowStep('email')">Back to sign-in</button>
+        <button type="button" class="w-full text-center text-xs text-[var(--c-soft)] underline" onclick="extShowStep('login')">Back to sign-in</button>
       </div>
       <div id="extStep_done" class="hidden text-center py-4">
         <div class="mx-auto w-12 h-12 rounded-full bg-[var(--c-tint)] text-[var(--c-primary)] flex items-center justify-center mb-3"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
         <p class="font-sub-medium">Request sent</p>
-        <p class="text-sm text-[var(--c-soft)] mt-1">ITD will review it and email you once you are approved. Then come back here and sign in with an email code.</p>
-        <button type="button" class="mt-4 px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="extShowStep('email')">Back to sign-in</button>
+        <p class="text-sm text-[var(--c-soft)] mt-1">ITD will review it and email you once you are approved. Then come back here, choose "First time, or forgot password?" and set your own password.</p>
+        <button type="button" class="mt-4 px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="extShowStep('login')">Back to sign-in</button>
       </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== EXTERNAL USER: CHANGE PASSWORD ==================== -->
+<div id="modalExtPwd" class="layer fixed inset-0 hidden flex items-center justify-center p-4 bg-black/45" onclick="if(event.target===this)closeModal('modalExtPwd')">
+  <div class="max-w-md w-full card overflow-hidden shadow-2xl">
+    <div class="p-5 border-b border-[var(--c-line)] flex items-center justify-between"><h2 class="text-lg font-title-extrabold">Change password</h2><button onclick="closeModal('modalExtPwd')" class="text-[var(--c-soft)] hover:text-[var(--c-primary)]" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button></div>
+    <div class="p-5 space-y-3">
+      <div><label class="lbl">Current password</label><input id="extCurPass" type="password" class="inp" autocomplete="current-password"></div>
+      <div><label class="lbl">New password</label><input id="extPwd1" type="password" class="inp" autocomplete="new-password" placeholder="At least 10 characters, with a letter and a number"></div>
+      <div><label class="lbl">Confirm new password</label><input id="extPwd2" type="password" class="inp" autocomplete="new-password" onkeydown="if(event.key==='Enter'){event.preventDefault();extChangePassword()}"></div>
+      <button id="extPwdBtn" type="button" onclick="extChangePassword()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Change password</button>
     </div>
   </div>
 </div>
@@ -1429,10 +1458,10 @@ const CONFIG = {
   },
   /* Power Automate (HTTP request trigger) flows */
   flows: {
-    load: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/27/workflows/647b4c15d13243ab893867caa84321ab/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=h1q-y_Tjo8hfpiyYj_-5j7DBAP6_aXkqa0pIZflVtqo',
-    create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/8d5f078c021c48a8bba7fd9e7bd5717b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=WlA-ObbhIQEzC9pMbokkIM922LnLOaH7GWc3mpENNF4',
+    load: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/eaf49b60f83e47d48d86407219ecb944/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9k6JGlDLpEgdR2BwpTi5PqgKyM-NL7E_S80pIrO4Cmk',
+    create: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/11/workflows/9bb69e06bbda4b6c80a2d1670a89de05/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=KDbFdzw_1aY-1p5uPJ-UhtD7JCAfn9d_F_wmzKJule0',
     save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/01/workflows/eb61e2c74bb64ddc829c58e048b1e054/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R39p07RJLqVOr7jUAdd1fpNImxnOqiykaYPmb4TMHl0',
-    notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/99d00d523ffa4c4298fdfd5904622672/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U5xw98YJy5CrrPCECUtA-VFsbDiF8qoU2JjGEfHlpmw',
+    notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/26/workflows/2ece387695584e40b7ab291f83fd67b8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U-lpNp1C-dR54r9R_USBFFapChNomovLGOQNU16xrPg',
     form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c',          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
     /* External (non-Microsoft) sign-in. Leave empty until the three flows in the setup guide exist.
        extRequest  = "Request access" form -> SharePoint list ORBIT External Access Requests
@@ -1836,52 +1865,106 @@ function loginEmail(acc, claims) {
 /* ==================== EXTERNAL (NON-MICROSOFT) SIGN-IN ==================== */
 function extConfigured() { return !!((CONFIG.flows.extSendCode || '').trim() && (CONFIG.flows.extVerify || '').trim()); }
 function extShowStep(step) {
-  ['email', 'code', 'request', 'done'].forEach(x => $('extStep_' + x).classList.toggle('hidden', x !== step));
+  ['login', 'forgot', 'setup', 'request', 'done'].forEach(x => $('extStep_' + x).classList.toggle('hidden', x !== step));
   if (step === 'request') $('extMailBtn').classList.toggle('hidden', !(CONFIG.extAccessEmail || '').trim());
+  const f = { login: 'extEmail', forgot: 'extForgotEmail', setup: 'extSetCode' }[step];
+  if (f && $(f)) setTimeout(() => $(f).focus(), 50);
 }
 function openExtLogin() {
   closeModal('loginScreen');
   $('extNotConfigured').classList.toggle('hidden', extConfigured());
-  extShowStep('email');
-  $('extRememberDays').textContent = CONFIG.extRememberDays || 30;
+  document.querySelectorAll('.extRememberDays').forEach(e => { e.textContent = CONFIG.extRememberDays || 30; });
   try { const last = localStorage.getItem('orbitExtEmail'); if (last && !$('extEmail').value) $('extEmail').value = last; } catch (e) {}
+  extShowStep('login');
   $('modalExtLogin').classList.remove('hidden');
-  $('extEmail').focus();
 }
 const _extEmailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-async function extSendCode(resend) {
-  const email = ($('extEmail').value || '').trim().toLowerCase();
+const _extPwOk = pw => pw.length >= 10 && /[A-Za-z]/.test(pw) && /\d/.test(pw);
+function extTogglePw(id) { const el = $(id); if (el) el.type = el.type === 'password' ? 'text' : 'password'; }
+
+/* The password never leaves this page. Only a one-way PBKDF2-SHA256 value ("proof") is sent to the flows and kept in SharePoint. */
+async function extProof(email, password) {
+  if (!(window.crypto && crypto.subtle)) throw new Error('This browser cannot sign in securely. Please use an up-to-date browser over https.');
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode('orbit-ext:v1:' + email.toLowerCase().trim()), iterations: 150000 }, key, 256);
+  return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function extFinishSignIn(r, email, remember, days) {
+  const exp = typeof r.expiresAt === 'number' ? r.expiresAt : (Date.parse(r.expiresAt) || (Date.now() + (remember ? days * 864e5 : 8 * 3600 * 1000)));
+  const u = r.user || {};
+  extSession = { token: r.token, email, name: r.name || u.name || email.split('@')[0], org: r.organisation || u.department || '', expires: exp, remember };
+  _extEnded = false;
+  /* remembered = kept on this device (localStorage); otherwise only until the browser is closed */
+  try { (remember ? localStorage : sessionStorage).setItem(EXT_SESSION_KEY, JSON.stringify(extSession)); (remember ? sessionStorage : localStorage).removeItem(EXT_SESSION_KEY); localStorage.setItem('orbitExtEmail', email); } catch (e) {}
+  closeModal('modalExtLogin');
+  await loadSession();
+}
+function _extBusy(id, on, label) { const b = $(id); if (!b) return ''; if (on) { b._old = b.textContent; b.textContent = label; b.disabled = true; } else { b.disabled = false; if (b._old) b.textContent = b._old; } }
+
+async function extSignIn() {
+  const email = ($('extEmail').value || '').trim().toLowerCase(), pw = $('extPass').value;
+  if (!_extEmailOk(email) || !pw) { showToast('Enter your email and password.', 'error'); return; }
+  if (!extConfigured()) { showToast('External sign-in is not switched on yet. Please contact ITD.', 'error'); return; }
+  _extBusy('extLoginBtn', true, 'Signing in…');
+  try {
+    const remember = $('extRememberLogin').checked, days = Number(CONFIG.extRememberDays) || 30;
+    const proof = await extProof(email, pw);
+    const r = await callPublicFlow(CONFIG.flows.extVerify, { action: 'ext_login', email, proof, remember, rememberDays: days });
+    $('extPass').value = '';
+    if (!r || !r.ok || !r.token) showToast((r && r.message) || 'Email or password is not correct.', 'error');
+    else await extFinishSignIn(r, email, remember, days);
+  } catch (e) { showToast('Could not sign in: ' + e.message, 'error'); }
+  _extBusy('extLoginBtn', false);
+}
+async function extSendSetupCode(resend) {
+  const email = (resend ? $('extEmailShown').textContent : $('extForgotEmail').value || '').trim().toLowerCase();
   if (!_extEmailOk(email)) { showToast('Enter the email address you were approved with.', 'error'); return; }
   if (!extConfigured()) { showToast('External sign-in is not switched on yet. Please contact ITD.', 'error'); return; }
-  const btn = $('extSendBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Sending…';
+  _extBusy('extForgotBtn', true, 'Sending…');
   try {
-    await callPublicFlow(CONFIG.flows.extSendCode, { action: 'ext_send_code', email });
-    $('extEmailShown').textContent = email; $('extCode').value = ''; extShowStep('code'); $('extCode').focus();
-    showToast(resend ? 'A new code was sent.' : 'If this email is approved, a 6-digit code is on its way. Check your junk folder too.', 'info');
+    await callPublicFlow(CONFIG.flows.extSendCode, { action: 'ext_send_code', purpose: 'setup', email });
+    $('extEmailShown').textContent = email; $('extSetCode').value = ''; $('extNewPass').value = ''; $('extNewPass2').value = '';
+    extShowStep('setup');
+    showToast(resend ? 'A new code was sent.' : 'If this email is approved, a 6-digit code is on its way.', 'info');
   } catch (e) { showToast('Could not send the code: ' + e.message, 'error'); }
-  btn.disabled = false; btn.textContent = old;
+  _extBusy('extForgotBtn', false);
 }
-async function extVerify() {
+async function extSetPassword() {
   const email = ($('extEmailShown').textContent || '').trim().toLowerCase();
-  const code = ($('extCode').value || '').replace(/\s+/g, '');
+  const code = ($('extSetCode').value || '').replace(/\s+/g, ''), pw = $('extNewPass').value, pw2 = $('extNewPass2').value;
   if (!/^\d{6}$/.test(code)) { showToast('Enter the 6-digit code from your email.', 'error'); return; }
-  const btn = $('extVerifyBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Checking…';
+  if (!_extPwOk(pw)) { showToast('Use at least 10 characters, with at least one letter and one number.', 'error'); return; }
+  if (pw !== pw2) { showToast('The two passwords do not match.', 'error'); return; }
+  _extBusy('extSetBtn', true, 'Saving…');
   try {
-    const remember = $('extRemember').checked, days = Number(CONFIG.extRememberDays) || 30;
-    const r = await callPublicFlow(CONFIG.flows.extVerify, { action: 'ext_verify', email, code, remember, rememberDays: days });
-    if (!r || !r.ok || !r.token) { showToast((r && r.message) || 'That code is not valid or has expired.', 'error'); }
-    else {
-      const exp = typeof r.expiresAt === 'number' ? r.expiresAt : (Date.parse(r.expiresAt) || (Date.now() + (remember ? days * 864e5 : 8 * 3600 * 1000)));
-      const u = r.user || {};
-      extSession = { token: r.token, email, name: r.name || u.name || email.split('@')[0], org: r.organisation || u.department || '', expires: exp, remember };
-      /* remembered = kept on this device (localStorage); otherwise only until the browser is closed */
-      try { (remember ? localStorage : sessionStorage).setItem(EXT_SESSION_KEY, JSON.stringify(extSession)); (remember ? sessionStorage : localStorage).removeItem(EXT_SESSION_KEY); localStorage.setItem('orbitExtEmail', email); } catch (e) {}
-      closeModal('modalExtLogin');
-      await loadSession();
-    }
-  } catch (e) { showToast('Could not verify the code: ' + e.message, 'error'); }
-  btn.disabled = false; btn.textContent = old;
+    const remember = $('extRememberSetup').checked, days = Number(CONFIG.extRememberDays) || 30;
+    const proof = await extProof(email, pw);
+    const r = await callPublicFlow(CONFIG.flows.extVerify, { action: 'ext_set_password', email, code, proof, remember, rememberDays: days });
+    $('extNewPass').value = ''; $('extNewPass2').value = '';
+    if (!r || !r.ok || !r.token) showToast((r && r.message) || 'That code is not valid or has expired.', 'error');
+    else { showToast('Password set. You are signed in.', 'info'); await extFinishSignIn(r, email, remember, days); }
+  } catch (e) { showToast('Could not set the password: ' + e.message, 'error'); }
+  _extBusy('extSetBtn', false);
 }
+function openExtPwd() { if (!extSession) return; ['extCurPass', 'extPwd1', 'extPwd2'].forEach(id => { $(id).value = ''; }); $('modalExtPwd').classList.remove('hidden'); $('extCurPass').focus(); }
+async function extChangePassword() {
+  if (!extSession) return;
+  const cur = $('extCurPass').value, p1 = $('extPwd1').value, p2 = $('extPwd2').value;
+  if (!cur) { showToast('Enter your current password.', 'error'); return; }
+  if (!_extPwOk(p1)) { showToast('Use at least 10 characters, with at least one letter and one number.', 'error'); return; }
+  if (p1 !== p2) { showToast('The two new passwords do not match.', 'error'); return; }
+  if (p1 === cur) { showToast('Choose a password different from the current one.', 'error'); return; }
+  _extBusy('extPwdBtn', true, 'Saving…');
+  try {
+    const email = extSession.email;
+    const r = await callFlow(CONFIG.flows.extVerify, { action: 'ext_change_password', email, proof: await extProof(email, cur), newProof: await extProof(email, p1) });
+    if (r && r.ok) { closeModal('modalExtPwd'); showToast('Password changed.', 'info'); }
+    else showToast((r && r.message) || 'Current password is not correct.', 'error');
+  } catch (e) { showToast('Could not change the password: ' + e.message, 'error'); }
+  _extBusy('extPwdBtn', false);
+}
+
 async function extRequestAccess() {
   const name = $('extReqName').value.trim(), email = $('extReqEmail').value.trim().toLowerCase(), org = $('extReqOrg').value.trim(), why = $('extReqWhy').value.trim();
   if (!name || !_extEmailOk(email) || !org || why.length < 5) { showToast('Please fill in your name, email, organisation and the reason for access.', 'error'); return; }
@@ -2042,6 +2125,7 @@ function setSession(u, rows, usersListFromSP, rawData = {}) {
   $('menuName').textContent = currentUser.name;
   $('menuJobTitle').textContent = currentUser.jobTitle ? `Title: ${currentUser.jobTitle}` : '';
   $('menuEmail').textContent = currentUser.email || 'No email returned';
+  $('menuChangePwd').classList.toggle('hidden', !extSession);
   $('menuDept').textContent = 'Department: ' + (currentUser.department || 'General');
 
   closeModal('loginScreen');

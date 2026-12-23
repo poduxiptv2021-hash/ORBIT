@@ -1340,7 +1340,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
               <div><label class="lbl">Their email <span class="text-[var(--c-orange)]">*</span></label><input id="obEmail" type="email" class="inp font-mono" list="obEmails" placeholder="name@company.com" autocomplete="off" oninput="obPick('email')"></div>
               <div><label class="lbl">Their department <span class="fsec-opt">optional</span></label><input id="obDept" type="text" class="inp" placeholder="e.g. Finance Department"></div>
             </div>
-            <p class="obf-note">The ticket stays under your name, so you will get the updates and confirm when it is resolved. ITD will see who it is for.</p>
+            <p class="obf-note">The ticket remains under your name. Both you and the person you raise it for can view updates and confirm or reject closure, subject to verified ORBIT access.</p>
           </div>
           <datalist id="obNames"></datalist><datalist id="obEmails"></datalist>
         </section>
@@ -2568,6 +2568,7 @@ const PROTECTED_TABS = ['tickets', 'kb', 'forms', 'dashboard'];
 
 function isLeader() { return !!currentUser && (currentUser.role === 'hod_it' || currentUser.role === 'it_admin'); }
 function isMine(t) { return !!currentUser && (t.RequesterEmail || '').toLowerCase().trim() === (currentUser.email || '').toLowerCase().trim(); }
+function canRespondToTicket(t) { return isMine(t) || isBeneficiary(t); }
 
 function showTab(t, silent) {
   if (t === 'home') t = currentUser ? 'kb' : 'signin';
@@ -2742,7 +2743,7 @@ function filterAndRenderTickets() {
   $('kpiConfirm').textContent = scoped.filter(t => t.Status === ST_CONFIRM).length;
   $('kpiResolved').textContent = scoped.filter(t => t.Status === 'Resolved').length;
   $('kpiTotal').textContent = scoped.length;
-  const mineWaiting = ticketsStore.filter(t => isMine(t) && t.Status === ST_CONFIRM).length;
+  const mineWaiting = ticketsStore.filter(t => canRespondToTicket(t) && t.Status === ST_CONFIRM).length;
   $('confirmBanner').classList.toggle('hidden', !mineWaiting);
   $('confirmBannerTitle').textContent = mineWaiting === 1 ? '1 ticket is waiting for your confirmation' : `${mineWaiting} tickets are waiting for your confirmation`;
   renderListView(queue);
@@ -2763,7 +2764,7 @@ function collapseAllDepts(on) { collapsedDepts = on ? new Set(queueDeptNames) : 
 function ticketRowHTML(t, dept) {
   const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
   const pending = assignee === DEFAULT_PENDING_ASSIGNEE;
-  const nudge = isMine(t) && t.Status === ST_CONFIRM ? '<span class="ml-2 text-[10px] font-extrabold text-[#0A7C80]">ACTION NEEDED</span>' : '';
+  const nudge = canRespondToTicket(t) && t.Status === ST_CONFIRM ? '<span class="ml-2 text-[10px] font-extrabold text-[#0A7C80]">ACTION NEEDED</span>' : '';
   const links = getTicketLinks(t).length;
   return `
       <tr onclick="openTicketDrawer('${esc(t.TicketID)}')" class="hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
@@ -2891,7 +2892,7 @@ function wasConfirmed(t) {
 function renderDrawer() {
   const t = ticketsStore.find(x => x.TicketID === activeDrawerTicketId);
   if (!t) return;
-  const leader = isLeader(), mine = isMine(t), canAssign = leader;   /* HOD IT and IT Admin: same view, both can assign */
+  const leader = isLeader(), mine = isMine(t), beneficiary = isBeneficiary(t), participant = mine || beneficiary, canAssign = leader;   /* HOD IT and IT Admin: same view, both can assign */
   const status = t.Status || 'Open', resolved = status === 'Resolved', confirming = status === ST_CONFIRM;
   const assignee = normalizeAssignee(t.AssignedTo || t.Assignee);
 
@@ -2918,7 +2919,7 @@ function renderDrawer() {
   /* closure box + requester in-progress update & Teams chat */
   const note = t.ClosureNote || t.Remarks || '';
   let box = '';
-  if (mine && !resolved && !isLeader()) {
+  if (participant && !resolved && !isLeader()) {
     const assigneeEmail = extractChoice(t.AssigneeEmail || '');
     const teamsLink = assigneeEmail
       ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(assigneeEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`
@@ -2934,7 +2935,7 @@ function renderDrawer() {
       </div>
     </div>`;
   }
-  if (confirming && mine) {
+  if (confirming && participant) {
     box = `<div class="cbox ask"><div class="font-title-extrabold text-sm">IT suggests this ticket is resolved</div>
       ${note ? `<div class="mt-1.5 p-2.5 rounded-xl bg-[var(--c-card)] border border-[var(--c-line)] text-[var(--c-body)]"><span class="block text-[9px] uppercase font-bold text-[var(--c-soft)]">Resolution note from IT</span>${esc(note)}</div>` : ''}
       <textarea id="drwReject" rows="2" class="inp mt-3" placeholder="Not fixed? Tell IT what is still wrong, then choose “Not resolved yet”…"></textarea>
@@ -2948,13 +2949,13 @@ function renderDrawer() {
   /* attachment links (view + add) */
   const links = getTicketLinks(t);
   $('drwAttachList').innerHTML = links.length ? links.map(u => linkChip(u)).join('') : '<div class="text-[var(--c-soft)] italic">No links attached.</div>';
-  const canAdd = !resolved && (mine || leader);
+  const canAdd = !resolved && (participant || leader);
   $('drwAttachAdd').innerHTML = canAdd ? `<div class="flex gap-2"><input id="att_drawer_in" type="url" class="inp" placeholder="Add another SharePoint / OneDrive link" onkeydown="if(event.key==='Enter'){event.preventDefault();addDrawerLink()}"><button type="button" onclick="addDrawerLink()" class="shrink-0 px-4 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Add</button></div>` : '';
 
   renderAuditTrailInDrawer(t);
 
   /* IT panel (HOD IT and IT Admin see the same thing) + sticky action bar */
-  const itPanel = leader && !resolved && !(mine && confirming);
+  const itPanel = leader && !resolved && !(participant && confirming);
   const catSel = $('drwCategorySelect'), curCat = extractChoice(t.Category || '');
   catSel.innerHTML = [...new Set([curCat, ...TICKET_CATEGORIES].filter(Boolean))].map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
   catSel.value = curCat;
@@ -2983,7 +2984,7 @@ function renderDrawer() {
 
   const bGrad = 'flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm', bGhost = 'flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm hover:bg-[var(--c-tint)]';
   let foot = '';
-  if (confirming && mine) foot = `<button id="btnConfirm" onclick="confirmClosure()" class="${bGrad}">Confirm &amp; close ticket</button><button id="btnReject" onclick="rejectClosure()" class="${bGhost}">Not resolved yet</button>`;
+  if (confirming && participant) foot = `<button id="btnConfirm" onclick="confirmClosure()" class="${bGrad}">Confirm &amp; close ticket</button><button id="btnReject" onclick="rejectClosure()" class="${bGhost}">Not resolved yet</button>`;
   else if (itPanel) foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>` + (confirming ? `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>` : `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`);
   $('drwFooter').innerHTML = foot;
   $('drwFooter').classList.toggle('hidden', !foot);
@@ -3202,17 +3203,17 @@ async function suggestClosure() {
 }
 
 async function confirmClosure() {
-  const t = currentTicket(); if (!t || !isMine(t)) return;
+  const t = currentTicket(); if (!t || !canRespondToTicket(t) || t.Status !== ST_CONFIRM) return;
   await commitUpdate(t, { status: 'Resolved', resolvedAt: new Date().toISOString(), closureConfirmed: true, confirmedBy: currentUser.email, notifyAssignee: true, notifyType: 'closure_confirmed' },
-    [`Closure confirmed by requester ${currentUser.name}`, 'Status: Resolved'], `Thank you. Ticket ${t.TicketID} is now resolved.`);
+    [`Closure confirmed by ${isBeneficiary(t) ? 'on-behalf beneficiary' : 'requester'} ${currentUser.name}`, 'Status: Resolved'], `Thank you. Ticket ${t.TicketID} is now resolved.`);
 }
 
 async function rejectClosure() {
-  const t = currentTicket(); if (!t || !isMine(t)) return;
+  const t = currentTicket(); if (!t || !canRespondToTicket(t) || t.Status !== ST_CONFIRM) return;
   const reason = ($('drwReject').value || '').trim();
   if (reason.length < 5) { showToast('Please tell IT what is still not working.', 'error'); $('drwReject').focus(); return; }
   await commitUpdate(t, { status: 'In Progress', remarks: reason, closureConfirmed: false, notifyAssignee: true, notifyType: 'closure_rejected' },
-    [`Closure not accepted by requester ${currentUser.name}`, 'Status: In Progress', `Reason: "${reason}"`], `Sent back to IT. Ticket ${t.TicketID} is In Progress again.`);
+    [`Closure not accepted by ${isBeneficiary(t) ? 'on-behalf beneficiary' : 'requester'} ${currentUser.name}`, 'Status: In Progress', `Reason: "${reason}"`], `Sent back to IT. Ticket ${t.TicketID} is In Progress again.`);
 }
 
 async function withdrawSuggestion() {
@@ -3426,7 +3427,7 @@ function onItdDetailChange() {
 
 async function submitRequesterUpdate() {
   const t = currentTicket();
-  if (!t || !isMine(t) || isLeader()) return;   /* requester-only: IT uses the Update ticket panel */
+  if (!t || !canRespondToTicket(t) || isLeader()) return;   /* requester-only: IT uses the Update ticket panel */
   const note = ($('drwRequesterNote').value || '').trim();
   if (note.length < 2) { showToast('Please enter an update message first.', 'error'); return; }
   await commitUpdate(t, { message: note, notifyAssignee: true, notifyType: 'requester_update' },
@@ -4151,7 +4152,7 @@ function chatTickets(text) {
     if (!t) { botSay([`I could not find ${esc(m[0].toUpperCase())} in the tickets you can see.`, chatBtn('Open Ticket Queue', () => showTab('tickets'), true)], []); return; }
     botSay([`${esc(t.TicketID)} is <b>${esc(t.Status)}</b>, assigned to ${esc(assigneeText(normalizeAssignee(t.AssignedTo || t.Assignee)))}.`, chatBtn('Open this ticket', () => openTicketDrawer(t.TicketID))], []); return;
   }
-  const active = scoped.filter(t => t.Status !== 'Resolved').length, waiting = ticketsStore.filter(t => isMine(t) && t.Status === ST_CONFIRM).length;
+  const active = scoped.filter(t => t.Status !== 'Resolved').length, waiting = ticketsStore.filter(t => canRespondToTicket(t) && t.Status === ST_CONFIRM).length;
   const parts = [`You have <b>${active}</b> active ticket${active === 1 ? '' : 's'}${waiting ? `, and <b>${waiting}</b> waiting for your confirmation` : ''}.`,
     chatBtn('Open Ticket Queue', () => showTab('tickets')) + (waiting ? chatBtn('Review confirmations', () => reviewConfirmations(), true) : '')];
   botSay(parts, []);

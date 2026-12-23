@@ -2835,7 +2835,7 @@ function renderDrawer() {
     const extReq = isExternalTicket(t);
     const contacts = [
       { id: 'drwTeamsLink', email: reqEmail, label: 'Requester', external: extReq },
-      { id: 'drwTeamsOnBehalfLink', email: obEmail, label: 'On-Behalf User', external: extReq || !orbitUsersStore.some(u => u.active && u.email === obEmail && u.department && u.department.toLowerCase() !== String(CONFIG.externalDepartment || 'External User').toLowerCase()) }
+      { id: 'drwTeamsOnBehalfLink', email: obEmail, label: 'On-Behalf User', external: orbitUsersStore.some(u => u.email === obEmail && String(u.department || '').trim().toLowerCase() === String(CONFIG.externalDepartment || 'External User').trim().toLowerCase()) || (extReq && !orbitUsersStore.some(u => u.active && u.email === obEmail && String(u.department || '').trim().toLowerCase() !== String(CONFIG.externalDepartment || 'External User').trim().toLowerCase())) }
     ];
     let available = 0;
     contacts.forEach(c => {

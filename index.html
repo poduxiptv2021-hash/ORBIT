@@ -787,18 +787,6 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .si-ext-hint{margin-top:8px;font-size:12px;color:#5B6E80}
 
 .ext-steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5;color:var(--c-body)}
-.pub-honey{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
-.trk-card{border:1px solid var(--c-line);border-radius:16px;padding:16px;background:var(--c-bg)}
-.trk-head{margin-bottom:12px}
-.trk-steps{display:flex;gap:4px;margin:14px 0}
-.trk-step{flex:1;text-align:center;font-size:10.5px;color:var(--c-soft);line-height:1.3}
-.trk-step i{display:block;height:6px;border-radius:99px;background:var(--c-line);margin-bottom:6px}
-.trk-step.done i{background:var(--c-primary)}
-.trk-step.now i{background:var(--c-primary);box-shadow:0 0 0 3px rgba(27,135,84,.2)}
-.trk-step.now,.trk-step.done{color:var(--c-body);font-weight:700}
-.trk-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0;font-size:13px}
-.trk-facts dt{font-size:11px;color:var(--c-soft)}.trk-facts dd{margin:0;font-weight:700}
-.trk-msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--c-tint);font-size:13px}
 </style>
 </head>
 <body class="min-h-screen">
@@ -925,8 +913,6 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         </button>
         <p class="si-ext-hint">For partners and contractors invited by ITD. You still sign in through Microsoft.</p>
         <ul class="si-links">
-          <li><button type="button" onclick="openPublicTicket()">Raise a ticket without signing in</button></li>
-          <li><button type="button" onclick="openTrack()">Track my ticket</button></li>
           <li><button type="button" onclick="openPublicHelp('password')">Forgot password?</button></li>
           <li><button type="button" onclick="openPublicHelp('mfa')">Setting up Multi-Factor Authentication (MFA)</button></li>
           <li><button type="button" onclick="openPublicHelp('cannot')">Cannot sign in at all?</button></li>
@@ -1180,7 +1166,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <label class="lbl mt-4">Email you were invited with <span class="fsec-opt">optional</span></label>
         <input id="extEmail" type="email" class="inp" placeholder="name@yourcompany.com" autocomplete="username" onkeydown="if(event.key==='Enter'){event.preventDefault();extContinueSignIn()}">
         <button type="button" onclick="extContinueSignIn()" class="mt-3 w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Continue to sign-in</button>
-        <div class="flex justify-between text-xs mt-3"><button type="button" class="font-sub-medium text-[var(--c-primary)] underline" onclick="$('extReqEmail').value=$('extEmail').value;extShowStep('request')">Not invited yet? Request access</button><button type="button" class="text-[var(--c-soft)] underline" onclick="openPublicTicket()">Raise a ticket without signing in</button></div>
+        <div class="flex justify-between text-xs mt-3"><button type="button" class="font-sub-medium text-[var(--c-primary)] underline" onclick="$('extReqEmail').value=$('extEmail').value;extShowStep('request')">Not invited yet? Request access</button></div>
       </div>
       <div id="extStep_request" class="hidden space-y-3">
         <p class="text-sm">Tell us who you are. ITD will review your request and email you an invitation when you are approved.</p>
@@ -1198,64 +1184,6 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <p class="text-sm text-[var(--c-soft)] mt-1">ITD will review it. When you are approved you will get an invitation by email. Accept it, then come back here and sign in.</p>
         <button type="button" class="mt-4 px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="extShowStep('login')">Back</button>
       </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== RAISE A TICKET WITHOUT SIGNING IN ==================== -->
-<div id="modalPublicTicket" class="layer fixed inset-0 hidden flex items-center justify-center p-4 bg-black/45" onclick="if(event.target===this)closeModal('modalPublicTicket')">
-  <div class="max-w-lg w-full card overflow-hidden shadow-2xl">
-    <div class="p-6 brand-footer-bar text-white relative">
-      <button onclick="closeModal('modalPublicTicket')" class="absolute top-4 right-4 text-white/80 hover:text-white p-1" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-      <p class="text-[11px] font-mono uppercase tracking-widest text-white/85 mb-1">ORBIT</p>
-      <h2 class="text-2xl font-title-extrabold">Raise a ticket</h2>
-      <p class="text-xs text-white/90 mt-1">No sign-in needed. We email you a ticket number and every update.</p>
-    </div>
-    <div class="p-6 space-y-3 max-h-[70vh] overflow-y-auto">
-      <div id="pubNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Raising tickets without signing in is not switched on yet. ITD still needs to add the link in <code class="font-mono">CONFIG.flows.publicCreate</code>.</div>
-      <div id="pubForm" class="space-y-3">
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Your name <span class="text-[var(--c-orange)]">*</span></label><input id="pubName" type="text" class="inp" autocomplete="name"></div>
-          <div><label class="lbl">Your email <span class="text-[var(--c-orange)]">*</span></label><input id="pubEmail" type="email" class="inp" autocomplete="email" placeholder="We send updates here"></div>
-        </div>
-        <div><label class="lbl">Organisation <span class="fsec-opt">optional</span></label><input id="pubOrg" type="text" class="inp" autocomplete="organization"></div>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div><label class="lbl">Category <span class="text-[var(--c-orange)]">*</span></label><select id="pubCategory" class="inp" onchange="pubFillService()"></select></div>
-          <div><label class="lbl">What do you need? <span class="text-[var(--c-orange)]">*</span></label><select id="pubService" class="inp"></select></div>
-        </div>
-        <div><label class="lbl">Subject <span class="text-[var(--c-orange)]">*</span></label><input id="pubSubject" type="text" class="inp" placeholder="Short summary"></div>
-        <div><label class="lbl">Details <span class="text-[var(--c-orange)]">*</span></label><textarea id="pubDetail" rows="4" class="inp" placeholder="Tell us what happened or what you need"></textarea></div>
-        <div class="pub-honey" aria-hidden="true"><label>Leave this empty<input id="pubWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="text-xs text-[var(--c-soft)]">Keep the confirmation email. It has your ticket number and a link to follow progress. Replies to our emails reach ITD.</p>
-        <button id="pubBtn" type="button" onclick="submitPublicTicket()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Submit ticket</button>
-      </div>
-      <div id="pubDone" class="hidden text-center py-3">
-        <div class="mx-auto w-12 h-12 rounded-full bg-[var(--c-tint)] text-[var(--c-primary)] flex items-center justify-center mb-3"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
-        <p class="font-sub-medium">Ticket <b id="pubTicketId"></b> created</p>
-        <p class="text-sm text-[var(--c-soft)] mt-1">We emailed you the ticket number and a link to follow its progress. Check your junk folder if it does not arrive in a few minutes.</p>
-        <div class="flex gap-2 justify-center mt-4"><button type="button" class="px-4 py-2 rounded-xl bg-[var(--c-primary)] text-white text-sm font-sub-medium" onclick="openTrack($('pubTicketId').textContent)">Track this ticket</button><button type="button" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="closeModal('modalPublicTicket')">Close</button></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ==================== TRACK A TICKET ==================== -->
-<div id="modalTrack" class="layer fixed inset-0 hidden flex items-center justify-center p-4 bg-black/45" onclick="if(event.target===this)closeModal('modalTrack')">
-  <div class="max-w-lg w-full card overflow-hidden shadow-2xl">
-    <div class="p-6 brand-footer-bar text-white relative">
-      <button onclick="closeModal('modalTrack')" class="absolute top-4 right-4 text-white/80 hover:text-white p-1" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
-      <p class="text-[11px] font-mono uppercase tracking-widest text-white/85 mb-1">ORBIT</p>
-      <h2 class="text-2xl font-title-extrabold">Track your ticket</h2>
-      <p class="text-xs text-white/90 mt-1">Use the ticket number and email from your confirmation message.</p>
-    </div>
-    <div class="p-6 space-y-3 max-h-[70vh] overflow-y-auto">
-      <div id="trkNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Ticket tracking is not switched on yet. ITD still needs to add the link in <code class="font-mono">CONFIG.flows.publicTrack</code>.</div>
-      <div class="grid sm:grid-cols-2 gap-3">
-        <div><label class="lbl">Ticket number</label><input id="trkId" type="text" class="inp font-mono" placeholder="ORB-00041" onkeydown="if(event.key==='Enter'){event.preventDefault();trackTicket()}"></div>
-        <div id="trkEmailWrap"><label class="lbl">Your email</label><input id="trkEmail" type="email" class="inp" placeholder="The email you used" onkeydown="if(event.key==='Enter'){event.preventDefault();trackTicket()}"></div>
-      </div>
-      <button id="trkBtn" type="button" onclick="trackTicket()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Check status</button>
-      <div id="trkResult" class="hidden"></div>
     </div>
   </div>
 </div>
@@ -1504,11 +1432,8 @@ const CONFIG = {
     save: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/01/workflows/eb61e2c74bb64ddc829c58e048b1e054/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=R39p07RJLqVOr7jUAdd1fpNImxnOqiykaYPmb4TMHl0',
     notify: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/24/workflows/99d00d523ffa4c4298fdfd5904622672/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=U5xw98YJy5CrrPCECUtA-VFsbDiF8qoU2JjGEfHlpmw',
     form: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/04/workflows/10be1d46c5b4471a9359e911ab24f684/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=tC7vUEBET4okWngMVkNe8fBitgo2b1clMIcJ3qKgP2c',          // OPTIONAL: separate flow for the Forms tab (approvals). Leave '' to reuse the "create" flow.
-    /* External access (no sign-in needed). Leave empty until the flows in the setup guide exist.
-       extRequest   = "Request access" form -> SharePoint list -> ITD approval -> Entra guest invitation
-       publicCreate = raise a ticket without signing in
-       publicTrack  = track a ticket with the ticket number + email (or the link in the email) */
-    extRequest: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/00/workflows/fd230cc1ff024d9e9469f73c12615f88/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=BcAvq698LtyLdKLIgKJOrfJeRGpKCLDpr4QCrKGk994', publicCreate: '', publicTrack: ''
+    /* External access. extRequest = "Request access" form -> SharePoint list -> ITD approval -> Entra guest invitation */
+    extRequest: 'https://defaultcc9afa7759004c388262c226c4c2e2.7d.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/00/workflows/fd230cc1ff024d9e9469f73c12615f88/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=BcAvq698LtyLdKLIgKJOrfJeRGpKCLDpr4QCrKGk994'
   },
   /* ORBIT AI = Copilot Studio agent shown in an iframe, visible even when signed out.
      Paste EITHER the whole embed code from Copilot Studio (<iframe src="…"></iframe>) OR just its src URL.
@@ -1954,89 +1879,6 @@ function extRequestByEmail() {
   const body = `Hello ITD,\n\nPlease give me external access to ORBIT.\n\nName: ${name}\nEmail: ${email}\nOrganisation: ${org}\nReason: ${why || '-'}\n\nThank you.`;
   openMailto('mailto:' + to + '?subject=' + encodeURIComponent('ORBIT external access request - ' + name) + '&body=' + encodeURIComponent(body));
   extShowStep('done');
-}
-
-/* ---------- raise a ticket without signing in ---------- */
-let _pubOpenedAt = 0;
-function isPublicTicket(t) { return /^Submitted without sign-in by:/m.test(String((t && t.Detail) || '')) || /^public/i.test(String((t && t.Source) || '')); }
-function trackLink(id, token) { return token ? `${location.origin}${location.pathname}?track=${encodeURIComponent(id)}&k=${encodeURIComponent(token)}` : ''; }
-function openPublicTicket() {
-  closeModal('loginScreen'); closeModal('modalExtLogin');
-  ['pubName', 'pubEmail', 'pubOrg', 'pubSubject', 'pubDetail', 'pubWebsite'].forEach(id => { $(id).value = ''; });
-  $('pubCategory').innerHTML = Object.keys(ITD_CATALOG).map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
-  pubFillService();
-  $('pubForm').classList.remove('hidden'); $('pubDone').classList.add('hidden');
-  $('pubNotConfigured').classList.toggle('hidden', !!(CONFIG.flows.publicCreate || '').trim());
-  _pubOpenedAt = Date.now();
-  $('modalPublicTicket').classList.remove('hidden'); $('pubName').focus();
-}
-function pubFillService() {
-  const cat = $('pubCategory').value;
-  $('pubService').innerHTML = (ITD_CATALOG[cat] || []).map(d => `<option value="${esc(d)}">${esc(cat === 'Access Management' && d.length > 60 ? 'Access to PHB systems and data [2 business days]' : d)}</option>`).join('');
-}
-async function submitPublicTicket() {
-  const v = id => ($(id).value || '').trim();
-  const name = v('pubName'), email = v('pubEmail').toLowerCase(), org = v('pubOrg'), cat = $('pubCategory').value, svc = $('pubService').value, subj = v('pubSubject'), body = v('pubDetail');
-  if (!name || !_extEmailOk(email) || !subj || body.length < 10) { showToast('Please fill in your name, a valid email, a subject and some details (at least 10 characters).', 'error'); return; }
-  if (!(CONFIG.flows.publicCreate || '').trim()) { showToast('Raising tickets without signing in is not switched on yet. Please contact ITD.', 'error'); return; }
-  const detail = [`ITD Service Category: ${cat}`, `ITD Service Detail: ${svc}`, `Submitted without sign-in by: ${name} (${email})${org ? ' · ' + org : ''}`, '', 'Description:', body].join('\n');
-  const btn = $('pubBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Sending…';
-  try {
-    const r = await callPublicFlow(CONFIG.flows.publicCreate, {
-      action: 'public_create', name, email, organisation: org, category: cat, serviceDetail: svc, priority: 'Normal',
-      subject: subj, detail, department: CONFIG.externalDepartment || 'External User', source: 'Public form',
-      hp: v('pubWebsite'), elapsedMs: Date.now() - _pubOpenedAt
-    });
-    if (r && r.ok && r.ticketId) { $('pubTicketId').textContent = r.ticketId; $('pubForm').classList.add('hidden'); $('pubDone').classList.remove('hidden'); }
-    else showToast((r && r.message) || 'We could not create the ticket. Please try again.', 'error');
-  } catch (e) { showToast('Could not create the ticket: ' + e.message, 'error'); }
-  btn.disabled = false; btn.textContent = old;
-}
-
-/* ---------- track a ticket (ticket number + email, or the link in the email) ---------- */
-let _trkToken = '';
-function openTrack(id, token) {
-  closeModal('modalPublicTicket'); closeModal('loginScreen');
-  _trkToken = token || '';
-  $('trkId').value = id || ''; $('trkEmail').value = '';
-  $('trkEmailWrap').classList.toggle('hidden', !!_trkToken);
-  $('trkResult').classList.add('hidden'); $('trkResult').innerHTML = '';
-  $('trkNotConfigured').classList.toggle('hidden', !!(CONFIG.flows.publicTrack || '').trim());
-  $('modalTrack').classList.remove('hidden');
-  (id && !_trkToken ? $('trkEmail') : $('trkId')).focus();
-}
-function openTrackFromUrl() {
-  const q = new URLSearchParams(location.search), id = q.get('track');
-  if (!id) return;
-  openTrack(id, q.get('k') || '');
-  if (_trkToken) trackTicket();
-}
-async function trackTicket() {
-  const id = $('trkId').value.trim().toUpperCase(), email = $('trkEmail').value.trim().toLowerCase();
-  if (!id || (!_trkToken && !_extEmailOk(email))) { showToast('Enter your ticket number and the email you used.', 'error'); return; }
-  if (!(CONFIG.flows.publicTrack || '').trim()) { showToast('Ticket tracking is not switched on yet. Please contact ITD.', 'error'); return; }
-  const btn = $('trkBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Checking…';
-  const box = $('trkResult');
-  try {
-    const r = await callPublicFlow(CONFIG.flows.publicTrack, { action: 'public_track', ticketId: id, email, token: _trkToken });
-    if (r && r.ok && r.ticket) renderTrackResult(r.ticket);
-    else { box.innerHTML = `<div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-sm">${esc((r && r.message) || 'We could not find a ticket with those details. Check the number and email in your confirmation message.')}</div>`; box.classList.remove('hidden'); }
-  } catch (e) { showToast('Could not check the ticket: ' + e.message, 'error'); }
-  btn.disabled = false; btn.textContent = old;
-}
-function renderTrackResult(t) {
-  const steps = ['Submitted', 'Assigned', 'In progress', 'Awaiting your confirmation', 'Resolved'];
-  const st = String(t.status || '').toLowerCase();
-  const idx = st === 'resolved' ? 4 : st === 'awaiting confirmation' ? 3 : st === 'in progress' ? 2 : (t.assigned || st === 'pending') ? 1 : 0;
-  const when = x => { const d = new Date(x); return isNaN(d) ? esc(x || '-') : esc(d.toLocaleString([], { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })); };
-  const box = $('trkResult');
-  box.innerHTML = `<div class="trk-card">
-    <div class="trk-head"><span class="font-mono text-xs text-[var(--c-soft)]">${esc(t.id || '')}</span><div class="font-sub-medium text-base">${esc(t.subject || '')}</div></div>
-    <div class="trk-steps">${steps.map((x, i) => `<div class="trk-step ${i < idx ? 'done' : i === idx ? 'now' : ''}"><i></i><span>${esc(x)}</span></div>`).join('')}</div>
-    <dl class="trk-facts"><div><dt>Status</dt><dd>${esc(t.status || '-')}</dd></div><div><dt>Category</dt><dd>${esc(t.category || '-')}</dd></div><div><dt>Raised</dt><dd>${when(t.created)}</dd></div><div><dt>Last update</dt><dd>${when(t.updated)}</dd></div></dl>
-    ${t.message ? `<p class="trk-msg">${esc(t.message)}</p>` : ''}
-    <p class="text-xs text-[var(--c-soft)]">We email you every update. Reply to those emails if you need to add something.</p></div>`;
-  box.classList.remove('hidden');
 }
 
 async function startSSO(loginHint) {
@@ -2568,6 +2410,18 @@ const PROTECTED_TABS = ['tickets', 'kb', 'forms', 'dashboard'];
 
 function isLeader() { return !!currentUser && (currentUser.role === 'hod_it' || currentUser.role === 'it_admin'); }
 function isMine(t) { return !!currentUser && (t.RequesterEmail || '').toLowerCase().trim() === (currentUser.email || '').toLowerCase().trim(); }
+/* Tickets raised by external (guest) users: people outside PHB cannot be reached on Teams, so ITD uses email. */
+function isExternalTicket(t) { return extractChoice(t && t.Department).trim().toLowerCase() === String(CONFIG.externalDepartment || 'External User').toLowerCase(); }
+function _mailBody(t, greet, who) {
+  return `Hello ${greet},\n\nAbout ORBIT ticket ${t.TicketID} (${t.Subject}):\n\n\n\nView the ticket: ${ticketLink(t.TicketID)}\n\nRegards,\n${who}`;
+}
+function mailtoRequester(t) {
+  const to = extractChoice(t.RequesterEmail || ''), first = String(t.RequesterName || '').trim().split(/\s+/)[0] || 'there';
+  return `mailto:${to}?subject=${encodeURIComponent('[' + t.TicketID + '] ' + t.Subject)}&body=${encodeURIComponent(_mailBody(t, first, ((currentUser && currentUser.name) || 'ITD') + '\nPHB IT Department'))}`;
+}
+function mailtoIT(t, to) {
+  return `mailto:${to}?subject=${encodeURIComponent('[' + t.TicketID + '] ' + t.Subject)}&body=${encodeURIComponent(_mailBody(t, 'IT team', (t.RequesterName || (currentUser && currentUser.name) || '')))}`;
+}
 function canRespondToTicket(t) { return isMine(t) || isBeneficiary(t); }
 
 function showTab(t, silent) {
@@ -2769,7 +2623,7 @@ function ticketRowHTML(t, dept) {
   return `
       <tr onclick="openTicketDrawer('${esc(t.TicketID)}')" class="hover:bg-[var(--c-blue-tint)]/60 cursor-pointer transition-colors">
         <td class="py-3.5 px-4 font-mono font-semibold text-[var(--c-accent-blue)] whitespace-nowrap">${esc(t.TicketID)}</td>
-        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${onBehalfOf(t) ? ` <span class="ob-chip" title="Requested on behalf of ${esc(onBehalfOf(t))}">${isBeneficiary(t) ? 'For you' : 'On behalf'}</span>` : ''}${isPublicTicket(t) ? ' <span class="ob-chip" title="Raised without signing in">Public</span>' : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
+        <td class="py-3.5 px-4"><div class="font-sub-medium line-clamp-1">${esc(t.Subject)}${links ? ` <span class="text-[10px] text-[var(--c-soft)]" title="${links} attachment link(s)">📎${links}</span>` : ''}${onBehalfOf(t) ? ` <span class="ob-chip" title="Requested on behalf of ${esc(onBehalfOf(t))}">${isBeneficiary(t) ? 'For you' : 'On behalf'}</span>` : ''}${nudge}</div><div class="text-[11px] text-[var(--c-soft)]">${esc(t.RequesterName)}</div></td>
         <td class="py-3.5 px-4 text-[var(--c-soft)] min-w-[200px] whitespace-normal leading-snug">${esc(dept)}</td>
         <td class="py-3.5 px-4 whitespace-nowrap">${esc(t.Category)}</td>
         
@@ -2921,13 +2775,14 @@ function renderDrawer() {
   let box = '';
   if (participant && !resolved && !isLeader()) {
     const assigneeEmail = extractChoice(t.AssigneeEmail || '');
+    const emailIT = extGuest || isExternalTicket(t);   /* external people use email, not Teams */
     const teamsLink = assigneeEmail
-      ? `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(assigneeEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`
+      ? (emailIT ? mailtoIT(t, assigneeEmail) : `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(assigneeEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`)
       : '';
     box += `<div class="p-4 rounded-2xl border border-[var(--c-primary)]/40 bg-[var(--c-tint)]/55 space-y-2.5 mb-3">
       <div class="flex items-center justify-between gap-2">
         <h4 class="font-title-extrabold text-xs uppercase tracking-wider text-[var(--c-primary)]">Update to IT</h4>
-        ${teamsLink ? `<a href="${teamsLink}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with IT on Teams</a>` : ''}
+        ${teamsLink ? `<a href="${teamsLink}" ${emailIT ? '' : 'target="_blank" rel="noopener"'} class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg ${emailIT ? 'bg-[var(--c-primary)]' : 'bg-[#464EB8]'} text-white text-[11px] font-sub-medium hover:brightness-110">${emailIT ? 'Email IT' : 'Chat with IT on Teams'}</a>` : ''}
       </div>
       <textarea id="drwRequesterNote" rows="2" class="inp" placeholder="Send updates, extra details, or reply to IT while ticket is in progress…"></textarea>
       <div class="flex justify-end">
@@ -2966,8 +2821,11 @@ function renderDrawer() {
   $('drwActionPanel').classList.toggle('hidden', !itPanel);
   $('drwAssigneeWrapper').classList.toggle('hidden', !canAssign);
   $('drwActionTitle').textContent = 'Update ticket';
-  const tl = $('drwTeamsLink'), reqMail = extractChoice(t.RequesterEmail || '');
-  if (itPanel && reqMail && !mine) { tl.href = `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(reqMail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`; tl.classList.remove('hidden'); }
+  const tl = $('drwTeamsLink'), reqMail = extractChoice(t.RequesterEmail || ''), extReq = isExternalTicket(t);
+  tl.textContent = extReq ? 'Email requester' : 'Chat with requester on Teams';
+  tl.classList.toggle('bg-[#464EB8]', !extReq); tl.classList.toggle('bg-[var(--c-primary)]', extReq);
+  if (extReq) tl.removeAttribute('target'); else tl.setAttribute('target', '_blank');
+  if (itPanel && reqMail && !mine) { tl.href = extReq ? mailtoRequester(t) : `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(reqMail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`; tl.classList.remove('hidden'); }
   else tl.classList.add('hidden');
   $('optConfirm').hidden = !confirming;
   $('drwStatusSelect').value = status === 'Resolved' ? 'In Progress' : status;
@@ -3018,13 +2876,12 @@ async function commitUpdate(t, f, lines, okMsg, keepOpen) {
     confirmedBy: f.confirmedBy || t.ConfirmedBy || '',
     notifyType: f.notifyType || 'update',
     /* hints for the ORBIT – Notify flow: email = opened / closed, Teams chat = progress updates */
-    notifyChannel: ['update', 'requester_update', 'link_added', 'closure_rejected', 'closure_withdrawn'].includes(f.notifyType || 'update') ? 'teams' : 'email',
+    notifyChannel: isExternalTicket(t) ? 'email' : (['update', 'requester_update', 'link_added', 'closure_rejected', 'closure_withdrawn'].includes(f.notifyType || 'update') ? 'teams' : 'email'),   /* external requesters are always emailed */
     message: f.message !== undefined ? f.message : (f.remarks || f.closureNote || ''),
     updatedByRole: currentUser ? currentUser.role : '',
     teamsChatId: t.TeamsChatId || '', assigneeChanged: assignee !== prevAssignee,
     ticketUrl: ticketLink(t.TicketID),
-    onBehalfEmail: onBehalfEmailOf(t), onBehalfName: onBehalfNameOf(t),   /* so the notify flow can copy the person the ticket is for */
-    trackUrl: trackLink(t.TicketID, t.TrackToken), isPublic: isPublicTicket(t)   /* public requesters get a link that needs no sign-in */
+    onBehalfEmail: onBehalfEmailOf(t), onBehalfName: onBehalfNameOf(t)   /* so the notify flow can copy the person the ticket is for */
   };
   setDrawerBusy(true);
   try {
@@ -4173,7 +4030,6 @@ window.addEventListener('DOMContentLoaded', async () => {
   try { const w = sessionStorage.getItem('orbitWantTab'); if (w && PROTECTED_TABS.includes(w)) { wantedTab = w; sessionStorage.removeItem('orbitWantTab'); } } catch (e) {}
   initSignIn();
   ['input', 'change'].forEach(ev => $('modalNewTicket').addEventListener(ev, scheduleTicketDraft));
-  openTrackFromUrl();
   showTab('home', true);
   window.addEventListener('hashchange', () => showTab((location.hash || '').replace('#', ''), true));
   document.addEventListener('click', ev => { const a = $('userChipArea'); if (a && !a.contains(ev.target)) $('userDropdown').classList.add('hidden'); });

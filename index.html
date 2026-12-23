@@ -1351,7 +1351,7 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <div id="drwClosureBox"></div>
 
       <div id="drwActionPanel" class="p-4 rounded-2xl border border-[var(--c-accent-blue)]/35 section-surface-gradient space-y-3">
-        <div class="flex items-center justify-between gap-2"><h4 id="drwActionTitle" class="font-sub-medium text-xs uppercase tracking-wider text-[var(--c-accent-blue)]">Update ticket</h4><a id="drwTeamsLink" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with requester on Teams</a></div>
+        <div class="flex items-center justify-between gap-2"><h4 id="drwActionTitle" class="font-sub-medium text-xs uppercase tracking-wider text-[var(--c-accent-blue)]">Update ticket</h4><div class="flex flex-wrap justify-end gap-2"><a id="drwTeamsLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with requester on Teams</a><a id="drwTeamsOnBehalfLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#464EB8] text-white text-[11px] font-sub-medium hover:brightness-110">Chat with on-behalf user on Teams</a></div></div>
         <div id="drwWaitNote" class="hidden p-2.5 rounded-xl bg-[var(--c-card)] border border-[var(--c-line)] text-[var(--c-soft)]"></div>
         <div id="drwControlsGrid" class="grid grid-cols-1 gap-3">
           <div>
@@ -2827,7 +2827,29 @@ function renderDrawer() {
   if (extReq) tl.removeAttribute('target'); else tl.setAttribute('target', '_blank');
   if (itPanel && reqMail && !mine) { tl.href = extReq ? mailtoRequester(t) : `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(reqMail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`; tl.classList.remove('hidden'); }
   else tl.classList.add('hidden');
-  $('optConfirm').hidden = !confirming;
+      // Contact the person the ticket was raised for, separately from the requester.
+    // Use Teams for known PHB staff; use email for guests/unknown addresses.
+    const obLink = $('drwTeamsOnBehalfLink');
+    const obEmail = onBehalfEmailOf(t).trim().toLowerCase();
+    const requesterEmail = reqMail.trim().toLowerCase();
+    const myEmail = String(currentUser?.email || '').trim().toLowerCase();
+    const knownStaff = orbitUsersStore.some(u => u.active && u.email === obEmail &&
+      u.department && u.department.toLowerCase() !== String(CONFIG.externalDepartment || 'External User').toLowerCase());
+    const obExternal = !knownStaff || isExternalTicket(t);
+    if (itPanel && obEmail && obEmail !== requesterEmail && obEmail !== myEmail && _extEmailOk(obEmail)) {
+      obLink.textContent = obExternal ? 'Email on-behalf user' : 'Chat with on-behalf user on Teams';
+      obLink.href = obExternal
+        ? `mailto:${obEmail}?subject=${encodeURIComponent('[' + t.TicketID + '] ' + t.Subject)}&body=${encodeURIComponent(_mailBody(t, 'there', ((currentUser && currentUser.name) || 'ITD') + '\nPHB IT Department'))}`
+        : `https://teams.microsoft.com/l/chat/0/0?users=${encodeURIComponent(obEmail)}&topicName=${encodeURIComponent(t.TicketID + ' - ' + t.Subject)}`;
+      obLink.classList.toggle('bg-[#464EB8]', !obExternal);
+      obLink.classList.toggle('bg-[var(--c-primary)]', obExternal);
+      if (obExternal) obLink.removeAttribute('target'); else obLink.setAttribute('target', '_blank');
+      obLink.classList.remove('hidden');
+    } else {
+      obLink.classList.add('hidden');
+      obLink.removeAttribute('href');
+    }
+$('optConfirm').hidden = !confirming;
   $('drwStatusSelect').value = status === 'Resolved' ? 'In Progress' : status;
   if (!Array.from($('drwAssigneeSelect').options).some(o => o.value === assignee)) {
     const opt = document.createElement('option'); opt.value = assignee; opt.dataset.rawName = assignee; opt.dataset.email = t.AssigneeEmail || ''; opt.textContent = assigneeText(assignee); $('drwAssigneeSelect').appendChild(opt);

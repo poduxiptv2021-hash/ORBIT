@@ -3407,7 +3407,7 @@ async function handleNewTicketSubmit(e) {
   const payload = {
     action: 'create', requesterName: $('formReqName').value.trim(), requesterEmail: $('formReqEmail').value.trim(),
     subject: $('formSubject').value.trim(), category: cat, serviceDetail, priority: $('formPriority').value,
-    department: extGuest ? (CONFIG.externalDepartment || 'External User') : $('formDept').value, detail: detailWithLinks(fullDetailText, links),
+    department: extGuest ? (CONFIG.externalDepartment || 'External Users') : $('formDept').value, detail: detailWithLinks(fullDetailText, links),
     status: approvalRequired ? 'Pending' : 'Open',
     approvalRequired, managerName, managerEmail,
     onBehalf, onBehalfName: obName, onBehalfEmail: obEmail, onBehalfDepartment: obDept,
@@ -3754,7 +3754,7 @@ async function submitDynamicForm(e) {
   const payload = {
     action: 'create', formType: form.id, formName: form.title, approvalRequired: !!form.approval, formData: vals,
     formDataJson: JSON.stringify(vals), formFieldsText: lines.join('\n'), formRecordType: 'FORM_SUBMISSION', formVersion: 1,
-    requesterName: currentUser.name, requesterEmail: currentUser.email, department: extGuest ? (CONFIG.externalDepartment || 'External User') : extractChoice(currentUser.department),
+    requesterName: currentUser.name, requesterEmail: currentUser.email, department: extGuest ? (CONFIG.externalDepartment || 'External Users') : extractChoice(currentUser.department),
     subject, category: form.category || vals.category || 'User Management', priority: vals.priority || form.priority,
     detail: detailWithLinks(`Form: ${form.title}\n` + lines.join('\n'), links), status: 'Open', approvalRequired: false,
     attachmentLinks: links, attachments: links.join('\n'),

@@ -2413,7 +2413,7 @@ function buildAuditEntries(t) {
   ];
   const currentAssignee = normalizeAssignee(t.AssignedTo || t.Assignee);
   if (currentAssignee !== DEFAULT_PENDING_ASSIGNEE) {
-    entries.push({ time: extractChoice(t.UpdatedAt || t.Modified || '') || 'Updated', lines: [`Updated by ${t.AssignedBy}) ·`, `Status: ${t.Status || 'Open'}`, `Assigned To: ${currentAssignee}`] });
+    entries.push({ time: extractChoice(t.UpdatedAt || t.Modified || '') || 'Updated', lines: [`Updated by ${t.AssignedBy}`, `Status: ${t.Status || 'Open'}`, `Assigned To: ${currentAssignee}`] });
   } else if (t.Status && t.Status !== 'Open') {
     entries.push({ time: extractChoice(t.UpdatedAt || t.Modified || '') || 'Updated', lines: [`Status: ${t.Status}`] });
   }
@@ -3128,7 +3128,7 @@ $('optConfirm').hidden = !confirming;
   $('drwSuggestBox').classList.toggle('hidden', !(leader && !confirming && !resolved));
   const wn = $('drwWaitNote');
   wn.classList.toggle('hidden', !(itPanel && confirming));
-  wn.textContent = isPublicTicket(t) ? 'If the requester confirms the fix by email, choose “Close ticket”. If they still need help, choose “Resume work”.' : 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
+  wn.textContent = isPublicTicket(t) ? 'If the requester confirms the fix by email, choose “Close ticket”. If they still need help, choose “Withdrawn”.' : 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
 
   const bGrad = 'flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm', bGhost = 'flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm hover:bg-[var(--c-tint)]';
   let foot = '';
@@ -3137,7 +3137,7 @@ $('optConfirm').hidden = !confirming;
     foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>`;
     if (confirming && isPublicTicket(t)) {
       foot += `<button id="btnPublicClose" aria-haspopup="dialog" aria-controls="emailCloseDialog" onclick="adminConfirmPublicClosure()" class="${bGhost}">Close ticket</button>
-        <button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}" title="Move this ticket back to In Progress">Resume work</button>`;
+        <button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}" title="Move this ticket back to In Progress">Withdrawn</button>`;
     } else if (confirming) {
       foot += `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>`;
     } else {

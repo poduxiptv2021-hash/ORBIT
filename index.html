@@ -800,6 +800,62 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
 .trk-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:12px 0;font-size:13px}
 .trk-facts dt{font-size:11px;color:var(--c-soft)}.trk-facts dd{margin:0;font-weight:700}
 .trk-msg{margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--c-tint);font-size:13px}
+/* Public tickets and email confirmation */
+#modalPublicTicket > .card, #modalTrack > .card { display:flex; flex-direction:column; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); }
+#modalPublicTicket > .card > :first-child, #modalTrack > .card > :first-child { flex:none; }
+#modalPublicTicket .grid > div, #modalTrack .grid > div, #drwAttachAdd input { min-width:0; }
+#pubForm .inp, #modalTrack .inp { min-height:44px; font-size:14px; }
+#pubForm .lbl, #modalTrack .lbl { font-size:13px; margin-bottom:6px; }
+#pubForm > #pubBtn, #modalTrack #trkBtn, #modalTrack #trkFindBtn { min-height:46px; margin-top:18px; }
+#pubDone .public-done-actions { display:grid; grid-template-columns: 1.5fr 1fr; gap:12px; margin-top:22px; }
+#pubDone .public-done-actions button { min-height:44px; padding:10px 14px; }
+#modalTrack #trkFindBox { padding-top:16px; margin-top:16px; }
+#modalTrack #trkResult { overflow-wrap:anywhere; }
+#modalTrack .trk-step { min-width:0; overflow-wrap:anywhere; }
+#drwFooter.public-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); flex:none;
+  padding:16px 20px; padding-bottom:calc(16px + env(safe-area-inset-bottom, 0px)); gap:12px; }
+#drwFooter.public-actions button, #emailCloseDialog button { display:flex; align-items:center; justify-content:center;
+  min-width:0; min-height:46px; padding:10px 12px; font-size:14px; font-weight:700; line-height:1.35; border-radius:11px; }
+#drwFooter.public-actions #btnPublicClose { border:1px solid var(--c-primary); color:var(--c-text); }
+#drwFooter.public-actions #btnWithdraw, #emailCloseCancel { background:var(--c-card); border:1px solid var(--c-line); color:var(--c-body); }
+#drwFooter.public-actions #btnWithdraw:hover, #emailCloseCancel:hover { background:var(--c-bg); }
+#drwFooter.public-actions #btnSend, #emailCloseSave { background:#17794b; color:white; }
+#drwFooter.public-actions #btnSend:hover, #emailCloseSave:hover { background:#105e3c; }
+#drwWaitNote { font-size:13px; line-height:1.55; }
+#drwAttachAdd > div { gap:12px; }
+#drwAttachAdd button, #drwAttachAdd input { min-height:42px; }
+#emailCloseDialog { width:calc(100% - 32px); max-width:464px; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px);
+  margin:auto; padding:0; overflow-y:auto; overscroll-behavior:contain; background:var(--c-card); color:var(--c-body);
+  border:1px solid var(--c-line); border-radius:20px; box-shadow:0 24px 90px rgba(6,28,45,.24); }
+#emailCloseDialog::backdrop { background:rgba(9,27,40,.48); }
+#emailCloseDialog form { padding:24px; font-size:14px; line-height:1.5; }
+#emailCloseDialog header { display:flex; align-items:center; padding-bottom:18px; border-bottom:1px solid var(--c-line); }
+#emailCloseDialog header svg { flex:none; width:46px; height:46px; padding:11px; margin-right:14px; background:var(--c-tint); color:var(--c-text); border-radius:14px; }
+#emailCloseDialog h2 { font-weight:800; font-size:21px; line-height:1.25; }
+#emailCloseRef { color:var(--c-soft); font-size:13px; overflow-wrap:anywhere; margin-top:4px; }
+#emailCloseDialog .ec-field { margin-top:18px; }
+#emailCloseDialog .lbl { font-size:14px; color:var(--c-body); margin-bottom:6px; }
+#emailCloseDialog .inp { display:block; min-width:0; min-height:44px; font:inherit; padding:10px 12px; }
+#emailCloseDialog textarea { resize:vertical; min-height:92px; }
+#emailCloseDialog .ec-help { font-size:13px; color:var(--c-soft); margin:6px 0; }
+#emailCloseDialog .ec-check { display:flex; align-items:flex-start; cursor:pointer; }
+#emailCloseDialog .ec-check input { flex:none; width:18px; height:18px; margin:2px 10px 0 0; accent-color:var(--c-primary); }
+#emailCloseDialog .ec-actions { display:grid; grid-template-columns:1fr 1.5fr; gap:12px; margin-top:22px; }
+#emailCloseDialog .ec-error:not(:empty) { color:#a33527; padding:9px 12px; background:#fff1ec; margin-top:12px; border-radius:10px; }
+#emailCloseDialog :focus-visible, #drwFooter.public-actions :focus-visible { outline:2px solid var(--c-primary); outline-offset:3px; }
+.dark #emailCloseDialog { color-scheme:dark; }
+@media(max-width:459px) {
+  #drwFooter.public-actions { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+  #drwFooter.public-actions #btnSend { grid-column:1/-1; }
+  #drwFooter.public-actions button, #emailCloseDialog button { padding:10px 8px; }
+  #emailCloseDialog form { padding:18px; }
+  #emailCloseDialog .inp, #pubForm .inp, #modalTrack .inp { font-size:16px; }
+  #pubDone .public-done-actions { grid-template-columns:1fr; gap:10px; }
+  #modalPublicTicket > .card > div, #modalTrack > .card > div { padding:16px; }
+  #modalTrack .trk-steps { flex-direction:column; gap:7px; }
+  #modalTrack .trk-step { display:flex; flex:0 0 auto; gap:10px; text-align:left; align-items:center; font-size:12px; }
+  #modalTrack .trk-step i { width:8px; height:8px; margin:0; }
+}
 </style>
 </head>
 <body class="min-h-screen">
@@ -1210,10 +1266,10 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <button onclick="closeModal('modalPublicTicket')" class="absolute top-4 right-4 text-white/80 hover:text-white p-1" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
       <p class="text-[11px] font-mono uppercase tracking-widest text-white/85 mb-1">ORBIT</p>
       <h2 class="text-2xl font-title-extrabold">Raise a ticket</h2>
-      <p class="text-xs text-white/90 mt-1">No sign-in needed. We email you a ticket number and every update.</p>
+      <p class="text-xs text-white/90 mt-1">No sign-in needed. You’ll get your ticket number and updates by email.</p>
     </div>
     <div class="p-6 space-y-3 max-h-[70vh] overflow-y-auto">
-      <div id="pubNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Raising tickets without signing in is not switched on yet. ITD still needs to add the link in <code class="font-mono">CONFIG.flows.publicCreate</code>.</div>
+      <div id="pubNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Guest tickets are unavailable. Please contact IT for help.</div>
       <div id="pubForm" class="space-y-3">
         <div class="grid sm:grid-cols-2 gap-3">
           <div><label class="lbl">Your name <span class="text-[var(--c-orange)]">*</span></label><input id="pubName" type="text" class="inp" autocomplete="name"></div>
@@ -1227,14 +1283,14 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
         <div><label class="lbl">Subject <span class="text-[var(--c-orange)]">*</span></label><input id="pubSubject" type="text" class="inp" placeholder="Short summary"></div>
         <div><label class="lbl">Details <span class="text-[var(--c-orange)]">*</span></label><textarea id="pubDetail" rows="4" class="inp" placeholder="Tell us what happened or what you need"></textarea></div>
         <div class="pub-honey" aria-hidden="true"><label>Leave this empty<input id="pubWebsite" type="text" tabindex="-1" autocomplete="off"></label></div>
-        <p class="text-xs text-[var(--c-soft)]">Keep the confirmation email. It has your ticket number and a link to follow progress. Replies to our emails reach ITD.</p>
+        <p class="text-xs text-[var(--c-soft)]">Track your ticket using the link in your email. Reply to the email to send IT more details.</p>
         <button id="pubBtn" type="button" onclick="submitPublicTicket()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Submit ticket</button>
       </div>
       <div id="pubDone" class="hidden text-center py-3">
         <div class="mx-auto w-12 h-12 rounded-full bg-[var(--c-tint)] text-[var(--c-primary)] flex items-center justify-center mb-3"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></div>
         <p class="font-sub-medium">Ticket <b id="pubTicketId"></b> created</p>
-        <p class="text-sm text-[var(--c-soft)] mt-1">We emailed you the ticket number and a link to follow its progress. Check your junk folder if it does not arrive in a few minutes.</p>
-        <div class="flex gap-2 justify-center mt-4"><button type="button" class="px-4 py-2 rounded-xl bg-[var(--c-primary)] text-white text-sm font-sub-medium" onclick="openTrack($('pubTicketId').textContent)">Track this ticket</button><button type="button" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="closeModal('modalPublicTicket')">Close</button></div>
+        <p class="text-sm text-[var(--c-soft)] mt-1">Check your email for the tracking link. If it hasn’t arrived after a few minutes, check your junk folder.</p>
+        <div class="public-done-actions"><button type="button" class="px-4 py-2 rounded-xl bg-[var(--c-primary)] text-white text-sm font-sub-medium" onclick="openTrack($('pubTicketId').textContent)">Track this ticket</button><button type="button" class="px-4 py-2 rounded-xl border border-[var(--c-line)] text-sm font-sub-medium" onclick="closeModal('modalPublicTicket')">Close</button></div>
       </div>
     </div>
   </div>
@@ -1247,10 +1303,10 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <button onclick="closeModal('modalTrack')" class="absolute top-4 right-4 text-white/80 hover:text-white p-1" aria-label="Close"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg></button>
       <p class="text-[11px] font-mono uppercase tracking-widest text-white/85 mb-1">ORBIT</p>
       <h2 class="text-2xl font-title-extrabold">Track your ticket</h2>
-      <p class="text-xs text-white/90 mt-1">Use your ticket number and email, or we can email you a list of your tickets.</p>
+      <p class="text-xs text-white/90 mt-1">Check the latest update or request a list of your tickets by email.</p>
     </div>
     <div class="p-6 space-y-3 max-h-[70vh] overflow-y-auto">
-      <div id="trkNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Ticket tracking is not switched on yet. ITD still needs to add the link in <code class="font-mono">CONFIG.flows.publicTrack</code>.</div>
+      <div id="trkNotConfigured" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-sub-medium">Ticket tracking is unavailable. Please contact IT for help.</div>
       <div class="grid sm:grid-cols-2 gap-3">
         <div><label class="lbl">Ticket number</label><input id="trkId" type="text" class="inp font-mono" placeholder="ORB-00041" onkeydown="if(event.key==='Enter'){event.preventDefault();trackTicket()}"></div>
         <div id="trkEmailWrap"><label class="lbl">Your email</label><input id="trkEmail" type="email" class="inp" placeholder="The email you used" onkeydown="if(event.key==='Enter'){event.preventDefault();trackTicket()}"></div>
@@ -1258,9 +1314,9 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
       <button id="trkBtn" type="button" onclick="trackTicket()" class="w-full px-4 py-3 rounded-2xl bg-[var(--c-primary)] text-white font-sub-medium text-sm">Check status</button>
       <div id="trkResult" class="hidden"></div>
       <div id="trkFindBox" class="pt-3 mt-1 border-t border-[var(--c-line)]">
-        <button type="button" class="text-xs font-sub-medium text-[var(--c-primary)] underline" onclick="$('trkFindForm').classList.toggle('hidden')">I do not have my ticket number</button>
+        <button type="button" class="text-xs font-sub-medium text-[var(--c-primary)] underline" onclick="$('trkFindForm').classList.toggle('hidden')">Forgot your ticket number?</button>
         <div id="trkFindForm" class="hidden mt-3 space-y-2">
-          <p class="text-xs text-[var(--c-soft)]">Enter your email. If we have tickets raised from it, we email you a list with the status and a link to each one.</p>
+          <p class="text-xs text-[var(--c-soft)]">Enter the email address you used. We’ll send you a list of matching tickets with links to check their status.</p>
           <input id="trkFindEmail" type="email" class="inp" placeholder="The email you used" onkeydown="if(event.key==='Enter'){event.preventDefault();findMyTickets()}">
           <button id="trkFindBtn" type="button" onclick="findMyTickets()" class="w-full px-4 py-2.5 rounded-2xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm">Email me my tickets</button>
         </div>
@@ -1463,6 +1519,32 @@ body.home-lock main { max-width: none; padding: 0; margin: 0; display: block; }
     <div id="drwFooter" class="hidden p-4 border-t border-[var(--c-line)] bg-[var(--c-card)] flex gap-2"></div>
   </div>
 </div>
+
+<dialog id="emailCloseDialog" aria-labelledby="emailCloseTitle" aria-describedby="emailCloseRef">
+  <form onsubmit="savePublicClosure(event)" oninput="$('emailCloseError').textContent=''" novalidate>
+    <header>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      <div><h2 id="emailCloseTitle">Close ticket</h2><p id="emailCloseRef"></p></div>
+    </header>
+    <div class="ec-field">
+      <label class="lbl" for="emailCloseDate">When did the requester reply?</label>
+      <input class="inp" id="emailCloseDate" type="date" required>
+    </div>
+    <div class="ec-field">
+      <label class="lbl" for="emailCloseNote">What did they say?</label>
+      <p class="ec-help" id="emailCloseHelp">Paste the part of the email that confirms the fix. Leave out sensitive details.</p>
+      <textarea class="inp" id="emailCloseNote" rows="3" placeholder="Example: I can sign in now. Thank you!" required minlength="10" maxlength="1000" aria-describedby="emailCloseHelp emailCloseLimit"></textarea>
+      <p class="ec-help" id="emailCloseLimit">10–1,000 characters</p>
+    </div>
+    <label class="ec-field ec-check"><input type="checkbox" id="emailCloseVerified" required><span>I’ve checked the email. The requester confirmed the issue is fixed.</span></label>
+    <p class="ec-help">Your name, the reply date and the email text will appear in the ticket history.</p>
+    <div id="emailCloseError" class="ec-error" role="alert"></div>
+    <div class="ec-actions">
+      <button type="button" id="emailCloseCancel" onclick="$('emailCloseDialog').close()">Cancel</button>
+      <button type="submit" id="emailCloseSave">Save and close</button>
+    </div>
+  </form>
+</dialog>
 
 <!-- ==================== QUICK SEARCH ==================== -->
 <div id="modalPalette" class="layer fixed inset-0 hidden flex items-start justify-center p-4 bg-black/45" style="padding-top:12vh" onclick="if(event.target===this)closePalette()">
@@ -1991,8 +2073,8 @@ function pubFillService() {
 async function submitPublicTicket() {
   const v = id => ($(id).value || '').trim();
   const name = v('pubName'), email = v('pubEmail').toLowerCase(), org = v('pubOrg'), cat = $('pubCategory').value, svc = $('pubService').value, subj = v('pubSubject'), body = v('pubDetail');
-  if (!name || !_extEmailOk(email) || !subj || body.length < 10) { showToast('Please fill in your name, a valid email, a subject and some details (at least 10 characters).', 'error'); return; }
-  if (!(CONFIG.flows.publicCreate || '').trim()) { showToast('Raising tickets without signing in is not switched on yet. Please contact ITD.', 'error'); return; }
+  if (!name || !_extEmailOk(email) || !subj || body.length < 10) { showToast('Enter your name, email address and subject. Use at least 10 characters to describe the issue.', 'error'); return; }
+  if (!(CONFIG.flows.publicCreate || '').trim()) { showToast('Guest tickets are unavailable. Please contact IT for help.', 'error'); return; }
   const detail = [`ITD Service Category: ${cat}`, `ITD Service Detail: ${svc}`, `Submitted without sign-in by: ${name} (${email})${org ? ' · ' + org : ''}`, '', 'Description:', body].join('\n');
   const btn = $('pubBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Sending…';
   try {
@@ -2028,7 +2110,7 @@ function openTrackFromUrl() {
 async function trackTicket() {
   const id = $('trkId').value.trim().toUpperCase(), email = $('trkEmail').value.trim().toLowerCase();
   if (!id || (!_trkToken && !_extEmailOk(email))) { showToast('Enter your ticket number and the email you used.', 'error'); return; }
-  if (!(CONFIG.flows.publicTrack || '').trim()) { showToast('Ticket tracking is not switched on yet. Please contact ITD.', 'error'); return; }
+  if (!(CONFIG.flows.publicTrack || '').trim()) { showToast('Ticket tracking is unavailable. Please contact IT for help.', 'error'); return; }
   const btn = $('trkBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Checking…';
   const box = $('trkResult');
   try {
@@ -2041,12 +2123,12 @@ async function trackTicket() {
 async function findMyTickets() {
   const email = $('trkFindEmail').value.trim().toLowerCase();
   if (!_extEmailOk(email)) { showToast('Enter the email address you used when you raised the ticket.', 'error'); return; }
-  if (!(CONFIG.flows.publicTrack || '').trim()) { showToast('Ticket tracking is not switched on yet. Please contact ITD.', 'error'); return; }
+  if (!(CONFIG.flows.publicTrack || '').trim()) { showToast('Ticket tracking is unavailable. Please contact IT for help.', 'error'); return; }
   const btn = $('trkFindBtn'); btn.disabled = true; const old = btn.textContent; btn.textContent = 'Sending…';
   try {
     await callPublicFlow(CONFIG.flows.publicTrack, { action: 'public_find', email });
     const box = $('trkResult');
-    box.innerHTML = '<div class="p-3 rounded-xl bg-[var(--c-tint)] text-sm">If we have tickets raised from <b>' + esc(email) + '</b>, we have emailed you a list. Check your junk folder if it does not arrive in a few minutes.</div>';
+    box.innerHTML = '<div class="p-3 rounded-xl bg-[var(--c-tint)] text-sm">If any tickets match <b>' + esc(email) + '</b>, we’ll email you the list. Check your junk folder if you can’t find it.</div>';
     box.classList.remove('hidden');
   } catch (e) { showToast('Could not send the email: ' + e.message, 'error'); }
   btn.disabled = false; btn.textContent = old;
@@ -2062,7 +2144,7 @@ function renderTrackResult(t) {
     <div class="trk-steps">${steps.map((x, i) => `<div class="trk-step ${i < idx ? 'done' : i === idx ? 'now' : ''}"><i></i><span>${esc(x)}</span></div>`).join('')}</div>
     <dl class="trk-facts"><div><dt>Status</dt><dd>${esc(t.status || '-')}</dd></div><div><dt>Category</dt><dd>${esc(t.category || '-')}</dd></div><div><dt>Raised</dt><dd>${when(t.created)}</dd></div><div><dt>Last update</dt><dd>${when(t.updated)}</dd></div></dl>
     ${t.message ? `<p class="trk-msg">${esc(t.message)}</p>` : ''}
-    <p class="text-xs text-[var(--c-soft)]">We email you every update. Reply to those emails if you need to add something.</p></div>`;
+    <p class="text-xs text-[var(--c-soft)]">You’ll get updates by email. Reply to an update to send IT more details.</p></div>`;
   box.classList.remove('hidden');
 }
 
@@ -2990,7 +3072,7 @@ function renderDrawer() {
   const links = getTicketLinks(t);
   $('drwAttachList').innerHTML = links.length ? links.map(u => linkChip(u)).join('') : '<div class="text-[var(--c-soft)] italic">No links attached.</div>';
   const canAdd = !resolved && (participant || leader);
-  $('drwAttachAdd').innerHTML = canAdd ? `<div class="flex gap-2"><input id="att_drawer_in" type="url" class="inp" placeholder="Add another SharePoint / OneDrive link" onkeydown="if(event.key==='Enter'){event.preventDefault();addDrawerLink()}"><button type="button" onclick="addDrawerLink()" class="shrink-0 px-4 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Add</button></div>` : '';
+  $('drwAttachAdd').innerHTML = canAdd ? `<div class="flex gap-2"><input id="att_drawer_in" type="url" class="inp" placeholder="Paste a SharePoint or OneDrive link" onkeydown="if(event.key==='Enter'){event.preventDefault();addDrawerLink()}"><button type="button" onclick="addDrawerLink()" class="shrink-0 px-4 rounded-xl border border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium hover:bg-[var(--c-tint)]">Add</button></div>` : '';
 
   renderAuditTrailInDrawer(t);
 
@@ -3046,12 +3128,23 @@ $('optConfirm').hidden = !confirming;
   $('drwSuggestBox').classList.toggle('hidden', !(leader && !confirming && !resolved));
   const wn = $('drwWaitNote');
   wn.classList.toggle('hidden', !(itPanel && confirming));
-  wn.textContent = isPublicTicket(t) ? 'Public ticket: the requester confirms by email. IT Admin can record the email response and close the ticket.' : 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
+  wn.textContent = isPublicTicket(t) ? 'If the requester confirms the fix by email, choose “Close ticket”. If they still need help, choose “Resume work”.' : 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
 
   const bGrad = 'flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm', bGhost = 'flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm hover:bg-[var(--c-tint)]';
   let foot = '';
   if (confirming && participant) foot = `<button id="btnConfirm" onclick="confirmClosure()" class="${bGrad}">Confirm &amp; close ticket</button><button id="btnReject" onclick="rejectClosure()" class="${bGhost}">Not resolved yet</button>`;
-  else if (itPanel) foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>` + (confirming ? (isPublicTicket(t) ? `<button id="btnPublicClose" onclick="adminConfirmPublicClosure()" class="${bGhost}">Record email confirmation &amp; close</button><button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>` : `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>`) : `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`);
+  else if (itPanel) {
+    foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>`;
+    if (confirming && isPublicTicket(t)) {
+      foot += `<button id="btnPublicClose" aria-haspopup="dialog" aria-controls="emailCloseDialog" onclick="adminConfirmPublicClosure()" class="${bGhost}">Close ticket</button>
+        <button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}" title="Move this ticket back to In Progress">Resume work</button>`;
+    } else if (confirming) {
+      foot += `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>`;
+    } else {
+      foot += `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`;
+    }
+  }
+  $('drwFooter').classList.toggle('public-actions', itPanel && confirming && isPublicTicket(t));
   $('drwFooter').innerHTML = foot;
   $('drwFooter').classList.toggle('hidden', !foot);
 }
@@ -3281,24 +3374,48 @@ async function suggestClosure() {
     `Closure suggested for ${t.TicketID}. The requester has been asked to confirm.`);
 }
 
-async function adminConfirmPublicClosure() {
+function publicClosureToday() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+function canRecordPublicEmail(t) {
+  return !!t && isLeader() && isPublicTicket(t) && t.Status === ST_CONFIRM;
+}
+function adminConfirmPublicClosure() {
   const t = currentTicket();
-  if (!t || !isLeader() || !isPublicTicket(t) || t.Status !== ST_CONFIRM) {
-    showToast('This action is only available to IT Admin for public tickets awaiting confirmation.', 'error'); return;
+  if (!canRecordPublicEmail(t)) {
+    showToast('You can only close a public ticket that is waiting for email confirmation.', 'error'); return;
   }
+  const dlg = $('emailCloseDialog');
+  if (dlg.open) return;
   const email = extractChoice(t.RequesterEmail || t.SubmittedEmail || '');
-  const received = window.prompt('Enter the date the requester confirmed RESOLVED by email (YYYY-MM-DD):', new Date().toISOString().slice(0, 10));
-  if (received === null) return;
-  const date = received.trim();
-  const parsed = new Date(date + 'T00:00:00Z');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date || parsed.getTime() > Date.now()) {
-    showToast('Enter a valid confirmation date in YYYY-MM-DD format.', 'error'); return;
+  dlg.dataset.ticketId = String(t.TicketID);
+  dlg.dataset.requester = email;
+  $('emailCloseRef').textContent = [t.TicketID, email || t.RequesterName].filter(Boolean).join(' · ');
+  $('emailCloseDate').value = $('emailCloseDate').max = publicClosureToday();
+  $('emailCloseNote').value = '';
+  $('emailCloseVerified').checked = false;
+  $('emailCloseError').textContent = '';
+  dlg.showModal();
+}
+async function savePublicClosure(event) {
+  event.preventDefault();
+  const dlg = $('emailCloseDialog'), t = currentTicket();
+  if (!dlg.open) return;
+  const email = t && extractChoice(t.RequesterEmail || t.SubmittedEmail || '');
+  if (!canRecordPublicEmail(t) || String(t.TicketID) !== dlg.dataset.ticketId || email !== dlg.dataset.requester) {
+    dlg.close();
+    showToast('The ticket has changed. Open it again to check its status.', 'error'); return;
   }
-  const evidence = window.prompt('Paste a short excerpt of the requester email confirming RESOLVED (at least 10 characters). Do not include sensitive information:');
-  if (evidence === null) return;
-  const note = evidence.trim();
-  if (note.length < 10 || note.length > 1000) { showToast('Enter 10 to 1000 characters of email confirmation evidence.', 'error'); return; }
-  if (!window.confirm(`Confirm that ${email || 'the requester'} replied RESOLVED and close ${t.TicketID}? This will be recorded in the audit trail.`)) return;
+  const invalid = (field, message) => { $('emailCloseError').textContent = message; $(field).focus(); };
+  const date = $('emailCloseDate').value, parsed = new Date(date + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date || date > publicClosureToday()) {
+    return invalid('emailCloseDate', 'Choose today or an earlier date.');
+  }
+  const note = $('emailCloseNote').value.trim();
+  if (note.length < 10 || note.length > 1000) return invalid('emailCloseNote', 'Paste 10 to 1,000 characters from the email.');
+  if (!$('emailCloseVerified').checked) return invalid('emailCloseVerified', 'Tick the box to confirm you checked the email.');
+  dlg.close();
   await commitUpdate(t, {
     status: 'Resolved', resolvedAt: new Date().toISOString(), closureConfirmed: true,
     confirmedBy: `Email confirmation from ${email || 'public requester'} (recorded by ${currentUser.email})`,
@@ -3307,7 +3424,7 @@ async function adminConfirmPublicClosure() {
   }, [
     `Public requester email confirmation recorded by IT Admin ${currentUser.name} (${currentUser.email})`,
     `Requester: ${email || 'not recorded'}`, `Email received: ${date}`, `Confirmation evidence: ${note}`, 'Status: Resolved'
-  ], `Public ticket ${t.TicketID} closed after requester email confirmation.`);
+  ], `Ticket ${t.TicketID} closed. Email confirmation saved.`);
 }
 
 async function confirmClosure() {
@@ -3326,7 +3443,7 @@ async function rejectClosure() {
 
 async function withdrawSuggestion() {
   const t = currentTicket(); if (!t || !isLeader()) return;
-  await commitUpdate(t, { status: 'In Progress', notifyType: 'closure_withdrawn' }, [`Closure suggestion withdrawn by ${currentUser.name}`, 'Status: In Progress'], `Suggestion withdrawn for ${t.TicketID}.`);
+  await commitUpdate(t, { status: 'In Progress', notifyType: 'closure_withdrawn' }, [`Closure suggestion withdrawn by ${currentUser.name}`, 'Status: In Progress'], isPublicTicket(t) ? `Ticket ${t.TicketID} is back in progress.` : `Suggestion withdrawn for ${t.TicketID}.`);
 }
 
 async function addDrawerLink() {
@@ -4286,6 +4403,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   window.addEventListener('hashchange', () => showTab((location.hash || '').replace('#', ''), true));
   document.addEventListener('click', ev => { const a = $('userChipArea'); if (a && !a.contains(ev.target)) $('userDropdown').classList.add('hidden'); });
   document.addEventListener('keydown', ev => {
+    if ($('emailCloseDialog').open) return;
     if (ev.key === 'Escape') { ['modalKb', 'modalForm', 'modalNewTicket', 'loginScreen', 'modalPalette', 'modalPublicHelp'].forEach(closeModal); closeDrawer('drawerTicket'); }
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
     if ((ev.key === '/' && !typing) || ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k')) { ev.preventDefault(); openPalette(); }

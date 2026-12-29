@@ -3046,12 +3046,12 @@ $('optConfirm').hidden = !confirming;
   $('drwSuggestBox').classList.toggle('hidden', !(leader && !confirming && !resolved));
   const wn = $('drwWaitNote');
   wn.classList.toggle('hidden', !(itPanel && confirming));
-  wn.textContent = 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
+  wn.textContent = isPublicTicket(t) ? 'Public ticket: the requester confirms by email. IT Admin can record the email response and close the ticket.' : 'Waiting for the requester to confirm. IT cannot close this ticket on their behalf.';
 
   const bGrad = 'flex-1 py-2.5 rounded-xl brand-gradient-bar font-sub-medium text-sm', bGhost = 'flex-1 py-2.5 rounded-xl border-2 border-[var(--c-primary)] text-[var(--c-primary)] font-sub-medium text-sm hover:bg-[var(--c-tint)]';
   let foot = '';
   if (confirming && participant) foot = `<button id="btnConfirm" onclick="confirmClosure()" class="${bGrad}">Confirm &amp; close ticket</button><button id="btnReject" onclick="rejectClosure()" class="${bGhost}">Not resolved yet</button>`;
-  else if (itPanel) foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>` + (confirming ? `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>` : `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`);
+  else if (itPanel) foot = `<button id="btnSend" onclick="saveTicketChangesFromDrawer()" class="${bGrad}">Send update</button>` + (confirming ? (isPublicTicket(t) ? `<button id="btnPublicClose" onclick="adminConfirmPublicClosure()" class="${bGhost}">Record email confirmation &amp; close</button><button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>` : `<button id="btnWithdraw" onclick="withdrawSuggestion()" class="${bGhost}">Withdraw suggestion</button>`) : `<button id="btnSuggest" onclick="suggestClosure()" class="${bGhost}">Suggest closure</button>`);
   $('drwFooter').innerHTML = foot;
   $('drwFooter').classList.toggle('hidden', !foot);
 }
@@ -3279,6 +3279,35 @@ async function suggestClosure() {
   await commitUpdate(t, f,
     [`Closure suggested by ${currentUser.name} (${currentUser.role.toUpperCase().replace('_', ' ')})`, `Status: ${ST_CONFIRM}`, `Resolution note: "${note}"`],
     `Closure suggested for ${t.TicketID}. The requester has been asked to confirm.`);
+}
+
+async function adminConfirmPublicClosure() {
+  const t = currentTicket();
+  if (!t || !isLeader() || !isPublicTicket(t) || t.Status !== ST_CONFIRM) {
+    showToast('This action is only available to IT Admin for public tickets awaiting confirmation.', 'error'); return;
+  }
+  const email = extractChoice(t.RequesterEmail || t.SubmittedEmail || '');
+  const received = window.prompt('Enter the date the requester confirmed RESOLVED by email (YYYY-MM-DD):', new Date().toISOString().slice(0, 10));
+  if (received === null) return;
+  const date = received.trim();
+  const parsed = new Date(date + 'T00:00:00Z');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date || parsed.getTime() > Date.now()) {
+    showToast('Enter a valid confirmation date in YYYY-MM-DD format.', 'error'); return;
+  }
+  const evidence = window.prompt('Paste a short excerpt of the requester email confirming RESOLVED (at least 10 characters). Do not include sensitive information:');
+  if (evidence === null) return;
+  const note = evidence.trim();
+  if (note.length < 10 || note.length > 1000) { showToast('Enter 10 to 1000 characters of email confirmation evidence.', 'error'); return; }
+  if (!window.confirm(`Confirm that ${email || 'the requester'} replied RESOLVED and close ${t.TicketID}? This will be recorded in the audit trail.`)) return;
+  await commitUpdate(t, {
+    status: 'Resolved', resolvedAt: new Date().toISOString(), closureConfirmed: true,
+    confirmedBy: `Email confirmation from ${email || 'public requester'} (recorded by ${currentUser.email})`,
+    remarks: `Requester confirmed RESOLVED by email on ${date}. ${note}`,
+    notifyRequester: true, notifyType: 'closure_confirmed'
+  }, [
+    `Public requester email confirmation recorded by IT Admin ${currentUser.name} (${currentUser.email})`,
+    `Requester: ${email || 'not recorded'}`, `Email received: ${date}`, `Confirmation evidence: ${note}`, 'Status: Resolved'
+  ], `Public ticket ${t.TicketID} closed after requester email confirmation.`);
 }
 
 async function confirmClosure() {
